@@ -129,8 +129,8 @@
   .dots span.on{background:#ffe600;box-shadow:0 0 8px #ffe600}
 
   .admN{display:inline-block;white-space:pre;font-weight:800}
-  .admN i{font-style:normal;display:inline-block;animation:admCol 2.4s linear infinite,admWob .9s ease-in-out infinite,admGl 3.1s steps(1) infinite;text-shadow:0 0 6px currentColor}
-  @keyframes admCol{0%{color:#ff1744}17%{color:#ff9100}33%{color:#ffee00}50%{color:#00e676}67%{color:#00b0ff}83%{color:#d500f9}100%{color:#ff1744}}
+  .admN i{font-style:normal;display:inline-block;animation:admCol 2.4s linear infinite,admWob .9s ease-in-out infinite,admGl 3.1s steps(1) infinite;}
+  @keyframes admCol{0%,100%{color:#ffc400;text-shadow:0 0 4px #ffc400,0 0 10px #ff9d00}50%{color:#fff59d;text-shadow:0 0 6px #ffe600,0 0 16px #ffd000}}
   @keyframes admWob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
   @keyframes admGl{0%,92%{translate:0 0;opacity:1}93%{translate:2px -1px;opacity:.6}95%{translate:-2px 1px;opacity:1}97%{translate:1px 0;opacity:.7}100%{translate:0 0;opacity:1}}
 
@@ -3848,8 +3848,8 @@ requestAnimationFrame(loop);
     let cx=x0+wa;
     [...n].forEach((ch,i)=>{
       const hue=(t/8+i*47)%360,wob=Math.sin(t/160+i*1.3)*2.2,gl=((t/90|0)+i*7)%37===0?(i%2?3:-3):0;
-      if(fillMode)ctx.fillStyle='hsl('+hue+',100%,60%)';
-      f.call(ctx,ch,cx+gl,y+wob);cx+=cw[i];
+      if(fillMode){const lt=62+Math.sin(t/220+i*.9)*14;ctx.fillStyle='hsl(48,100%,'+lt+'%)';ctx.shadowColor='#ffd000';ctx.shadowBlur=10}
+      f.call(ctx,ch,cx+gl,y+wob);if(fillMode){ctx.shadowBlur=0;ctx.shadowColor='rgba(0,0,0,0)'}cx+=cw[i];
     });
     if(c)f.call(ctx,c,x0+wa+wn,y);
     ctx.fillStyle=fs;ctx.textAlign=al;return true;
