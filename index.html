@@ -319,6 +319,8 @@
   </div>
   <div id="admBox" style="display:none;flex-direction:column;gap:8px;width:300px">
     <input id="admUser" placeholder="Usuario del jugador" autocapitalize="off" autocomplete="off">
+    <input id="admWhy" maxlength="100" placeholder="Motivo del baneo (lo verá el jugador)" autocomplete="off">
+    <select id="admDur" style="font-size:16px;padding:10px;border-radius:10px;background:#15151f;color:#fff;border:1px solid #333"><option value="3600000">1 hora</option><option value="86400000">1 día</option><option value="259200000">3 días</option><option value="604800000">7 días</option><option value="2592000000">30 días</option><option value="0" selected>Permanente</option></select>
     <button class="big" id="admBan" style="background:#c62828">🚫 BANEAR</button>
     <button class="big green" id="admUnban">✅ QUITAR BANEO</button>
     <button class="big gold" id="admPrem">⭐ DAR PREMIUM</button>
@@ -334,6 +336,7 @@
 <div id="banOv" style="display:none;position:fixed;inset:0;z-index:9999;background:#000;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px">
   <div style="font-size:60px">🚫</div><h1 style="color:#ff5252;margin:0">Cuenta suspendida</h1>
   <p style="max-width:300px">Tu cuenta ha sido suspendida. Si crees que es un error, habla con soporte.</p>
+  <p id="banWhy" style="max-width:300px;color:#ffd54a"></p><p id="banLeft" style="color:#aaa"></p>
 </div>
 
 <div class="sheet" id="sheetSet">
@@ -632,6 +635,7 @@ function fillItems(arr,t,life,flags,key){
 }
 function ripple(x,y,col){ripples.push({x,y,col,born:performance.now()})}
 function addText(x,y,s,col,sz){texts.push({x,y,s,col,sz:sz||18,born:performance.now()})}
+function cleanTxt(s){return (s||'').replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,120)}
 function cleanName(s){return (s||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,14)}
 function validName(n){return typeof n==='string'&&/^[A-Za-z0-9_]{3,14}$/.test(n)}
 function slug(n){return String(n).toLowerCase()}
@@ -748,8 +752,9 @@ el('enBack').onclick=backMenu;
     const u=el('admUser').value.trim(),M=el('admMsg');
     if(!validName(u))return M.textContent='Escribe un usuario válido.';
     if(fbMode==='fb'&&fbDB){
-      const f=({ban:{ban:true},unban:{ban:false},prem:{prem:true},noprem:{prem:false}})[a];
-      try{await fbDB.ref('flags/'+slug(u)).update(f);M.textContent='✅ '+okTxt+' a '+u+' (se aplica aunque no esté conectado)'}
+      const dur=+el('admDur').value||0,why=cleanTxt(el('admWhy').value).slice(0,100);
+      const f=({ban:{ban:true,why:why,until:dur?Date.now()+dur:0,by:myName,bts:Date.now()},unban:{ban:false,why:'',until:0},prem:{prem:true},noprem:{prem:false}})[a];
+      try{await fbDB.ref('flags/'+slug(u)).update(f);M.textContent='✅ '+okTxt+' a '+u+(a==='ban'?(dur?' durante '+el('admDur').selectedOptions[0].text:' (permanente)')+(why?' · Motivo: '+why:''):'')+' (se aplica aunque no esté conectado)'}
       catch(e){M.textContent='❌ Firebase no te deja guardarlo: '+((e&&e.code)||'error')}
       return;
     }
@@ -764,6 +769,11 @@ el('enBack').onclick=backMenu;
   }
   el('admBan').onclick=()=>send('ban','Baneado');el('admUnban').onclick=()=>send('unban','Baneo quitado');
   el('admPrem').onclick=()=>send('prem','Premium dado');el('admNoPrem').onclick=()=>send('noprem','Premium quitado');
+  let repArr=[];
+  function repOpen(id){
+    const r=repArr.find(x=>x.id===id);if(!r)return;
+    el('admRep').innerHTML='<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="font-size:15px;line-height:1.5"><b>📋 Reporte</b><br>👤 <b>Quién reporta:</b> '+esc(r.by||'?')+'<br>🎯 <b>Reportado:</b> '+esc(r.u||'?')+'<br>⚠️ <b>Motivo:</b> '+esc(r.why||'')+'<br>🕒 '+(r.ts?new Date(r.ts).toLocaleString():'')+'<br><br><b>💬 Mensaje completo:</b><div style="background:#0b0b12;border-radius:8px;padding:8px;margin:4px 0 8px">'+esc(r.txt||'(sin texto)')+'</div><b>Castigo:</b><input id="rpWhy" maxlength="100" value="'+esc(r.why||'')+'" placeholder="Motivo del baneo" style="width:100%;margin:4px 0"><select id="rpDur" style="width:100%;font-size:16px;padding:8px;margin-bottom:8px;background:#15151f;color:#fff;border:1px solid #333;border-radius:8px"><option value="3600000">1 hora</option><option value="86400000">1 día</option><option value="259200000">3 días</option><option value="604800000">7 días</option><option value="2592000000">30 días</option><option value="0" selected>Permanente</option></select><br><button class="sm" data-a="ban" style="background:#c62828;color:#fff">🚫 Banear a '+esc(r.u||'')+'</button><button class="sm" data-a="del">🗑 Borrar</button><button class="sm" data-a="back">← Lista</button></div>';
+  }
   async function loadReps(){
     const box=el('admRep');
     if(fbMode!=='fb'||!fbDB){box.textContent='Sin conexión con Firebase.';return}
@@ -773,17 +783,20 @@ el('enBack').onclick=backMenu;
       const arr=[];sn.forEach(c=>{arr.push(Object.assign({id:c.key},c.val()))});
       arr.reverse();
       if(!arr.length){box.textContent='No hay reportes.';return}
-      box.innerHTML=arr.map(r=>'<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'"><b>'+esc(r.u||'?')+'</b> · '+esc(r.why||'')+'<br><span style="color:#aaa">'+esc(r.txt||'(sin texto)')+'</span><br><small style="color:#888">de '+esc(r.by||'?')+' · '+(r.ts?new Date(r.ts).toLocaleString():'')+'</small><br><button class="sm" data-a="ban" style="background:#c62828;color:#fff">🚫 Banear</button><button class="sm" data-a="del">🗑 Borrar</button></div>').join('');
+      repArr=arr;
+      box.innerHTML=arr.map(r=>'<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="cursor:pointer"><b>👤 '+esc(r.by||'?')+'</b> reportó a <b>'+esc(r.u||'?')+'</b><br><span style="color:#ffd54a">'+esc(r.why||'')+'</span><br><span style="color:#aaa">'+esc((r.txt||'(sin texto)').slice(0,60))+((r.txt||'').length>60?'…':'')+'</span><br><small style="color:#888">'+(r.ts?new Date(r.ts).toLocaleString():'')+' · toca para ver completo</small></div>').join('');
     }catch(e){box.textContent='No se pudieron leer los reportes ('+((e&&e.code)||'error')+'). Revisa las reglas de Firebase.'}
   }
   el('admRepBtn').onclick=loadReps;
   el('admRep').onclick=async e=>{
-    const b=e.target.closest?e.target.closest('button'):null;if(!b)return;
-    const d=b.closest('.rp');if(!d)return;
+    const b=e.target.closest?e.target.closest('button'):null;
+    const d=(b||e.target).closest?(b||e.target).closest('.rp'):null;if(!d)return;
     const id=d.getAttribute('data-id'),u=d.getAttribute('data-u');
+    if(!b){repOpen(id);return}
+    if(b.getAttribute('data-a')==='back'){loadReps();return}
     try{
-      if(b.getAttribute('data-a')==='ban'){await fbDB.ref('flags/'+slug(u)).update({ban:true});el('admMsg').textContent='✅ Baneado '+u+' (aunque no esté conectado)'}
-      else{await fbDB.ref('reports/'+id).remove();d.remove()}
+      if(b.getAttribute('data-a')==='ban'){const dr=el('rpDur'),du=dr?+dr.value||0:0,wy=el('rpWhy')?cleanTxt(el('rpWhy').value):'';await fbDB.ref('flags/'+slug(u)).update({ban:true,why:wy,until:du?Date.now()+du:0,by:myName,bts:Date.now()});el('admMsg').textContent='✅ Baneado '+u+(du?' durante '+dr.selectedOptions[0].text:' (permanente)')+(wy?' · Motivo: '+wy:'')+' (aunque no esté conectado)'}
+      else{await fbDB.ref('reports/'+id).remove();loadReps()}
     }catch(x){el('admMsg').textContent='❌ '+((x&&x.code)||'error')}
   };
   banRender();
@@ -1160,7 +1173,8 @@ async function fbStart(){
     });
     fbDB.ref('flags/'+fbMe).on('value',s=>{
       const v=s.val()||{};
-      if(v.ban===true){try{localStorage.setItem('tb_ban','1')}catch(e){}banRender()}
+      if(v.ban===true&&(!v.until||v.until>Date.now())){try{localStorage.setItem('tb_ban',JSON.stringify({why:v.why||'',until:v.until||0}))}catch(e){}banRender()}
+      else if(v.ban===true){try{localStorage.removeItem('tb_ban')}catch(e){}banRender()}
       else if(v.ban===false){try{localStorage.removeItem('tb_ban')}catch(e){}banRender()}
       if(v.prem===true||v.prem===false){if(profile&&!!profile.premium!==v.prem){profile.premium=v.prem;saveAll();try{enRender()}catch(e){}toast(v.prem?'⭐ ¡Ahora tienes Premium!':'Premium retirado')}}
     });
@@ -1227,8 +1241,11 @@ async function fbProbe(name){
 }
 setInterval(fbPublish,30000);
 function hashK(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
-function isBanned(){try{return localStorage.getItem('tb_ban')==='1'}catch(e){return false}}
-function banRender(){el('banOv').style.display=isBanned()?'flex':'none'}
+function banInfo(){try{const v=localStorage.getItem('tb_ban');if(!v)return null;if(v==='1')return {why:'',until:0};const o=JSON.parse(v);if(o.until&&o.until<=Date.now()){localStorage.removeItem('tb_ban');return null}return o}catch(e){return null}}
+function isBanned(){return !!banInfo()}
+function banLeftTxt(u){if(!u)return 'Suspensión permanente';let m=Math.ceil((u-Date.now())/60000);if(m<60)return 'Se levanta en '+m+' min';const h=Math.ceil(m/60);if(h<48)return 'Se levanta en '+h+' h';return 'Se levanta en '+Math.ceil(h/24)+' días'}
+function banRender(){const b=banInfo();el('banOv').style.display=b?'flex':'none';if(b){el('banWhy').textContent=b.why?'Motivo: '+b.why:'';el('banLeft').textContent=banLeftTxt(b.until)}}
+setInterval(()=>{try{banRender()}catch(e){}},30000);
 ['s1Casual','s1Ranked','s1Priv','createBtn','joinBtn','sMachine','sSurv','brStart','brOnC','brOnR','againBtn'].forEach(i=>{const b=el(i);if(b)b.addEventListener('click',e=>{if(isBanned()){e.preventDefault();e.stopImmediatePropagation();banRender()}},true)});
 function onPresMsg(m,cn){
   if(!m)return;
@@ -3568,10 +3585,10 @@ el('repSend').onclick=()=>{
   const u=cleanName(el('repUser').value);
   if(u.length<3){el('repMsg').textContent='Escribe el usuario que quieres reportar.';return}
   const list=LS.get('tb_reports',[]);
-  list.push({u,why:el('repWhy').value,txt:cleanName(el('repTxt').value+'').slice(0,120),by:myName,ts:Date.now()});
+  list.push({u,why:el('repWhy').value,txt:cleanTxt(el('repTxt').value),by:myName,ts:Date.now()});
   LS.set('tb_reports',list.slice(-50));
   if(fbMode==='fb'&&fbDB){
-    try{fbDB.ref('reports').push({u,why:el('repWhy').value,txt:cleanName(el('repTxt').value+'').slice(0,120),by:myName,ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}catch(e){}
+    try{fbDB.ref('reports').push({u,why:el('repWhy').value,txt:cleanTxt(el('repTxt').value),by:myName,ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}catch(e){}
     el('repMsg').textContent='✅ Reporte enviado al equipo de moderación.';
   }else el('repMsg').textContent='✅ Reporte guardado. Se enviará cuando haya conexión con el servidor.';
   setTimeout(()=>{el('repSheet').style.display='none'},1800);
