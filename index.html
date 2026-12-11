@@ -659,7 +659,7 @@ const K=0.45;                 // % de barra por punto (1v1)
 const R_I=30,R_B=28;
 const BOMB_SCORE=3;           // Battle Royale: bomba = -3, círculo = +1
 const BR_PLAYERS=100;
-const BR_TIMING={normal:{first:30,every:5,slow:10,slowAt:30},rapido:{first:8,every:2,slow:4,slowAt:30}};   // 1.º a los 30 s, luego cada 5 s; con 30 vivos o menos, cada 10 s   // 1.er eliminado y luego uno cada X segundos
+const BR_TIMING={normal:{first:15,every:3,slow:10,slowAt:3},rapido:{first:8,every:2,slow:4,slowAt:30}};   // 1.º a los 15 s, luego cada 3 s; con 3 vivos (6 jugadores en dúos), cada 10 s   // 1.er eliminado y luego uno cada X segundos
 const LIGHT_AT=[90,80,70,60,50,40,30,20,10];   // el semáforo sale cuando quedan estos jugadores (9 veces)
 const LIGHT_R=40;             // círculo del semáforo (mediano)
 const STRAY_PEN=1;            // tocar fuera de un círculo = -1 punto
@@ -1583,6 +1583,19 @@ const RK_T=[['Bronce','🥉','#cd7f32'],['Plata','🥈','#cfd8dc'],['Oro','🥇'
 const RK_TOP=RK_T.length*3;                        // índice de «Gran Campeón»
 function rkName(d){if(d>=RK_TOP)return {n:'Gran Campeón',e:'👑',c:'#ff1744'};const t=RK_T[Math.floor(d/3)];return {n:t[0]+' '+(3-d%3),e:t[1],c:t[2]}}
 function rkGet(cat){stats.rk=stats.rk||{};return stats.rk[cat]=stats.rk[cat]||{d:0,p:0,s:0}}
+function rkApplyPlace(cat,place){
+  const r=rkGet(cat),o={d:r.d,p:r.p,s:r.s},info={od:o.d,op:o.p,res:'n',gain:0,fire:false,place:place,tier:false};
+  if(place===1){r.d=Math.min(RK_TOP,r.d+3);info.tier=true;info.res='w';r.s++}
+  else{
+    r.s=0;
+    const g=place<=3?3:place<=10?2:place<=40?1:place<=60?0:-1;
+    info.gain=g;info.res=g>0?'w':(g<0?'l':'n');
+    if(g>0){r.p+=g;while(r.p>=5&&r.d<RK_TOP){r.p-=5;r.d++}if(r.d>=RK_TOP&&r.p>5)r.p=5}
+    else if(g<0){r.p--;if(r.p<0){if(r.d>0){r.d--;r.p=4}else r.p=0}}
+  }
+  info.nd=r.d;info.np=r.p;info.streak=r.s;info.up=r.d>o.d;info.down=r.d<o.d;
+  saveAll();try{renderTop()}catch(e){}return info;
+}
 function rkApply(cat,res){
   const r=rkGet(cat),o={d:r.d,p:r.p,s:r.s},info={od:o.d,op:o.p,res:res,gain:0,fire:false};
   if(res==='w'){
@@ -1610,16 +1623,17 @@ function rkBox(d,p,info){
 function rkShow(info){
   const b=el('endRk');if(!b)return;
   if(!info){b.innerHTML='';return}
-  let ch=info.res==='n'?'Sin cambios':info.res==='w'?('+'+info.gain+' palito'+(info.gain>1?'s':'')):'−1 palito';
-  if(info.up)ch='⬆️ ¡SUBES DE DIVISIÓN! '+ch;
-  if(info.down)ch='⬇️ Bajas de división';
+  let ch=info.place?('Puesto #'+info.place+' · '+(info.tier?'¡TOP 1! Subes un rango entero':(info.gain>0?'+'+info.gain+' palito'+(info.gain>1?'s':''):(info.gain<0?'−1 palito':'Sin cambios')))):info.res==='n'?'Sin cambios':info.res==='w'?('+'+info.gain+' palito'+(info.gain>1?'s':'')):'−1 palito';
+  if(info.up&&!info.place)ch='⬆️ ¡SUBES DE DIVISIÓN! '+ch;
+  else if(info.up)ch='⬆️ '+ch;
+  if(info.down)ch='⬇️ Bajas de división'+(info.place?' · Puesto #'+info.place:'');
   if(info.fire)ch='🔥 ¡EN LLAMAS! racha de '+info.streak+' · '+ch;
   else if(info.res==='w'&&info.streak===2)ch+=' · 1 victoria más y entras en 🔥';
   b.innerHTML=rkBox(info.nd,info.np,info)+'<div class="ch">'+ch+'</div></div>';
 }
 function rkCards(){
   const L=[['duel','⚔️ 1 vs 1'],['t2','🤝 2 vs 2'],['br','🏆 Battle Royale'],['brd','👥 BR dúos']];
-  return '<div style="display:flex;flex-direction:column;gap:8px;align-items:center;margin-bottom:10px">'+L.map(([k,t])=>{const r=rkGet(k);return '<div style="font-size:13px;color:#aaa">'+t+(r.s>=3?' · 🔥 racha '+r.s:(r.s>0?' · racha '+r.s:''))+'</div>'+rkBox(r.d,r.p,null)+'</div>'}).join('')+'<div style="font-size:12px;color:#777;max-width:280px">Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2.</div></div>';
+  return '<div style="display:flex;flex-direction:column;gap:8px;align-items:center;margin-bottom:10px">'+L.map(([k,t])=>{const r=rkGet(k);return '<div style="font-size:13px;color:#aaa">'+t+(r.s>=3?' · 🔥 racha '+r.s:(r.s>0?' · racha '+r.s:''))+'</div>'+rkBox(r.d,r.p,null)+'</div>'}).join('')+'<div style="font-size:12px;color:#777;max-width:280px">Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2. En Battle Royale (solo) sube según tu puesto: TOP 1 = +1 rango entero · 2-3 = +3 palitos · 4-10 = +2 · 11-40 = +1 · 41-60 = 0 · 61-100 = −1.</div></div>';
 }
 let rkInfoNow=null;
 function rankLine(cat){
@@ -2938,7 +2952,7 @@ function scoreElim(t){
   eliminate(victim,'menos puntos ('+victim.score+')',t);
   br.toast={txt:'💀 '+victim.name+' eliminado · '+victim.score+' pts',t};
   }
-  br.every=br.alive<=br.tm.slowAt?br.tm.slow:br.tm.every;
+  br.every=br.alive<=br.tm.slowAt*(br.duo?2:1)?br.tm.slow:br.tm.every;
   br.nextElim+=br.every;br.span=br.every;
   brCheckWin();
   if(simDone())return;
@@ -3207,7 +3221,7 @@ function checkBrEnd(){
     if(o.win){stats.brWins++;stats.m.brWins++}
     if(!stats.brBest||o.place<stats.brBest)stats.brBest=o.place;
     if(!stats.m.brBest||o.place<stats.m.brBest)stats.m.brBest=o.place;
-    {const tot=br.duo?BR_PLAYERS/2:BR_PLAYERS;rkShow(rkApply(br.duo?'brd':'br',o.win?'w':(o.place<=tot/2?'n':'l')))}
+    {const tot=br.duo?BR_PLAYERS/2:BR_PLAYERS;rkShow(br.duo?rkApply('brd',o.win?'w':(o.place<=tot/2?'n':'l')):rkApplyPlace('br',o.place))}
   }else{rkShow(null);if(o.win)stats.casBr=(stats.casBr||0)+1}
   saveAll();renderAll();
   el('endRank').textContent='Puesto #'+o.place+' de '+BR_PLAYERS+' en esta partida · '+(brKind==='ranked'?rankLine('br'):'Casual: no cuenta para el ranking');
@@ -3826,6 +3840,7 @@ Object.assign(EN_DICT,{"Buscando": "Searching", "¡RIVAL ENCONTRADO!": "OPPONENT
 Object.assign(EN_DICT,{"1 vs 1 · Supervivencia": "1 vs 1 · Survival", "En pareja · contra bots o personas": "As a pair · vs bots or people", "100 jugadores · tú solo o en dúos": "100 players · solo or in duos", "🏅 RANKED · PERSONAS REALES": "🏅 RANKED · REAL PEOPLE", "🔒 PARTIDA PRIVADA (con código)": "🔒 PRIVATE GAME (with code)", "♾️ SUPERVIVENCIA": "♾️ SURVIVAL", "♾️ A VER CUÁNTO AGUANTAS": "♾️ SEE HOW LONG YOU LAST", "🏆 TÚ SOLO · 100 jugadores": "🏆 SOLO · 100 players", "👥 DÚOS · 50 equipos": "👥 DUOS · 50 teams", "👥 2 VS 2": "👥 2 VS 2", "🎯 SOLITARIO": "🎯 SOLO", "En pareja: los puntos de los dos se suman. Sin grupo, tu compañero es un bot.": "As a pair: both your points add up. Without a group, your teammate is a bot.", "«Personas reales» necesita un grupo con un amigo: buscáis otro equipo de 2 (hacen falta 4 personas).": "“Real people” needs a group with a friend: you look for another team of 2 (4 people are needed).", "🤖 CASUAL · CONTRA BOTS": "🤖 CASUAL · VS BOTS", "🌍 CASUAL · PERSONAS REALES": "🌍 CASUAL · REAL PEOPLE", "🏅🌍 RANKED · PERSONAS REALES": "🏅🌍 RANKED · REAL PEOPLE", "Tu récord: ": "Your record: ", " puntos": " points"});
 Object.assign(EN_DICT,{"Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2.": "Each division has 5 pips: you earn 1 per win. With 3 wins in a row you get 🔥 and each win gives 2.", "Sin grupo. Ve a Amigos y pulsa «👥 Grupo» junto a un amigo conectado.": "No group. Go to Friends and press “👥 Group” next to an online friend.", "← Volver al menú": "← Back to menu", "Resultado": "Result", "Victorias": "Wins", " vict. · mejor ": " wins · best "});
 Object.assign(EN_DICT,{"🏅 MI RANGO": "🏅 MY RANK", "JUGAR ▶": "PLAY ▶", "¡Has llegado a lo más alto!": "You've reached the top!", "Siguiente: ": "Next: ", " · faltan ": " · ", " victoria": " win", " victorias": " wins", " · 🔥 racha ": " · 🔥 streak ", "Para 2 vs 2 Ranked con personas necesitas un grupo con un amigo.": "For 2 vs 2 Ranked with people you need a group with a friend.", "BR dúos": "BR duos"});
+Object.assign(EN_DICT,{"Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2. En Battle Royale (solo) sube según tu puesto: TOP 1 = +1 rango entero · 2-3 = +3 palitos · 4-10 = +2 · 11-40 = +1 · 41-60 = 0 · 61-100 = −1.": "Each division has 5 pips: you earn 1 per win. With 3 wins in a row you get 🔥 and each win gives 2. In Battle Royale (solo) you move by placement: TOP 1 = +1 full rank · 2-3 = +3 pips · 4-10 = +2 · 11-40 = +1 · 41-60 = 0 · 61-100 = −1.", "Puesto #": "Place #", "¡TOP 1! Subes un rango entero": "TOP 1! You rise a full rank", " palito": " pip", " palitos": " pips", "−1 palito": "−1 pip"});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
 const _trc={};let _trn=0;
 function tr(s){
