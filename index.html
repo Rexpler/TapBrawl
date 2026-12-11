@@ -85,12 +85,12 @@
   .spin{width:46px;height:46px;border-radius:50%;border:5px solid #333;border-top-color:#ffe600;animation:sp 0.9s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
   #quitBtn{position:fixed;left:56px;top:119px;height:38px;min-width:38px;padding:0 10px;border-radius:19px;border:1px solid #633;background:#000a;color:#ff8a80;font-size:15px;z-index:25;display:none;touch-action:manipulation}
-  #pdock{position:fixed;left:8px;top:42%;display:none;flex-direction:column;gap:8px;z-index:26}
-  #pdock button{width:44px;height:44px;border-radius:50%;border:1px solid #2a6;background:#000b;color:#fff;font-size:20px;padding:0;touch-action:manipulation}
+  #pdock{position:fixed;right:8px;top:76px;display:none;flex-direction:row;gap:8px;z-index:26}
+  #pdock button{width:38px;height:38px;border-radius:50%;border:1px solid #2a6;background:#000b;color:#fff;font-size:18px;padding:0;touch-action:manipulation}
   #pdock button.on{background:#1b5e20;border-color:#66bb6a}
   #pdock button.mut{background:#4e1a1a;border-color:#ef5350}
   #specBar{position:fixed;left:12px;right:12px;top:78px;background:#0d1f12ee;border:1px solid #2a6;border-radius:12px;padding:6px 10px;font-size:13px;z-index:24;display:none;text-align:center;pointer-events:none}
-  #chatPop{position:fixed;left:60px;right:60px;top:84px;background:#0d1f12ee;border:1px solid #2a6;border-radius:12px;padding:8px 10px;font-size:14px;z-index:27;display:none;text-align:left;pointer-events:none}
+  #chatPop{position:fixed;left:12px;right:12px;top:122px;background:#0d1f12ee;border:1px solid #2a6;border-radius:12px;padding:8px 10px;font-size:14px;z-index:27;display:none;text-align:left;pointer-events:none}
   #chatBox{position:fixed;left:0;right:0;bottom:0;background:#0b0b12;border-top:2px solid #2a6;z-index:48;display:none;flex-direction:column;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));max-height:55dvh}
   #chatLog{overflow-y:auto;flex:1;min-height:90px;font-size:14px;text-align:left;display:flex;flex-direction:column;gap:4px;touch-action:pan-y}
   #chatLog div{background:#15151f;border-radius:10px;padding:5px 9px;max-width:85%;word-break:break-word}
@@ -1118,6 +1118,7 @@ var arcadeOn=false;
 function backMenu(){placeMute(false);hideMenus();if(arcadeOn){el('sheetArcade').style.display='flex';return}el('menu').style.display='flex';goPage(2,false)}
 el('s1Back').onclick=el('sSoloBack').onclick=el('brBack').onclick=backMenu;
 function softMenu(){   // volver al menú SIN recargar (así el grupo y la conexión de amigos no se pierden)
+  if(party&&party.ready&&party.prqIn){party.prqIn=false;try{psend({t:'prn'})}catch(e){}}
   if(party&&party.rand&&party.done){try{psend({t:'pleave'})}catch(e){}try{party.cn&&party.cn.close()}catch(e){}party=null;partyClear();try{partyUp()}catch(e){}}
   try{rndStop(true)}catch(e){}
   try{cleanupPeer()}catch(e){}try{brNetClose()}catch(e){}
@@ -2270,6 +2271,13 @@ function partyMsg(m,cn){
     else if(m.st==='cancel'&&m2.on)m2Stop(true);
   }
   else if(m.t==='psp'&&spec&&m.S){spec.S=m.S;spec.S.recvAt=performance.now();spec.me=m.me|0}
+  else if(m.t==='prq'&&party.role==='guest'&&el('end').style.display==='flex'){
+    party.prqIn=true;el('endSub').textContent='🔁 '+party.mate+' quiere jugar otra partida';
+    el('againBtn').style.display='';el('againBtn').textContent='✅ ACEPTAR';
+    againAction=()=>{party.prqIn=false;psend({t:'pra'});el('againBtn').style.display='none';el('endSub').textContent='⏳ Entrando en la partida…'};
+  }
+  else if(m.t==='pra'&&party.role==='host'&&party.askAct){clearTimeout(party.askT);const a=party.askAct;party.askAct=null;a()}
+  else if(m.t==='prn'&&party.role==='host'&&party.askAct){clearTimeout(party.askT);party.askAct=null;el('againBtn').style.display='';el('endSub').textContent='❌ '+party.mate+' no quiere jugar otra ahora.'}
   else if(m.t==='prm'){party.rmO=true;if(party.rm&&party.role==='host')rndAgain();else if(!party.rm)toast('🔁 <b>'+esc(party.mate)+'</b> quiere jugar otra. Pulsa «OTRA» si tú también.',5000)}
   else if(m.t==='pchat'&&typeof m.m==='string'&&!isBlocked(party.mate))chatAdd(party.mate,m.m.slice(0,120),false);
   else if(m.t==='pvq'||m.t==='pvo'||m.t==='pva'||m.t==='pvi')voiceMsg(m);
@@ -2374,9 +2382,9 @@ function drawSpec(t){
 function startT2(real,vsReal){
   const nm=botNames(3);real=!!(real&&party&&party.ready);vsReal=!!vsReal;
   const mk=()=>({ph:'duel',real,host:real&&party.role==='host',mate:real?party.mate:nm[0],rivals:[nm[1],nm[2]],mine:null,theirs:null,vsReal});
+  startMachine();t2=mk();
   againAction=()=>{if(party&&party.ready){if(party.role==='host'){psend({t:'pgo',k:'t2',vr:vsReal?1:0});startT2(true,vsReal)}else toast('Espera a que '+esc(party.mate)+' (líder) inicie otra')}else startT2(false,vsReal)};
   if(real&&party){party.rm=false;party.rmO=false;party.done=false;if(party.rand)recAdd(party.mate,'2 vs 2 aleatorio')}
-  startMachine();t2=mk();
 }
 function t2Stats(list){   // list: [{name,hits,miss}] -> MVP y más fallos
   const pts=p=>p.hits-p.miss*2;
@@ -2398,6 +2406,19 @@ function t2Show(title,sub,rank,again){
   if(again&&t2&&t2.real){
     const L=[t2.mate];if(t2.vsReal&&t2.rv)L.push(t2.rv);socEnd(L);
     if(party&&party.rand&&party.ready){party.done=true;againAction=rndRematch;el('againBtn').textContent='🔁 OTRA CON '+party.mate.toUpperCase()}
+    else if(party&&party.ready){
+      party.prqIn=false;
+      if(party.role==='host'){
+        const orig=t2.vsReal?(()=>m2Search()):(()=>{psend({t:'pgo',k:'t2',vr:0,rk:tRk?1:0});startT2(true,false)});
+        againAction=()=>{
+          party.askAct=orig;psend({t:'prq'});
+          el('againBtn').style.display='none';el('endSub').textContent='⏳ Esperando a que '+party.mate+' acepte otra partida…';
+          clearTimeout(party.askT);party.askT=setTimeout(()=>{if(party&&party.askAct){party.askAct=null;el('againBtn').style.display='';el('endSub').textContent=party.mate+' no ha respondido. Puedes volver a intentarlo.'}},25000);
+        };
+      }else{
+        el('againBtn').style.display='none';el('endSub').textContent=(el('endSub').textContent+' · Solo el líder ('+party.mate+') puede empezar otra partida.').slice(0,200);
+      }
+    }
   }else socEnd([]);
 }
 const detMiss=h=>(h*7+3)%6;
