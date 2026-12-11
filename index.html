@@ -139,6 +139,19 @@
   #mPl h1{font-size:clamp(22px,3.8vh,30px);margin:0}
   #mPl h3.hh{margin:2px 0 0;font-size:14px;color:#ffd54a}
   #mPl p{margin:0;max-width:340px;font-size:12px;color:#bbb;line-height:1.35;text-align:center}
+  #rkHub{width:min(94vw,420px);display:flex;flex-direction:column;gap:clamp(6px,1.4vh,12px)}
+  .rkH{display:flex;align-items:center;gap:12px;text-align:left;padding:clamp(8px,1.5vh,14px) 12px;border-radius:18px;border:2px solid var(--c);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 28%,#0b0b12),#0b0b12 75%);box-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent)}
+  .rkH.main{padding:clamp(12px,2.2vh,20px) 14px}
+  .rkH img{width:clamp(52px,8.5vh,78px);height:clamp(52px,8.5vh,78px);flex:none;filter:drop-shadow(0 0 8px var(--c))}
+  .rkH.main img{width:clamp(66px,11vh,100px);height:clamp(66px,11vh,100px)}
+  .rkH .mid{flex:1;min-width:0}
+  .rkH .t{font-size:12px;color:#aaa}
+  .rkH .n{font-weight:900;font-size:clamp(18px,3vh,24px);color:var(--c);text-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
+  .rkH .pp{display:flex;gap:5px;margin:5px 0 3px}
+  .rkH .pp i{flex:1;max-width:30px;height:11px;border-radius:3px;background:#2a2a3a}
+  .rkH .pp i.on{background:var(--c);box-shadow:0 0 8px var(--c)}
+  .rkH .nx{font-size:11px;color:#9a9a9a}
+  .rkH button{flex:none;border:0;border-radius:12px;padding:10px 12px;font-weight:800;font-size:13px;background:var(--c);color:#111}
   #end.lk #againBtn,#end.lk #srchBtn{opacity:.4;pointer-events:none}
   #admMsg{min-height:22px;margin:0;font-size:14px;text-align:center}
   .admNote{font-size:12px;color:#777;margin:0;text-align:center}
@@ -263,6 +276,13 @@
     <button id="mn1" class="on"><span>🎮</span>Jugar</button>
     <button id="mn2"><span>🏆</span>Ranking</button>
   </nav>
+</div>
+
+<!-- MI RANGO -->
+<div class="sheet" id="sheetRk">
+  <h1>🏅 MI RANGO</h1>
+  <div id="rkHub"></div>
+  <button class="big ghost" id="rkHubBack">← Volver</button>
 </div>
 
 <!-- 1 VS 1 (vacío: ahora todo está en SOLITARIO) -->
@@ -729,7 +749,7 @@ function slug(n){return String(n).toLowerCase()}
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function lifeFor(lvl){return Math.max(LIFE_MIN,LIFE_START-Math.min(lvl,LVL_CAP)*LIFE_STEP)}
 function pal(){return PALS[cfg.circ]||PALS.yellow}
-function hideMenus(){try{modeRestore()}catch(e){}['menu','sheetMode','sheet1v1','sheetArcade','sheetTeam','sheetRank','sheetSolo','sheetBR','sheetHelp','sheetSet','sheetEn','sheetAdm','wait','reg','end'].forEach(i=>el(i).style.display='none');el('repOpp').style.display='none'}
+function hideMenus(){try{modeRestore()}catch(e){}['menu','sheetMode','sheet1v1','sheetArcade','sheetTeam','sheetRank','sheetRk','sheetSolo','sheetBR','sheetHelp','sheetSet','sheetEn','sheetAdm','wait','reg','end'].forEach(i=>el(i).style.display='none');el('repOpp').style.display='none'}
 function showSheet(id){hideMenus();el(id).style.display='flex'}
 function toast(html,ms){
   const t=el('toast');t.innerHTML=html;t.style.display='block';
@@ -1102,7 +1122,7 @@ function initProfile(){
   if(!LS.get('tb_tuto',false))setTimeout(openTuto,500);
 }
 function renderAll(){renderTop();renderFriends();renderRank();renderCustom()}
-function renderTop(){try{const d=rkGet('duel').d,r=rkName(d);el('topRec').innerHTML='<img alt="" src="'+rkImg(d)+'" style="height:20px;width:20px;vertical-align:-5px;margin-right:5px"><span style="color:'+r.c+'">'+r.n+'</span>'}catch(e){}el('svRec').textContent='Tu récord: '+stats.solo+' puntos'}
+function renderTop(){try{const d=rkGet('duel').d,r=rkName(d);el('topRec').innerHTML='<img alt="" src="'+rkImg(d)+'" style="height:20px;width:20px;vertical-align:-5px;margin-right:5px"><span style="color:'+r.c+'">'+r.n+' ›</span>'}catch(e){}el('svRec').textContent='Tu récord: '+stats.solo+' puntos'}
 
 // páginas deslizables
 const pager=el('pager');
@@ -3805,6 +3825,7 @@ Object.assign(EN_DICT,{"❌ RECHAZAR": "❌ DECLINE", "🔎 BUSCAR OTRA PARTIDA"
 Object.assign(EN_DICT,{"Buscando": "Searching", "¡RIVAL ENCONTRADO!": "OPPONENT FOUND!"});
 Object.assign(EN_DICT,{"1 vs 1 · Supervivencia": "1 vs 1 · Survival", "En pareja · contra bots o personas": "As a pair · vs bots or people", "100 jugadores · tú solo o en dúos": "100 players · solo or in duos", "🏅 RANKED · PERSONAS REALES": "🏅 RANKED · REAL PEOPLE", "🔒 PARTIDA PRIVADA (con código)": "🔒 PRIVATE GAME (with code)", "♾️ SUPERVIVENCIA": "♾️ SURVIVAL", "♾️ A VER CUÁNTO AGUANTAS": "♾️ SEE HOW LONG YOU LAST", "🏆 TÚ SOLO · 100 jugadores": "🏆 SOLO · 100 players", "👥 DÚOS · 50 equipos": "👥 DUOS · 50 teams", "👥 2 VS 2": "👥 2 VS 2", "🎯 SOLITARIO": "🎯 SOLO", "En pareja: los puntos de los dos se suman. Sin grupo, tu compañero es un bot.": "As a pair: both your points add up. Without a group, your teammate is a bot.", "«Personas reales» necesita un grupo con un amigo: buscáis otro equipo de 2 (hacen falta 4 personas).": "“Real people” needs a group with a friend: you look for another team of 2 (4 people are needed).", "🤖 CASUAL · CONTRA BOTS": "🤖 CASUAL · VS BOTS", "🌍 CASUAL · PERSONAS REALES": "🌍 CASUAL · REAL PEOPLE", "🏅🌍 RANKED · PERSONAS REALES": "🏅🌍 RANKED · REAL PEOPLE", "Tu récord: ": "Your record: ", " puntos": " points"});
 Object.assign(EN_DICT,{"Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2.": "Each division has 5 pips: you earn 1 per win. With 3 wins in a row you get 🔥 and each win gives 2.", "Sin grupo. Ve a Amigos y pulsa «👥 Grupo» junto a un amigo conectado.": "No group. Go to Friends and press “👥 Group” next to an online friend.", "← Volver al menú": "← Back to menu", "Resultado": "Result", "Victorias": "Wins", " vict. · mejor ": " wins · best "});
+Object.assign(EN_DICT,{"🏅 MI RANGO": "🏅 MY RANK", "JUGAR ▶": "PLAY ▶", "¡Has llegado a lo más alto!": "You've reached the top!", "Siguiente: ": "Next: ", " · faltan ": " · ", " victoria": " win", " victorias": " wins", " · 🔥 racha ": " · 🔥 streak ", "Para 2 vs 2 Ranked con personas necesitas un grupo con un amigo.": "For 2 vs 2 Ranked with people you need a group with a friend.", "BR dúos": "BR duos"});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
 const _trc={};let _trn=0;
 function tr(s){
@@ -4300,6 +4321,25 @@ function vsFound(name,d,cb){
   },1000);
   setTimeout(()=>{try{cb()}catch(e){}},2100);
 }
+
+/* ---- interfaz MI RANGO ---- */
+function rkHubRender(){
+  const L=[['duel','⚔️ 1 vs 1','s1Ranked'],['t2','🤝 2 vs 2','tmT2RK'],['br','🏆 Battle Royale','brOnR'],['brd','👥 BR dúos','tmDuoHK']];
+  el('rkHub').innerHTML=L.map(([k,t,btn],i)=>{
+    const r=rkGet(k),n=rkName(r.d),top=r.d>=RK_TOP,nx=top?null:rkName(r.d+1);
+    const pips=[0,1,2,3,4].map(j=>'<i class="'+(j<r.p||(top&&r.p>0)?'on':'')+'"></i>').join('');
+    const left=top?'¡Has llegado a lo más alto!':'Siguiente: '+nx.n+' · faltan '+(5-r.p)+(5-r.p===1?' victoria':' victorias');
+    return '<div class="rkH'+(i===0?' main':'')+'" style="--c:'+n.c+'"><img alt="" src="'+rkImg(r.d)+'"><div class="mid"><div class="t">'+t+(r.s>=3?' · 🔥 racha '+r.s:'')+'</div><div class="n">'+n.n+'</div><div class="pp">'+pips+'</div><div class="nx">'+left+'</div></div><button data-b="'+btn+'">JUGAR ▶</button></div>';
+  }).join('');
+}
+function rkHubOpen(){rkHubRender();showSheet('sheetRk')}
+el('topRec').onclick=el('topName').onclick=rkHubOpen;
+el('topRec').style.cursor=el('topName').style.cursor='pointer';
+el('rkHubBack').onclick=backMenu;
+el('rkHub').onclick=e=>{const b=e.target.closest&&e.target.closest('button[data-b]');if(!b)return;const id=b.getAttribute('data-b');
+  if(id==='tmT2RK'){placeGrp('sheetTeam');showSheet('sheetTeam');partyUp();return toast('Para 2 vs 2 Ranked con personas necesitas un grupo con un amigo.',4000)}
+  if(id==='tmDuoHK'){hideMenus();el(id).click();return}
+  hideMenus();el(id).click()};
 </script>
 </body>
 </html>
