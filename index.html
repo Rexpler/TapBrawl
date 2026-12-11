@@ -407,6 +407,7 @@
     <button class="big gold" id="admOk">ENTRAR</button>
   </div>
   <div id="admBox" style="display:none">
+    <div id="admUid" style="font-size:11px;color:#9ad;word-break:break-all;margin-bottom:8px;text-align:center"></div>
     <div id="admTabs"><button data-t="s" class="on">🔨 Sanciones</button><button data-t="r">📋 Reportes</button><button data-t="a">📨 Apelaciones</button></div>
     <div class="admPane" id="admP_s">
       <div class="admCard">
@@ -743,7 +744,7 @@ function fillItems(arr,t,life,flags,key){
 function ripple(x,y,col){ripples.push({x,y,col,born:performance.now()})}
 function addText(x,y,s,col,sz){texts.push({x,y,s,col,sz:sz||18,born:performance.now()})}
 function cleanTxt(s){return (s||'').replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,120)}
-function cleanName(s){return (s||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,14)}
+function cleanName(s){return (s||'').replace(/[\u0000-\u001f<>.$#\[\]\/\\]/g,'').trim().slice(0,14)}
 function validName(n){return typeof n==='string'&&/^[A-Za-z0-9_]{3,14}$/.test(n)}
 function slug(n){return String(n).toLowerCase()}
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
@@ -909,7 +910,7 @@ el('enBack').onclick=backMenu;
       if(!arr.length){box.textContent='No hay reportes.';return}
       repArr=arr;
       box.innerHTML=arr.map(r=>'<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="cursor:pointer"><b>👤 '+esc(r.by||'?')+'</b> reportó a <b>'+esc(r.u||'?')+'</b><br><span style="color:#ffd54a">'+esc(r.why||'')+'</span><br><span style="color:#aaa">'+esc((r.txt||'(sin texto)').slice(0,60))+((r.txt||'').length>60?'…':'')+'</span><br><small style="color:#888">'+(r.ts?new Date(r.ts).toLocaleString():'')+' · toca para ver completo</small></div>').join('');
-    }catch(e){box.textContent='No se pudieron leer los reportes ('+((e&&e.code)||'error')+'). Revisa las reglas de Firebase.'}
+    }catch(e){box.textContent='No se pudieron leer los reportes ('+((e&&e.code)||'error')+'). Falta tu permiso de admin: añade tu UID en Firebase (admins) y recarga.'}
   }
   try{new MutationObserver(()=>{const t=el('admMsg').textContent;if(t&&el('admP_s').style.display==='none')toast(t,3500)}).observe(el('admMsg'),{childList:true,characterData:true,subtree:true})}catch(e){}
   let appArr=[];
@@ -925,7 +926,7 @@ el('enBack').onclick=backMenu;
       appArr=arr;
       if(!arr.length){box.textContent='No hay apelaciones.';return}
       box.innerHTML=arr.map(r=>'<div class="rp" data-id="'+esc(r.id)+'" style="cursor:pointer"><b>📨 '+esc(r.name||r.id)+'</b> · '+appState(r)+'<br><span style="color:#aaa">'+esc((r.txt||'').slice(0,70))+((r.txt||'').length>70?'…':'')+'</span><br><small style="color:#888">'+(r.ts?new Date(r.ts).toLocaleString():'')+' · toca para ver completo</small></div>').join('');
-    }catch(e){box.textContent='No se pudieron leer las apelaciones ('+((e&&e.code)||'error')+'). Revisa las reglas de Firebase (appeals).'}
+    }catch(e){box.textContent='No se pudieron leer las apelaciones ('+((e&&e.code)||'error')+'). Falta tu permiso de admin: añade tu UID en Firebase (admins) y recarga.'}
   }
   function appOpen(id){
     const r=appArr.find(x=>x.id===id);if(!r)return;
@@ -1736,6 +1737,7 @@ function runDiag(){
   L.push('Internet del navegador: '+(nav.onLine===false?'NO':'sí'));
   L.push('Motor de red: '+(window.PEER_IS_LITE?'PeerLite (propio)':'PeerJS (librería)')+' · '+(netOk()?'cargado ✅':'NO cargado ❌')+(window.EXT_ERR?' · errores de scripts externos: '+window.EXT_ERR:''));
   L.push('Firebase: '+(fbMode==='fb'?'conectado ✅':(fbMode==='peer'?'no disponible → '+fbErr:(fbMode||'sin iniciar'))));
+  L.push('ID de cuenta (UID): '+myUid());
   L.push('Servidor de amigos: '+(presOk?'conectado ✅':(presMsg||'sin conectar')));
   const iWs=L.length;L.push('Servidor de emparejamiento: probando…');
   const iU=L.length;L.push('unpkg.com: probando…');
@@ -3841,6 +3843,7 @@ Object.assign(EN_DICT,{"1 vs 1 · Supervivencia": "1 vs 1 · Survival", "En pare
 Object.assign(EN_DICT,{"Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2.": "Each division has 5 pips: you earn 1 per win. With 3 wins in a row you get 🔥 and each win gives 2.", "Sin grupo. Ve a Amigos y pulsa «👥 Grupo» junto a un amigo conectado.": "No group. Go to Friends and press “👥 Group” next to an online friend.", "← Volver al menú": "← Back to menu", "Resultado": "Result", "Victorias": "Wins", " vict. · mejor ": " wins · best "});
 Object.assign(EN_DICT,{"🏅 MI RANGO": "🏅 MY RANK", "JUGAR ▶": "PLAY ▶", "¡Has llegado a lo más alto!": "You've reached the top!", "Siguiente: ": "Next: ", " · faltan ": " · ", " victoria": " win", " victorias": " wins", " · 🔥 racha ": " · 🔥 streak ", "Para 2 vs 2 Ranked con personas necesitas un grupo con un amigo.": "For 2 vs 2 Ranked with people you need a group with a friend.", "BR dúos": "BR duos"});
 Object.assign(EN_DICT,{"Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2. En Battle Royale (solo) sube según tu puesto: TOP 1 = +1 rango entero · 2-3 = +3 palitos · 4-10 = +2 · 11-40 = +1 · 41-60 = 0 · 61-100 = −1.": "Each division has 5 pips: you earn 1 per win. With 3 wins in a row you get 🔥 and each win gives 2. In Battle Royale (solo) you move by placement: TOP 1 = +1 full rank · 2-3 = +3 pips · 4-10 = +2 · 11-40 = +1 · 41-60 = 0 · 61-100 = −1.", "Puesto #": "Place #", "¡TOP 1! Subes un rango entero": "TOP 1! You rise a full rank", " palito": " pip", " palitos": " pips", "−1 palito": "−1 pip"});
+Object.assign(EN_DICT,{"Falta tu permiso de admin: añade tu UID en Firebase (admins) y recarga.": "Missing admin permission: add your UID in Firebase (admins) and reload.", "ID de cuenta (UID): ": "Account ID (UID): ", "Tu UID: ": "Your UID: "});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
 const _trc={};let _trn=0;
 function tr(s){
@@ -4355,6 +4358,9 @@ el('rkHub').onclick=e=>{const b=e.target.closest&&e.target.closest('button[data-
   if(id==='tmT2RK'){placeGrp('sheetTeam');showSheet('sheetTeam');partyUp();return toast('Para 2 vs 2 Ranked con personas necesitas un grupo con un amigo.',4000)}
   if(id==='tmDuoHK'){hideMenus();el(id).click();return}
   hideMenus();el(id).click()};
+
+function myUid(){try{return firebase.auth().currentUser.uid}catch(e){return '(sin sesión)'}}
+setInterval(()=>{try{const b=el('admBox');if(b&&b.style.display!=='none'){const u=myUid();el('admUid').innerHTML='Tu UID: <b style="user-select:all">'+esc(u)+'</b>';}}catch(e){}},1200);
 </script>
 </body>
 </html>
