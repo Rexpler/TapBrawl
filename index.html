@@ -125,6 +125,20 @@
   #vsFlash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:30}
   #vsBox.shake{animation:vsSh .35s}
   @keyframes vsSh{0%,100%{transform:translate(0)}20%{transform:translate(-9px,4px)}40%{transform:translate(8px,-5px)}60%{transform:translate(-6px,3px)}80%{transform:translate(4px,-2px)}}
+  .who{min-width:0}#topName{font-size:20px!important}#topRec{font-size:13px!important;color:#ccc!important;margin-top:2px;white-space:nowrap}
+  h3.hh{margin:2px 0 0;font-size:14px;color:#ffd54a;letter-spacing:.5px}
+  #pgPlay{justify-content:center;gap:clamp(8px,1.8vh,16px);padding-bottom:clamp(8px,2vh,18px)}
+  #pgPlay .logo{font-size:clamp(30px,5.5vh,44px);margin:0}
+  #pgPlay .card{flex:1 1 0;min-height:0;max-height:200px;display:flex;flex-direction:column;justify-content:center;padding:0 18px}
+  #pgPlay .card b{font-size:clamp(18px,3.1vh,24px)}
+  .sheet{padding:clamp(10px,2.4vh,22px);gap:clamp(5px,1.1vh,12px)}
+  .sheet h1{font-size:clamp(22px,3.8vh,30px)}
+  .sheet .big,#mPl .big{padding:clamp(8px,1.6vh,14px) 20px;font-size:clamp(13px,2.1vh,17px)}
+  .sheet .ghost,#mPl .ghost{padding:clamp(6px,1.1vh,10px) 18px;font-size:clamp(12px,1.8vh,14px)}
+  #mPl{gap:clamp(5px,1.1vh,12px);justify-content:center;overflow-y:auto}
+  #mPl h1{font-size:clamp(22px,3.8vh,30px);margin:0}
+  #mPl h3.hh{margin:2px 0 0;font-size:14px;color:#ffd54a}
+  #mPl p{margin:0;max-width:340px;font-size:12px;color:#bbb;line-height:1.35;text-align:center}
   #end.lk #againBtn,#end.lk #srchBtn{opacity:.4;pointer-events:none}
   #admMsg{min-height:22px;margin:0;font-size:14px;text-align:center}
   .admNote{font-size:12px;color:#777;margin:0;text-align:center}
@@ -165,6 +179,7 @@
   .rkB.fire{border-color:#ff7a00;box-shadow:0 0 14px #ff7a0088}
   @keyframes rkPop{0%{transform:scaleY(2.2);filter:brightness(2.2)}100%{transform:none;filter:none}}
   @keyframes rkBad{0%{transform:scaleY(1.8)}100%{transform:none}}
+  @media (max-width:410px){#helpBtn{font-size:0!important;padding:9px 11px!important;margin-right:50px!important}#helpBtn::before{content:'❓';font-size:17px}.topbar{gap:6px;padding-left:12px;padding-right:12px}#enChip{padding:9px 8px!important}#setBtn{margin-left:6px!important}}
 </style>
 </head>
 <body>
@@ -174,7 +189,7 @@
 
 <!-- MENÚ PRINCIPAL (desliza ← →) -->
 <div class="menu" id="menu">
-  <div class="topbar"><div class="avatar" id="avatar">?</div><div><div id="topName">—</div><div id="topRec"></div></div><button class="sm" id="enChip" style="margin-left:auto;padding:9px 10px;font-weight:700;color:#ffe600">⚡5/5</button><button class="sm" id="setBtn" aria-label="Ajustes" style="margin-left:8px;padding:9px 12px;font-size:18px;line-height:1">⚙️</button><button class="sm" id="helpBtn" style="margin-left:8px;margin-right:52px;padding:9px 12px">❓ Ayuda</button></div>
+  <div class="topbar"><div class="avatar" id="avatar" style="display:none">?</div><div class="who"><div id="topName">—</div><div id="topRec"></div></div><button class="sm" id="enChip" style="margin-left:auto;padding:9px 10px;font-weight:700;color:#ffe600">⚡5/5</button><button class="sm" id="setBtn" aria-label="Ajustes" style="margin-left:8px;padding:9px 12px;font-size:18px;line-height:1">⚙️</button><button class="sm" id="helpBtn" style="margin-left:8px;margin-right:52px;padding:9px 12px">❓ Ayuda</button></div>
   <div class="pager" id="pager">
 
     <section class="page" id="pgCustom">
@@ -204,11 +219,9 @@
     <section class="page" id="pgPlay">
       <div class="logo">TAP BRAWL</div>
       <div class="tag">Toca rápido · evita las bombas</div>
-      <button class="card c1" id="mDuel"><b>⚔️ 1 VS 1</b><small>Online contra otra persona</small></button>
-      <button class="card c2" id="mBR"><b>🏆 BATTLE ROYALE</b><small>100 jugadores · el último en pie</small></button>
-      <button class="card c3" id="mSolo"><b>🎯 SOLITARIO</b><small>Practica contra la máquina o a ver hasta dónde llegas</small></button>
-      <button class="card c1" id="mTeam" style="background:linear-gradient(135deg,#e91e63,#ff6d00);box-shadow:0 0 26px #ff4d6d66"><b>👥 EQUIPOS</b><small>2 vs 2 · Battle Royale de dúos</small></button>
-      <div class="tag">← personalizar y amigos</div>
+      <button class="card c3" id="mSolo"><b>🎯 SOLITARIO</b><small>1 vs 1 · Supervivencia</small></button>
+      <button class="card c1" id="mTeam" style="background:linear-gradient(135deg,#e91e63,#ff6d00);box-shadow:0 0 26px #ff4d6d66"><b>👥 2 VS 2</b><small>En pareja · contra bots o personas</small></button>
+      <button class="card c2" id="mBR"><b>🏆 BATTLE ROYALE</b><small>100 jugadores · tú solo o en dúos</small></button>
     </section>
 
 
@@ -252,71 +265,65 @@
   </nav>
 </div>
 
-<!-- 1 VS 1 -->
-<div class="sheet" id="sheet1v1">
-  <h1>⚔️ 1 VS 1</h1>
-  <button class="big blue" id="s1Casual">🎲 CASUAL</button>
-  <p>Partida rápida contra alguien que esté buscando. No cuenta para el ranking.</p>
-  <button class="big" id="s1Ranked" style="background:#c62828">🏅 RANKED</button>
-  <p>Contra alguien que esté buscando Ranked. Cuenta para los rankings.</p>
-  <button class="big gold" id="s1Priv">🔒 PRIVADA</button>
-  <p>Con código, para jugar con un amigo. No cuenta para el ranking.</p>
-  <div id="privBox" style="display:none;flex-direction:column;align-items:center;gap:10px">
+<!-- 1 VS 1 (vacío: ahora todo está en SOLITARIO) -->
+<div class="sheet" id="sheet1v1"></div>
+
+<!-- SOLITARIO -->
+<div class="sheet" id="sheetSolo">
+  <h1>🎯 SOLITARIO</h1>
+  <h3 class="hh">⚔️ 1 VS 1</h3>
+  <button class="big green" id="sMachine">🤖 CASUAL · CONTRA BOTS</button>
+  <label class="muted">Dificultad:
+    <select id="botDiff"><option value="normal">Normal</option><option value="dificil" selected>Difícil</option><option value="pesadilla">Pesadilla</option></select>
+  </label>
+  <button class="big blue" id="s1Casual">🌍 CASUAL · PERSONAS REALES</button>
+  <button class="big" id="s1Ranked" style="background:#c62828">🏅 RANKED · PERSONAS REALES</button>
+  <button class="big gold" id="s1Priv">🔒 PARTIDA PRIVADA (con código)</button>
+  <div id="privBox" style="display:none;flex-direction:column;align-items:center;gap:8px">
     <p>Crea una partida y pasa el código a tu rival, o escribe el código que te hayan pasado.</p>
     <button class="big green" id="createBtn">CREAR PARTIDA</button>
     <input id="codeInput" maxlength="5" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters">
     <button class="big blue" id="joinBtn">UNIRME</button>
   </div>
-  <button class="big ghost" id="s1Back">← Volver</button>
-</div>
-
-<!-- SOLITARIO -->
-<div class="sheet" id="sheetSolo">
-  <h1>🎯 SOLITARIO</h1>
-  <button class="big green" id="sMachine">🤖 CONTRA LA MÁQUINA</button>
-  <label class="muted">Dificultad:
-    <select id="botDiff"><option value="normal">Normal</option><option value="dificil" selected>Difícil</option><option value="pesadilla">Pesadilla</option></select>
-  </label>
-  <button class="big gold" id="sSurv">♾️ SUPERVIVENCIA</button>
-  <p>Toca los círculos sin dejar que se escapen. Cada círculo perdido y cada bomba te quitan vida, y tocar fuera resta 1 punto. ¿Hasta dónde llegas?<br><b id="svRec"></b></p>
+  <h3 class="hh">♾️ SUPERVIVENCIA</h3>
+  <button class="big gold" id="sSurv">♾️ A VER CUÁNTO AGUANTAS</button>
+  <p><b id="svRec"></b></p>
   <button class="big ghost" id="sSoloBack">← Volver</button>
+  <button id="s1Back" style="display:none"></button>
 </div>
 
-<!-- BATTLE ROYALE -->
+<!-- 2 VS 2 -->
 <div class="sheet" id="sheetTeam">
-  <h1>👥 EQUIPOS</h1>
-  <p>Juega en pareja: los puntos de los dos <b>se suman</b>. Si uno falla, cae el equipo entero. Sin grupo, tu compañero es un bot. Con un amigo en grupo, el 2 vs 2 es de verdad entre vosotros dos (los rivales son bots).</p>
-  <h3 style="margin:6px 0">⚔️ 2 VS 2</h3>
+  <h1>👥 2 VS 2</h1>
+  <p>En pareja: los puntos de los dos se suman. Sin grupo, tu compañero es un bot.</p>
   <button class="big blue" id="tmT2">🤖 CASUAL · CONTRA BOTS</button>
   <button class="big" id="tmRnd" style="background:#6a1b9a;color:#fff">🎲 CASUAL · COMPAÑERO ALEATORIO</button>
   <button class="big" id="tmT2R" style="background:#00897b;color:#fff">🌍 CASUAL · PERSONAS REALES</button>
   <button class="big" id="tmT2RK" style="background:#8e1a1a;color:#fff">🏅🌍 RANKED · PERSONAS REALES</button>
-  <p>Dos duelos 1 vs 1 a la vez. «Personas reales» necesita un grupo: buscáis otro equipo de 2 (no empieza hasta que haya 4 personas) y cada uno de tu pareja se enfrenta a uno del otro equipo. Ranked solo se empareja con equipos Ranked y cuenta tus victorias.</p>
-  <h3 style="margin:6px 0">🏆 BATTLE ROYALE DÚOS</h3>
-  <button class="big" id="tmDuo" style="background:#ff9800;color:#1b1500">🤖 CASUAL · CONTRA BOTS</button>
-  <button class="big" id="tmDuoH" style="background:#00897b;color:#fff;">🌍 CASUAL · PERSONAS REALES</button>
-  <button class="big" id="tmDuoHK" style="background:#8e1a1a;color:#fff;">🏅🌍 RANKED · PERSONAS REALES</button>
-  <p>50 equipos de 2. Cae el equipo con menos puntos sumados. Con personas reales: si entra otra persona buscando dúos, sois pareja; si no, tu compañero es un bot y el resto de huecos también.</p>
-  <p id="tmParty" style="color:#ffd54a"></p>
-  <button class="big ghost" id="tmGrp">👥 Crear grupo con un amigo</button>
-  <button class="big ghost" id="tmLeave" style="display:none">🚪 Salir del grupo</button>
+  <p>«Personas reales» necesita un grupo con un amigo: buscáis otro equipo de 2 (hacen falta 4 personas).</p>
+  <div id="grpBox" style="display:flex;flex-direction:column;align-items:center;gap:8px">
+    <p id="tmParty" style="color:#ffd54a"></p>
+    <button class="big ghost" id="tmGrp">👥 Crear grupo con un amigo</button>
+    <button class="big ghost" id="tmLeave" style="display:none">🚪 Salir del grupo</button>
+  </div>
   <button class="big ghost" id="tmBack">← Volver al menú</button>
 </div>
 
 <!-- BATTLE ROYALE -->
 <div class="sheet" id="sheetBR">
   <h1>🏆 BATTLE ROYALE</h1>
-  <p>100 jugadores (tú + 99 bots en esta prueba). Círculo = <b>+1</b>, bomba = <b>−3</b>, tocar fuera = <b>−1</b>. Los puntos se <b>acumulan</b> toda la partida. El primer eliminado cae a los 30 s, luego uno cada 5 s y, cuando quedan 30, uno cada 10 s: el de menos puntos. Cuando quedan 90, 80, 70… 10 jugadores sale el <b>semáforo</b>: toca al ponerse verde; quien se adelante o sea el más lento, fuera. <b>La velocidad sube solo con cada semáforo.</b></p>
-  <label class="muted">Ritmo:
-    <select id="brSpeed"><option value="normal" selected>Normal (30 s, luego cada 5 s; con 30 vivos, cada 10 s)</option><option value="rapido">Rápido para probar</option></select>
+  <label class="muted" style="display:none">Ritmo:
+    <select id="brSpeed"><option value="normal" selected>Normal</option><option value="rapido">Rápido para probar</option></select>
   </label>
-  <button class="big blue" id="brStart">🎲 CASUAL · contra bots</button>
-  <p>Práctica contra bots. No cuenta para el ranking.</p>
-  <button class="big blue" id="brOnC">🌐 CASUAL ONLINE · personas reales</button>
-  <p>Entras en una sala con otras personas (se espera ~20 s a que se junten). Los huecos hasta 100 se rellenan con bots. No cuenta para el ranking.</p>
-  <button class="big" id="brOnR" style="background:#c62828">🌐 RANKED ONLINE · personas reales</button>
-  <p>Igual, pero en la sala RANKED y cuenta para los rankings.</p>
-  <button class="big ghost" id="brOnline" style="opacity:.65">🔒 PRIVADO · próximamente</button>
+  <h3 class="hh">🏆 TÚ SOLO · 100 jugadores</h3>
+  <button class="big" id="brStart" style="background:#2b3cff">🤖 CASUAL · CONTRA BOTS</button>
+  <button class="big" id="brOnC" style="background:#00897b">🌍 CASUAL · PERSONAS REALES</button>
+  <button class="big" id="brOnR" style="background:#c62828">🏅 RANKED · PERSONAS REALES</button>
+  <h3 class="hh">👥 DÚOS · 50 equipos</h3>
+  <button class="big" id="tmDuo" style="background:#ff9800;color:#1b1500">🤖 CASUAL · CONTRA BOTS</button>
+  <button class="big" id="tmDuoH" style="background:#00897b;color:#fff;">🌍 CASUAL · PERSONAS REALES</button>
+  <button class="big" id="tmDuoHK" style="background:#8e1a1a;color:#fff;">🏅🌍 RANKED · PERSONAS REALES</button>
+  <button class="big ghost" id="brOnline" style="display:none"></button>
   <button class="big ghost" id="brBack">← Volver</button>
 </div>
 
@@ -1095,7 +1102,7 @@ function initProfile(){
   if(!LS.get('tb_tuto',false))setTimeout(openTuto,500);
 }
 function renderAll(){renderTop();renderFriends();renderRank();renderCustom()}
-function renderTop(){el('topRec').textContent='🎯 Récord '+stats.solo+' · 🏆 '+stats.brWins+' victorias BR';el('svRec').textContent='Tu récord: '+stats.solo+' puntos'}
+function renderTop(){try{const d=rkGet('duel').d,r=rkName(d);el('topRec').innerHTML='<img alt="" src="'+rkImg(d)+'" style="height:20px;width:20px;vertical-align:-5px;margin-right:5px"><span style="color:'+r.c+'">'+r.n+'</span>'}catch(e){}el('svRec').textContent='Tu récord: '+stats.solo+' puntos'}
 
 // páginas deslizables
 const pager=el('pager');
@@ -1112,7 +1119,8 @@ function onPageShown(){if(Date.now()-lastProbe>8000)probeAll()}
 // menú principal
 /* modo con 3 páginas deslizables: se reutilizan (se mueven) los bloques de Personalizar, del modo y del Ranking */
 let modeOpen=null;
-const MODE_CAT={sheet1v1:'duel',sheetBR:'br',sheetSolo:'solo'};
+const MODE_CAT={sheet1v1:'duel',sheetBR:'br',sheetSolo:'duel'};
+function placeGrp(id){const g2=el('grpBox'),sh=el(id);if(!g2||!sh)return;const last=sh.lastElementChild;if(id==='sheetBR')sh.insertBefore(g2,el('brBack'));else sh.insertBefore(g2,el('tmBack'))}
 function moveKids(from,to,skipLast){const k=[...from.children];if(skipLast)k.pop();k.forEach(n=>to.appendChild(n));return k}
 function modeRestore(){
   if(!modeOpen)return;
@@ -1137,8 +1145,7 @@ function openMode(sheet){
 function mSetNav(i){for(let k=0;k<3;k++)el('mn'+k).classList.toggle('on',k===i)}
 el('mPager').addEventListener('scroll',()=>{const p=el('mPager');mSetNav(Math.round(p.scrollLeft/Math.max(1,p.clientWidth)))});
 for(let k=0;k<3;k++)el('mn'+k).onclick=()=>{const p=el('mPager');p.scrollTo({left:k*p.clientWidth,behavior:'smooth'})};
-el('mDuel').onclick=()=>openMode('sheet1v1');
-el('mBR').onclick=()=>openMode('sheetBR');
+el('mBR').onclick=()=>{placeGrp('sheetBR');openMode('sheetBR')};
 el('mSolo').onclick=()=>openMode('sheetSolo');
 el('rankBack').onclick=backMenu;
 var arcadeOn=false;
@@ -1567,7 +1574,7 @@ function rkApply(cat,res){
     if(r.p<0){if(r.d>0){r.d--;r.p=4}else r.p=0}
   }
   info.nd=r.d;info.np=r.p;info.streak=r.s;info.up=r.d>o.d;info.down=r.d<o.d;
-  saveAll();return info;
+  saveAll();try{renderTop()}catch(e){}return info;
 }
 function rkBox(d,p,info){
   const n=rkName(d);let pips='';
@@ -2555,7 +2562,7 @@ function drawTT(t){
   drawFx(t);
   if(tt.ph==='count')drawCountdown(tt.playStart-t);else if(t-tt.go<700)drawGo();
 }
-el('mTeam').onclick=()=>{showSheet('sheetTeam');partyUp()};
+el('mTeam').onclick=()=>{placeGrp('sheetTeam');showSheet('sheetTeam');partyUp()};
 el('tmBack').onclick=()=>backMenu();
 function go2B(){
   if(party&&party.ready){
@@ -3796,6 +3803,8 @@ Object.assign(EN_DICT,{"Tu apelación está en revisión. Te avisaremos aquí.":
 Object.assign(EN_DICT,{"Contraseña de admin": "Admin password", "🔨 Sanciones": "🔨 Sanctions", "Sanciones": "Sanctions", "📋 Reportes": "📋 Reports", "Reportes": "Reports", "📨 Apelaciones": "📨 Appeals", "Apelaciones": "Appeals", "👤 Jugador": "👤 Player", "📝 Motivo": "📝 Reason", "(lo verá el jugador)": "(the player will see it)", "⏱ 1 hora": "⏱ 1 hour", "♾️ Permanente": "♾️ Permanent", "🚫 BANEAR": "🚫 BAN", "✅ QUITAR BANEO": "✅ LIFT BAN", "DAR": "GIVE", "QUITAR": "REMOVE", "🛡 Los administradores no se pueden banear. El jugador tiene que existir (haber abierto el juego). Los cambios se aplican aunque no esté conectado.": "🛡 Admins can't be banned. The player must exist (have opened the game). Changes apply even if they're not online.", "🔄 Actualizar reportes": "🔄 Refresh reports", "🔄 Actualizar apelaciones": "🔄 Refresh appeals", "Actualizar apelaciones": "Refresh appeals", "Actualizar reportes": "Refresh reports", "← Volver": "← Back", "Cargando…": "Loading…", "Sin conexión con Firebase.": "No connection to Firebase.", "Aceptada": "Accepted", "Rechazada": "Rejected", "Pendiente": "Pending", "📨 Apelación": "📨 Appeal", "Apelación": "Appeal", "Motivo del baneo:": "Ban reason:", "Motivo del baneo": "Ban reason", "(sin motivo)": "(no reason)", "(sin texto)": "(no text)", "Baneo:": "Ban:", "hasta ": "until ", "permanente": "permanent", "· toca para ver completo": "· tap to see full", "Tu respuesta": "Your reply", "Ej: Revisado, se levanta el baneo": "E.g.: Reviewed, ban lifted", "✅ Aceptar y quitar baneo": "✅ Accept and lift ban", "❌ Rechazar (mantener baneo)": "❌ Reject (keep ban)", "🗑 Borrar": "🗑 Delete", "← Lista": "← List", "📋 Reporte": "📋 Report", "Quién reporta:": "Reported by:", "Reportado:": "Reported:", "Motivo:": "Reason:", "💬 Mensaje completo:": "💬 Full message:", "🚫 Banear a ": "🚫 Ban ", "Banear": "Ban", "Enviando…": "Sending…", "Contraseña incorrecta": "Wrong password", "✅ Baneo quitado a ": "✅ Ban lifted for ", " es administrador y no se puede banear.": " is an admin and can't be banned.", "Apelación aceptada": "Appeal accepted", "Apelación rechazada": "Appeal rejected", " (tiene que tener el juego abierto)": " (they must have the game open)", " no está conectado ahora (tiene que tener el juego abierto).": " is not online right now (they must have the game open).", "❌ Baneo quitado": "❌ Ban lifted", "✅ Baneo quitado": "✅ Ban lifted", "Se levanta en ": "Lifts in ", "Motivo: ": "Reason: ", "⭐ Premium estará disponible cuando la app esté en las tiendas.": "⭐ Premium will be available when the app is in the stores.", "Todavía no hay reportes": "No reports yet", "Te has quedado sin partidas. Mira un anuncio para jugar 1 partida, o espera: llega 1 gratis en ": "You're out of games. Watch an ad to play 1 game, or wait: 1 free one arrives in "});
 Object.assign(EN_DICT,{"❌ RECHAZAR": "❌ DECLINE", "🔎 BUSCAR OTRA PARTIDA": "🔎 FIND ANOTHER GAME", "✅ ACEPTAR": "✅ ACCEPT", " acepte la revancha…": " to accept the rematch…", " quiere la revancha": " wants a rematch", " no quiere revancha.": " doesn't want a rematch.", "Esperando a que ": "Waiting for ", " no ha respondido. Puedes volver a intentarlo.": " didn't answer. You can try again.", "REVANCHA": "REMATCH"});
 Object.assign(EN_DICT,{"Buscando": "Searching", "¡RIVAL ENCONTRADO!": "OPPONENT FOUND!"});
+Object.assign(EN_DICT,{"1 vs 1 · Supervivencia": "1 vs 1 · Survival", "En pareja · contra bots o personas": "As a pair · vs bots or people", "100 jugadores · tú solo o en dúos": "100 players · solo or in duos", "🏅 RANKED · PERSONAS REALES": "🏅 RANKED · REAL PEOPLE", "🔒 PARTIDA PRIVADA (con código)": "🔒 PRIVATE GAME (with code)", "♾️ SUPERVIVENCIA": "♾️ SURVIVAL", "♾️ A VER CUÁNTO AGUANTAS": "♾️ SEE HOW LONG YOU LAST", "🏆 TÚ SOLO · 100 jugadores": "🏆 SOLO · 100 players", "👥 DÚOS · 50 equipos": "👥 DUOS · 50 teams", "👥 2 VS 2": "👥 2 VS 2", "🎯 SOLITARIO": "🎯 SOLO", "En pareja: los puntos de los dos se suman. Sin grupo, tu compañero es un bot.": "As a pair: both your points add up. Without a group, your teammate is a bot.", "«Personas reales» necesita un grupo con un amigo: buscáis otro equipo de 2 (hacen falta 4 personas).": "“Real people” needs a group with a friend: you look for another team of 2 (4 people are needed).", "🤖 CASUAL · CONTRA BOTS": "🤖 CASUAL · VS BOTS", "🌍 CASUAL · PERSONAS REALES": "🌍 CASUAL · REAL PEOPLE", "🏅🌍 RANKED · PERSONAS REALES": "🏅🌍 RANKED · REAL PEOPLE", "Tu récord: ": "Your record: ", " puntos": " points"});
+Object.assign(EN_DICT,{"Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2.": "Each division has 5 pips: you earn 1 per win. With 3 wins in a row you get 🔥 and each win gives 2.", "Sin grupo. Ve a Amigos y pulsa «👥 Grupo» junto a un amigo conectado.": "No group. Go to Friends and press “👥 Group” next to an online friend.", "← Volver al menú": "← Back to menu", "Resultado": "Result", "Victorias": "Wins", " vict. · mejor ": " wins · best "});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
 const _trc={};let _trn=0;
 function tr(s){
@@ -4250,9 +4259,9 @@ function endAnim(w,l,tie){
 }
 
 /* ---- pantalla VS al buscar 1 vs 1 ---- */
-let vsOn=false;const _rkImgC={};
+var vsOn=false;
 function rkImg(d){
-  d=Math.max(0,Math.min(RK_TOP,d|0));if(_rkImgC[d])return _rkImgC[d];
+  d=Math.max(0,Math.min(RK_TOP,d|0));const C=(window._rkc=window._rkc||{});if(C[d])return C[d];
   const r=rkName(d),cv=document.createElement('canvas');cv.width=cv.height=160;const x=cv.getContext('2d');
   const gr=x.createLinearGradient(0,0,0,160);gr.addColorStop(0,'#fff');gr.addColorStop(.25,r.c);gr.addColorStop(1,'#000');
   x.shadowColor=r.c;x.shadowBlur=14;x.fillStyle=gr;x.beginPath();x.moveTo(80,8);x.lineTo(142,34);x.lineTo(134,100);x.quadraticCurveTo(128,134,80,154);x.quadraticCurveTo(32,134,26,100);x.lineTo(18,34);x.closePath();x.fill();
@@ -4261,7 +4270,7 @@ function rkImg(d){
   x.font='46px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(r.e,80,70);
   x.font='bold 22px system-ui';x.fillStyle='#fff';x.textBaseline='alphabetic';
   const dv=d>=RK_TOP?'★':(['III','II','I'])[d%3];x.fillText(dv,80,130);
-  return _rkImgC[d]=cv.toDataURL();
+  return C[d]=cv.toDataURL();
 }
 function vsCard(name,d){const r=rkName(d);return '<img alt="" src="'+rkImg(d)+'"><div class="vn">'+esc(name)+'</div><div class="vr" style="color:'+r.c+'">'+r.n+'</div>'}
 function vsOpen(){
