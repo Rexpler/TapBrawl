@@ -2223,7 +2223,7 @@ function partyBRHost(){
   bn={party:true,role:'host',kind:'casual',humans:[{conn:party.cn,p:matep,gid:1}],state:'play',lastSnap:0};
   psend({t:'pgo',k:'br'});
   psend({k:'start',ro:players.map(p=>p.name),hl:[0,1],you:1,kind:'casual',duo:1});
-  brKind='casual';brMake(players,BR_TIMING.normal,true,true);br.duo=true;
+  brKind='casual';brMake(players,BR_TIMING.normal,true,true);br.duo=true;br.pty=true;
   againAction=()=>{if(party&&party.ready&&party.role==='host')partyBRHost();else toast('Espera a que el líder inicie otra')};
 }
 function partyBRGuest(){
@@ -3130,6 +3130,18 @@ function checkBrEnd(){
     el('endTitle').textContent=o.win?'¡CAMPEONES! 🏆':'EQUIPO ELIMINADO 💀';
     el('endSub').textContent=(o.win?'¡Sois el último equipo en pie!':'Puesto #'+o.place+' de '+(BR_PLAYERS/2)+' equipos · Causa: '+o.cause)+' · Equipo: '+(h.score+mt.score)+' pts (tú '+h.score+' + '+mt.name.replace('🤝 ','')+' '+mt.score+') · '+fmtT(br.t);
     el('againBtn').style.display='';el('againBtn').textContent='JUGAR OTRA VEZ';el('end').style.display='flex';
+    if(br.pty&&party&&party.ready){
+      party.prqIn=false;
+      if(party.role==='host'){
+        againAction=()=>{
+          party.askAct=()=>partyBRHost();psend({t:'prq'});
+          el('againBtn').style.display='none';el('endSub').textContent='⏳ Esperando a que '+party.mate+' acepte otra partida…';
+          clearTimeout(party.askT);party.askT=setTimeout(()=>{if(party&&party.askAct){party.askAct=null;el('againBtn').style.display='';el('endSub').textContent=party.mate+' no ha respondido. Puedes volver a intentarlo.'}},25000);
+        };
+      }else{
+        againAction=()=>{};el('againBtn').style.display='none';el('endSub').textContent=(el('endSub').textContent+' · Solo el líder ('+party.mate+') puede empezar otra partida.').slice(0,260);
+      }
+    }
     return;
   }
   rollMonth();
@@ -3304,7 +3316,7 @@ function brGuestData(m){
     brMake(arr,BR_TIMING.normal,true,false);
     if(m.duo){arr.forEach(p=>{p.team=p.gid>>1});br.duo=true}
     br.byGid={};arr.forEach(p=>br.byGid[p.gid]=p);br.me=me2;br.lastSc=0;
-    againAction=()=>{brNetClose();startBROnline(brKind)};
+    if(b.party){br.pty=true;againAction=()=>{}}else againAction=()=>{brNetClose();startBROnline(brKind)};
     return;
   }
   if(!br||!br.net||br.hostNet)return;
