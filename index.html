@@ -269,6 +269,7 @@
   <p>Juega en pareja: los puntos de los dos <b>se suman</b>. Si uno falla, cae el equipo entero. Sin grupo, tu compañero es un bot. Con un amigo en grupo, el 2 vs 2 es de verdad entre vosotros dos (los rivales son bots).</p>
   <h3 style="margin:6px 0">⚔️ 2 VS 2</h3>
   <button class="big blue" id="tmT2">🤖 CASUAL · CONTRA BOTS</button>
+  <button class="big" id="tmRnd" style="background:#6a1b9a;color:#fff">🎲 CASUAL · COMPAÑERO ALEATORIO</button>
   <button class="big" id="tmT2R" style="background:#00897b;color:#fff">🌍 CASUAL · PERSONAS REALES</button>
   <button class="big" id="tmT2RK" style="background:#8e1a1a;color:#fff">🏅🌍 RANKED · PERSONAS REALES</button>
   <p>Dos duelos 1 vs 1 a la vez. «Personas reales» necesita un grupo: buscáis otro equipo de 2 (no empieza hasta que haya 4 personas) y cada uno de tu pareja se enfrenta a uno del otro equipo. Ranked solo se empareja con equipos Ranked y cuenta tus victorias.</p>
@@ -843,7 +844,7 @@ el('enBack').onclick=backMenu;
   let repArr=[];
   function repOpen(id){
     const r=repArr.find(x=>x.id===id);if(!r)return;
-    el('admRep').innerHTML='<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="font-size:15px;line-height:1.5"><b>📋 Reporte</b><br>👤 <b>Quién reporta:</b> '+esc(r.by||'?')+'<br>🎯 <b>Reportado:</b> '+esc(r.u||'?')+'<br>⚠️ <b>Motivo:</b> '+esc(r.why||'')+'<br>🕒 '+(r.ts?new Date(r.ts).toLocaleString():'')+'<br><br><b>💬 Mensaje completo:</b><div style="background:#0b0b12;border-radius:8px;padding:8px;margin:4px 0 8px">'+esc(r.txt||'(sin texto)')+'</div><b>Castigo:</b><input id="rpWhy" maxlength="100" value="'+esc(r.why||'')+'" placeholder="Motivo del baneo" style="width:100%;margin:4px 0"><select id="rpDur" style="width:100%;font-size:16px;padding:8px;margin-bottom:8px;background:#15151f;color:#fff;border:1px solid #333;border-radius:8px"><option value="3600000">1 hora</option><option value="86400000">1 día</option><option value="259200000">3 días</option><option value="604800000">7 días</option><option value="2592000000">30 días</option><option value="0" selected>Permanente</option></select><br><button class="sm" data-a="ban" style="background:#c62828;color:#fff">🚫 Banear a '+esc(r.u||'')+'</button><button class="sm" data-a="del">🗑 Borrar</button><button class="sm" data-a="back">← Lista</button></div>';
+    el('admRep').innerHTML='<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="font-size:15px;line-height:1.5"><b>📋 Reporte</b><br>👤 <b>Quién reporta:</b> '+esc(r.by||'?')+'<br>🎯 <b>Reportado:</b> '+esc(r.u||'?')+'<br>⚠️ <b>Motivo:</b> '+esc(r.why||'')+'<br>🕒 '+(r.ts?new Date(r.ts).toLocaleString():'')+'<br><br><b>💬 Mensaje completo:</b><div style="background:#0b0b12;border-radius:8px;padding:8px;margin:4px 0 8px">'+esc(r.txt||'(sin texto)')+'</div>'+chatHtml(r)+'<b>Castigo:</b><input id="rpWhy" maxlength="100" value="'+esc(r.why||'')+'" placeholder="Motivo del baneo" style="width:100%;margin:4px 0"><select id="rpDur" style="width:100%;font-size:16px;padding:8px;margin-bottom:8px;background:#15151f;color:#fff;border:1px solid #333;border-radius:8px"><option value="3600000">1 hora</option><option value="86400000">1 día</option><option value="259200000">3 días</option><option value="604800000">7 días</option><option value="2592000000">30 días</option><option value="0" selected>Permanente</option></select><br><button class="sm" data-a="ban" style="background:#c62828;color:#fff">🚫 Banear a '+esc(r.u||'')+'</button><button class="sm" data-a="del">🗑 Borrar</button><button class="sm" data-a="back">← Lista</button></div>';
   }
   async function loadReps(){
     const box=el('admRep');
@@ -912,7 +913,7 @@ el('enAd').onclick=()=>{const b=el('enAd');b.disabled=true;let k=5;b.textContent
     enTick();enS.n=Math.min(EN_MAX,enS.n+1);if(enS.n>=EN_MAX)enS.t=Date.now();enSave();b.disabled=false;b.textContent='📺 Ver anuncio y jugar 1 partida';enRender();const pd=enPend;enPend='';if(pd&&el(pd)){backMenu();setTimeout(()=>el(pd).click(),150)}},1000)};
 el('enPrem').onclick=()=>toast('⭐ Premium estará disponible cuando la app esté en las tiendas.',3500);
 setInterval(enRender,1000);
-function msReset(){try{rkShow(null)}catch(e){}
+function msReset(){try{rkShow(null);socEnd([])}catch(e){}
   if(!(mode==='duel'&&duelKind==='private'))enUse();ms.hits=0;ms.bombs=0;ms.strays=0;ms.streak=0;ms.best=0;ms.t0=performance.now();ms.pulse=0}
 function hitFx(x,y){
   ms.hits++;ms.streak++;if(ms.streak>ms.best)ms.best=ms.streak;ms.pulse=performance.now();
@@ -1050,6 +1051,9 @@ function netOk(){return typeof window!=='undefined'&&!!window.Peer}
 el('regBtn').onclick=()=>{
   const n=el('regName').value.trim();
   if(!validName(n)){el('regMsg').textContent='Nombre no válido: 3-14 caracteres, solo letras, números o _.';return}
+  {const nr=nameRule(n);
+   if(nr==='admin'){el('regAdm').style.display='';if(!el('regAdm').value||hashK(el('regAdm').value)!==ADM_HASH){el('regMsg').textContent='🛡 Ese nombre está reservado a administradores. Si eres tú, escribe la contraseña de admin.';return}}
+   else if(nr){el('regMsg').textContent='🛡 '+nr;return}}
   if(!el('regCountry').value){el('regMsg').textContent='Elige tu país para poder entrar. Después no se podrá cambiar.';return}
   profile={name:n,created:Date.now(),country:el('regCountry').value};LS.set('tb_profile',profile);
   el('reg').style.display='none';initProfile();
@@ -1114,6 +1118,8 @@ var arcadeOn=false;
 function backMenu(){placeMute(false);hideMenus();if(arcadeOn){el('sheetArcade').style.display='flex';return}el('menu').style.display='flex';goPage(2,false)}
 el('s1Back').onclick=el('sSoloBack').onclick=el('brBack').onclick=backMenu;
 function softMenu(){   // volver al menú SIN recargar (así el grupo y la conexión de amigos no se pierden)
+  if(party&&party.rand&&party.done){try{psend({t:'pleave'})}catch(e){}try{party.cn&&party.cn.close()}catch(e){}party=null;partyClear();try{partyUp()}catch(e){}}
+  try{rndStop(true)}catch(e){}
   try{cleanupPeer()}catch(e){}try{brNetClose()}catch(e){}
   clearInterval(qTick);clearTimeout(qTimer);
   try{m2Stop(true)}catch(e){}spec=null;try{el('specBar').style.display='none'}catch(e){}
@@ -1123,7 +1129,8 @@ function softMenu(){   // volver al menú SIN recargar (así el grupo y la conex
   placeMute(false);hideMenus();el('menu').style.display='flex';goPage(2,false);
 }
 el('menuBtn').onclick=()=>{if(party&&(party.ready||party.pend))softMenu();else location.reload()};
-el('waitCancel').onclick=()=>{if(m2.on||(t2&&t2.vsReal&&t2.ph==='search')){psend({t:'pm2',st:'cancel'});m2Stop(true)}if(party&&(party.ready||party.pend))softMenu();else location.reload()};
+el('waitCancel').onclick=()=>{if(RND.on||(party&&party.rand&&!party.ready)){rndStop(true);if(party&&party.rand&&!party.ready){party=null;try{partyUp()}catch(e){}}softMenu();return}
+  if(m2.on||(t2&&t2.vsReal&&t2.ph==='search')){psend({t:'pm2',st:'cancel'});m2Stop(true)}if(party&&(party.ready||party.pend))softMenu();else location.reload()};
 el('s1Priv').onclick=()=>{el('privBox').style.display='flex'};
 let againAction=()=>{};
 el('againBtn').onclick=()=>againAction();
@@ -1376,6 +1383,7 @@ setInterval(()=>{try{banRender()}catch(e){}},30000);
 ['s1Casual','s1Ranked','s1Priv','createBtn','joinBtn','sMachine','sSurv','brStart','brOnC','brOnR','againBtn'].forEach(i=>{const b=el(i);if(b)b.addEventListener('click',e=>{if(isBanned()){e.preventDefault();e.stopImmediatePropagation();banRender()}},true)});
 function onPresMsg(m,cn){
   if(!m)return;
+  if(m.t!=='adm'&&((m.from&&isBlocked(m.from))||(m.h&&isBlocked(m.h))))return;
   if(m.k&&bn&&bn.party){if(bn.role==='host'){const h=bn.humans[0];if(h)brHostData(h,m)}else brGuestData(m);return}
   if(m.t==='adm'){
     if(m.k!==ADM_HASH)return;
@@ -1387,6 +1395,8 @@ function onPresMsg(m,cn){
     return;
   }
   if(m.t==='m2o'&&validName(m.h)){m2Offered(m,cn);return}
+  if(m.t==='m3o'&&validName(m.h)){rndOffered(m,cn);return}
+  if(m.t==='pinv'&&m.auto&&validName(m.from)&&RND.on&&RND.expect===slug(m.from)){rndAccept(m.from);return}
   if(m.t==='dcode'&&validName(m.from)&&/^[A-Z0-9]{5}$/.test(m.code||'')){
     if(t2&&t2.vsReal&&t2.ph==='search'&&slug(m.from)===slug(t2.rv))joinCode(m.code);else pendD={from:m.from,code:m.code,ts:Date.now()};
     return;
@@ -1457,6 +1467,7 @@ el('frAdd').onclick=async()=>{
   if(!validName(n))return frMsg('Usuario no válido (3-14 letras, números o _).');
   if(slug(n)===slug(myName))return frMsg('Ese eres tú 😄');
   if(friends.some(f=>slug(f)===slug(n)))return frMsg('Ya sois amigos.');
+  if(isBlocked(n))return frMsg('Has bloqueado a ese jugador. Desbloquéalo primero (abajo, en Bloqueados).');
   if(!presOk)return frMsg('Sin conexión con el servidor de amigos.');
   frMsg('Enviando solicitud…');
   if(fbMode==='fb'){fbDrop(n,{t:'fr',from:myName});if(!pending.some(f=>slug(f)===slug(n)))pending.push(n);saveAll();el('frInput').value='';frMsg('Solicitud enviada a '+n+'. Le llegará cuando abra el juego y aparecerá en tu lista cuando la acepte.');renderFriends();return}
@@ -1495,6 +1506,7 @@ function renderFriends(){
   });
   pending.forEach(n=>{h+='<div class="fr"><span>⏳ '+esc(n)+'<small>Solicitud pendiente</small></span><button class="sm" data-a="rm" data-n="'+esc(n)+'">✕</button></div>'});
   el('frList').innerHTML=h||'<div class="muted" style="padding:8px 0">Aún no tienes amigos. Añade a alguien por su usuario.</div>';
+  try{renderSocial()}catch(e){}
 }
 const rk={cat:'solo',per:'m',scope:'amigos'};
 function statOf(x,cat,per){
@@ -1926,6 +1938,7 @@ function onData(m){
   if(m.t==='hi'){
     if(connected)return;
     if(t2&&t2.vsReal&&party&&slug(cleanName(m.n)||'')===slug(party.mate||'')){try{conn&&conn.close()}catch(e){}return}   // no jugar contra tu propio compañero
+    if(isBlocked(cleanName(m.n))){try{conn&&conn.close()}catch(e){}return}   // jugador bloqueado
     connected=true;searching=false;
     clearTimeout(qTimer);clearTimeout(qScanT);clearTimeout(qOutT);clearInterval(qTick);
     if(usedQueue){try{peer.disconnect()}catch(e){}}      // libera la sala SOLO cuando ya estamos conectados
@@ -2108,6 +2121,7 @@ async function partyJoin(name){
 const vAudio=el('vAudio');
 let vc={pc:null,tr:null,stream:null,track:null,pend:[],muted:false};
 function chatAdd(who,txt,mine){
+  if(party&&party.ready&&party.mate&&txt)chatRec(party.mate,mine?myName:who,txt);
   const d=document.createElement('div');if(mine)d.className='me';
   d.textContent=(mine?'':who+': ')+txt;
   const lg=el('chatLog');lg.appendChild(d);while(lg.children.length>40)lg.removeChild(lg.firstChild);lg.scrollTop=lg.scrollHeight;
@@ -2244,6 +2258,7 @@ function partyMsg(m,cn){
   }else if(m.t==='pacc'&&party&&party.role==='host'&&party.pend&&slug(m.from)===slug(party.pend)){try{party.cn&&party.cn.close()}catch(e){}
     party.cn=cn;party.ready=true;delete party.pend;partySave();cn.on('close',()=>{if(party&&party.cn===cn)partyDrop()});
     partyUp();toast('✅ <b>'+esc(m.from)+'</b> se ha unido a tu grupo',4000);
+    if(party.rand)setTimeout(rndStart,900);
   }else if(!party||!party.ready||party.cn!==cn)return;
   else if(m.t==='pleave')partyLost();
   else if(m.t==='prk')tRk=!!m.rk;
@@ -2255,7 +2270,8 @@ function partyMsg(m,cn){
     else if(m.st==='cancel'&&m2.on)m2Stop(true);
   }
   else if(m.t==='psp'&&spec&&m.S){spec.S=m.S;spec.S.recvAt=performance.now();spec.me=m.me|0}
-  else if(m.t==='pchat'&&typeof m.m==='string')chatAdd(party.mate,m.m.slice(0,120),false);
+  else if(m.t==='prm'){party.rmO=true;if(party.rm&&party.role==='host')rndAgain();else if(!party.rm)toast('🔁 <b>'+esc(party.mate)+'</b> quiere jugar otra. Pulsa «OTRA» si tú también.',5000)}
+  else if(m.t==='pchat'&&typeof m.m==='string'&&!isBlocked(party.mate))chatAdd(party.mate,m.m.slice(0,120),false);
   else if(m.t==='pvq'||m.t==='pvo'||m.t==='pva'||m.t==='pvi')voiceMsg(m);
   else if(m.t==='pquit'){
     toast('🚪 <b>'+esc(party.mate)+'</b> ha abandonado la partida',3500);
@@ -2321,6 +2337,7 @@ function t2Pair(rival){
   const nm=botNames(3);
   t2={ph:'search',real:true,host:party.role==='host',mate:party.mate,rivals:[rival,nm[2]],mine:null,theirs:null,vsReal:true,rv:rival};
   againAction=()=>{if(party&&party.ready){if(party.role==='host')m2Search();else toast('Espera a que '+esc(party.mate)+' (líder) busque otra')}};
+  recAdd(rival,'2 vs 2 · rival');if(party)recAdd(party.mate,'2 vs 2 · compañero');
   showWait('Equipo rival encontrado','Preparando tu 1 vs 1 contra '+rival+'…');
   const T=t2,iHost=slug(myName)<slug(rival);
   if(iHost){
@@ -2358,6 +2375,7 @@ function startT2(real,vsReal){
   const nm=botNames(3);real=!!(real&&party&&party.ready);vsReal=!!vsReal;
   const mk=()=>({ph:'duel',real,host:real&&party.role==='host',mate:real?party.mate:nm[0],rivals:[nm[1],nm[2]],mine:null,theirs:null,vsReal});
   againAction=()=>{if(party&&party.ready){if(party.role==='host'){psend({t:'pgo',k:'t2',vr:vsReal?1:0});startT2(true,vsReal)}else toast('Espera a que '+esc(party.mate)+' (líder) inicie otra')}else startT2(false,vsReal)};
+  if(real&&party){party.rm=false;party.rmO=false;party.done=false;if(party.rand)recAdd(party.mate,'2 vs 2 aleatorio')}
   startMachine();t2=mk();
 }
 function t2Stats(list){   // list: [{name,hits,miss}] -> MVP y más fallos
@@ -2377,6 +2395,10 @@ function t2Show(title,sub,rank,again){
   specEnd();rkShow(rkPend);rkPend=null;
   el('endTitle').textContent=title;el('endSub').textContent=sub;el('endRank').textContent=rank;
   el('againBtn').style.display=again?'':'none';el('againBtn').textContent='JUGAR OTRA VEZ';el('end').style.display='flex';
+  if(again&&t2&&t2.real){
+    const L=[t2.mate];if(t2.vsReal&&t2.rv)L.push(t2.rv);socEnd(L);
+    if(party&&party.rand&&party.ready){party.done=true;againAction=rndRematch;el('againBtn').textContent='🔁 OTRA CON '+party.mate.toUpperCase()}
+  }else socEnd([]);
 }
 const detMiss=h=>(h*7+3)%6;
 function t2Duel(){
@@ -2624,6 +2646,7 @@ function checkDuelEnd(){
   if(S.ph==='end'&&!endShown&&t2&&t2.ph==='duel'){endShown=true;t2Duel();return}
   if(S.ph==='end'&&!endShown){
     endShown=true;sfx(S.win===me?'win':(S.win===-1?'go':'lose'));el('repOpp').style.display=solo?'none':'';
+    if(!solo&&oppName){recAdd(oppName,'1 vs 1');socEnd([oppName])}else socEnd([]);
     const mine=me===0?S.bar:100-S.bar;
     if(!solo){
       rollMonth();
@@ -3765,7 +3788,7 @@ el('repSend').onclick=()=>{
   list.push({u,why:el('repWhy').value,txt:cleanTxt(el('repTxt').value),by:myName,ts:Date.now()});
   LS.set('tb_reports',list.slice(-50));
   if(fbMode==='fb'&&fbDB){
-    try{fbDB.ref('reports').push({u,why:el('repWhy').value,txt:cleanTxt(el('repTxt').value),by:myName,ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}catch(e){}
+    try{fbDB.ref('reports').push({u,why:el('repWhy').value,txt:cleanTxt(el('repTxt').value),by:myName,ts:firebase.database.ServerValue.TIMESTAMP,chat:chatFor(u)}).catch(()=>{})}catch(e){}
     el('repMsg').textContent='✅ Reporte enviado al equipo de moderación.';
   }else el('repMsg').textContent='✅ Reporte guardado. Se enviará cuando haya conexión con el servidor.';
   setTimeout(()=>{el('repSheet').style.display='none'},1800);
@@ -3830,6 +3853,176 @@ renderCustom();
 if(profile)initProfile();
 else{el('menu').style.display='none';el('reg').style.display='flex'}
 requestAnimationFrame(loop);
+
+
+/* ========= SOCIAL: nombres reservados · bloqueos · recientes · chat guardado · 2v2 con compañero aleatorio ========= */
+const LEETM={'0':'o','3':'e','4':'a','5':'s','7':'t','$':'s','@':'a','8':'b'};
+function nrm(x,one){return (x||'').toLowerCase().replace(/[01345$@78]/g,c=>c==='1'?one:LEETM[c]).replace(/[^a-z]/g,'')}
+function lev(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];}for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const TITLES=['admin','administrador','moderador','moderator','creador','creator','staff','owner','oficial','official','soporte','support','tapbrawl','fundador','founder','sysop'];
+const TOKS=['mod','mods','adm','gm','dev','ceo'];
+function nameRule(n){
+  const s=slug(n);
+  if(ADMIN_NAMES.indexOf(s)>=0)return 'admin';
+  for(const one of ['l','i']){
+    const x=nrm(n,one);
+    for(const r of ADMIN_NAMES){if(x.indexOf(r)>=0||(x.length>=4&&lev(x,r)<=2))return 'Ese nombre se parece a uno reservado para los administradores.'}
+    if(TITLES.some(t=>x.indexOf(t)>=0))return 'No se pueden usar palabras como admin, moderador o creador en un nombre.';
+  }
+  if(n.toLowerCase().split(/[_\d]+/).filter(Boolean).some(t=>TOKS.indexOf(t)>=0))return 'No se pueden usar palabras como mod, admin o creador en un nombre.';
+  return '';
+}
+el('regName').insertAdjacentHTML('afterend','<input id="regAdm" type="password" placeholder="Contraseña de admin" autocomplete="off" style="display:none">');
+
+// ---- bloqueos
+let blocked=LS.get('tb_blocked',[]);
+const isBlocked=n=>!!n&&blocked.some(b=>slug(b)===slug(n));
+function blockUser(n){
+  if(!validName(n)||slug(n)===slug(myName))return;
+  if(ADMIN_NAMES.indexOf(slug(n))>=0&&false)return;
+  if(!isBlocked(n))blocked.push(n);LS.set('tb_blocked',blocked);
+  friends=friends.filter(f=>slug(f)!==slug(n));pending=pending.filter(f=>slug(f)!==slug(n));reqs=reqs.filter(f=>slug(f)!==slug(n));
+  saveAll();
+  if(party&&(party.ready||party.pend)&&slug(party.mate||party.pend)===slug(n)){try{psend({t:'pleave'})}catch(e){}partyLost()}
+  renderAll();toast('🚫 Has bloqueado a '+esc(n)+'. No podrá invitarte, escribirte ni enviarte solicitudes.',3500);
+}
+function unblockUser(n){blocked=blocked.filter(b=>slug(b)!==slug(n));LS.set('tb_blocked',blocked);renderAll();toast('Has desbloqueado a '+esc(n))}
+
+// ---- amigos y recientes
+let recent=LS.get('tb_recent',[]);
+function recAdd(n,tag){
+  if(!validName(n)||slug(n)===slug(myName))return;
+  recent=recent.filter(r=>slug(r.n)!==slug(n));recent.unshift({n:n,tag:tag,ts:Date.now()});recent=recent.slice(0,25);LS.set('tb_recent',recent);
+  try{renderSocial()}catch(e){}
+}
+async function friendReq(n){
+  if(!validName(n))return 'Usuario no válido.';
+  if(isBlocked(n))return 'Has bloqueado a ese jugador.';
+  if(friends.some(f=>slug(f)===slug(n)))return 'Ya sois amigos.';
+  if(pending.some(f=>slug(f)===slug(n)))return 'Solicitud ya enviada.';
+  if(!presOk)return 'Sin conexión con el servidor de amigos.';
+  if(fbMode==='fb'){fbDrop(n,{t:'fr',from:myName})}
+  else{const cn=await presOpen(n);if(!cn)return n+' no está conectado ahora mismo.';try{cn.send({t:'fr',from:myName})}catch(e){}setTimeout(()=>{try{cn.close()}catch(e){}},600)}
+  pending.push(n);saveAll();renderAll();return 'Solicitud enviada a '+n;
+}
+function agoTxt(ts){const m=Math.round((Date.now()-ts)/60000);return m<1?'ahora':m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d'}
+const frBoxes=el('frList').parentNode;
+frBoxes.insertAdjacentHTML('afterend','<div class="box" id="frRecBox"><div class="muted">🕘 Jugadores recientes</div><div id="frRec"></div></div><div class="box" id="frBlkBox" style="display:none"><div class="muted">🚫 Bloqueados</div><div id="frBlk"></div></div>');
+function soBtns(n,withRep){
+  const isF=friends.some(f=>slug(f)===slug(n)),isP=pending.some(f=>slug(f)===slug(n));
+  return (isF?'<small>✔ amigo</small>':isP?'<small>⏳</small>':'<button class="sm ok" data-a="add" data-n="'+esc(n)+'">➕</button>')+
+    (withRep?'<button class="sm" data-a="rep" data-n="'+esc(n)+'">🚩</button>':'')+'<button class="sm" data-a="blk" data-n="'+esc(n)+'">🚫</button>';
+}
+function renderSocial(){
+  const rb=el('frRec');if(!rb)return;
+  const L=recent.filter(r=>!isBlocked(r.n));
+  rb.innerHTML=L.length?L.map(r=>'<div class="fr"><span>👤 '+esc(r.n)+'<small>'+esc(r.tag)+' · '+agoTxt(r.ts)+'</small></span><span>'+soBtns(r.n,true)+'</span></div>').join(''):'<div class="muted" style="padding:8px 0">Aquí saldrán los jugadores con los que juegues (rivales y compañeros).</div>';
+  el('frBlkBox').style.display=blocked.length?'block':'none';
+  el('frBlk').innerHTML=blocked.map(n=>'<div class="fr"><span>🚫 '+esc(n)+'</span><button class="sm" data-a="unb" data-n="'+esc(n)+'">Desbloquear</button></div>').join('');
+}
+async function soClick(e){
+  const b=e.target.closest?e.target.closest('button'):null;if(!b)return;
+  const n=b.getAttribute('data-n'),a=b.getAttribute('data-a');if(!n)return;
+  if(a==='add'){b.disabled=true;b.textContent='…';const t=await friendReq(n);toast(esc(t),3000)}
+  else if(a==='blk'){if(b.getAttribute('data-c')!=='1'){b.setAttribute('data-c','1');b.textContent='¿Seguro?';setTimeout(()=>{try{b.setAttribute('data-c','');b.textContent='🚫'}catch(x){}},3000);return}blockUser(n);socEnd([])}
+  else if(a==='unb')unblockUser(n);
+  else if(a==='rep')openReport(n);
+}
+el('frRec').onclick=soClick;el('frBlk').onclick=soClick;
+el('endRk').insertAdjacentHTML('afterend','<div id="endSoc"></div>');
+el('endSoc').onclick=soClick;
+function socEnd(L){
+  const b=el('endSoc');if(!b)return;
+  L=(L||[]).filter((n,i,a)=>validName(n)&&slug(n)!==slug(myName)&&a.findIndex(x=>slug(x)===slug(n))===i&&!isBlocked(n));
+  b.innerHTML=L.map(n=>'<div class="fr" style="justify-content:center;gap:8px;margin:4px 0"><span>👤 '+esc(n)+'</span><span>'+soBtns(n,false)+'</span></div>').join('');
+}
+
+// ---- chat guardado (para reportes)
+let chatH=LS.get('tb_chats',{});
+function chatRec(partner,who,txt){
+  const k=slug(partner);(chatH[k]=chatH[k]||[]).push({n:who,t:String(txt).slice(0,120),ts:Date.now()});chatH[k]=chatH[k].slice(-60);
+  const ks=Object.keys(chatH);if(ks.length>12)delete chatH[ks[0]];LS.set('tb_chats',chatH);
+}
+const chatFor=u=>(chatH[slug(u)]||[]).map(c=>c.ts+'|'+c.n+'|'+c.t);
+function chatHtml(r){
+  let c=r.chat;if(c&&!Array.isArray(c))c=Object.keys(c).sort((x,y)=>x-y).map(k=>c[k]);if(!c||!c.length)return '<small style="color:#888">💬 No hay chat guardado de este jugador.</small><br>';
+  const rows=c.map(x=>{const i=x.indexOf('|'),j=x.indexOf('|',i+1),ts=+x.slice(0,i),nm=x.slice(i+1,j),tx=x.slice(j+1);
+    const hh=new Date(ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    const rp=slug(nm)===slug(r.u||'');
+    return '<div style="margin:2px 0"><small style="color:#777">'+hh+'</small> <b style="color:'+(rp?'#ff8a80':'#8ab4ff')+'">'+esc(nm)+'</b>: '+esc(tx)+'</div>'}).join('');
+  return '<b>🗨 Conversación completa ('+c.length+' mensajes)</b><div style="max-height:220px;overflow:auto;background:#0b0b12;border-radius:8px;padding:8px;margin:4px 0 8px;font-size:13px;text-align:left">'+rows+'</div>';
+}
+el('repMsg').insertAdjacentHTML('beforebegin','<p id="repChatNote" class="muted" style="font-size:12px;margin:4px 0"></p>');
+function repNote(){const u=el('repUser').value.trim(),n=chatFor(u).length;el('repChatNote').textContent=n?'💬 Se adjuntará tu conversación con '+u+' ('+n+' mensajes) para que moderación la revise.':''}
+el('repUser').addEventListener('input',repNote);
+{const oR=openReport;openReport=function(u){oR(u);repNote()}}
+
+// ---- 2 vs 2 con compañero aleatorio
+const RND={on:false,busy:false,key:'',cb:null,expect:''};
+function rndStop(rm){
+  try{if(RND.cb&&fbDB)fbDB.ref('mm2s').off('value',RND.cb)}catch(e){}
+  try{if(rm&&fbDB&&RND.key)fbDB.ref('mm2s/'+RND.key).remove()}catch(e){}
+  RND.on=false;RND.busy=false;RND.cb=null;RND.expect='';
+}
+function rndSearch(){
+  if(party&&(party.ready||party.pend))return toast('Ya tienes un grupo. Sal de él (Equipos → Salir del grupo) para buscar compañero aleatorio.',4000);
+  if(fbMode!=='fb'||!fbDB||!presOk)return toast('Hace falta conexión con Firebase para buscar compañero.',3500);
+  rndStop(true);
+  showWait('Buscando compañero…','Esperando a otra persona que también busque compañero para un 2 vs 2. No empieza hasta que haya 2 personas.');
+  RND.on=true;RND.busy=false;RND.key=fbMe;
+  const node=fbDB.ref('mm2s/'+fbMe);try{node.onDisconnect().remove()}catch(e){}
+  node.set({n:myName,ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{});
+  RND.cb=fbDB.ref('mm2s').on('value',snap=>{
+    if(!RND.on||RND.busy)return;
+    const arr=[];snap.forEach(c=>{const v=c.val()||{};if(v.n)arr.push({k:c.key,n:v.n,ts:v.ts||0})});
+    arr.sort((a,b)=>(a.ts-b.ts)||(a.k<b.k?-1:1));
+    const i=arr.findIndex(x=>x.k===fbMe);if(i<0||i%2)return;      // el más antiguo del par ofrece
+    const o=arr.slice(i+1).find(x=>!isBlocked(x.n));if(o)rndOffer(o);
+  });
+}
+async function rndOffer(o){
+  if(RND.busy)return;RND.busy=true;
+  const cn=await presOpen(o.n,5000);
+  if(!cn){RND.busy=false;return}
+  let ok=false;
+  cn.on('data',m=>{if(m&&m.t==='m3a'&&!ok){ok=true;rndGo(o.n)}});
+  cn.send({t:'m3o',h:myName});
+  setTimeout(()=>{if(!ok){RND.busy=false;try{cn.close()}catch(e){}}},6000);
+}
+function rndOffered(m,cn){
+  if(!(RND.on&&!RND.busy)||isBlocked(m.h))return;
+  RND.busy=true;RND.expect=slug(m.h);cn.send({t:'m3a'});
+  setTimeout(()=>{if(RND.on&&!(party&&(party.ready||party.pend))){RND.busy=false;RND.expect=''}},15000);
+}
+async function rndGo(name){
+  rndStop(true);
+  party={role:'host',mate:name,cn:null,ready:false,pend:name,rand:true};
+  showWait('Compañero encontrado','Conectando con '+name+'…');
+  let cn=null;for(let i=0;i<4&&!cn;i++){cn=await presOpen(name,6000);if(!cn)await new Promise(r=>setTimeout(r,1200))}
+  if(cn){try{cn.send({t:'pinv',from:myName,auto:1})}catch(e){}setTimeout(()=>{try{cn.close()}catch(e){}},600)}
+  setTimeout(()=>{if(party&&party.rand&&!party.ready){party=null;try{partyUp()}catch(e){}softMenu();toast('No se pudo conectar con el compañero. Prueba otra vez.',4000)}},25000);
+}
+async function rndAccept(name){
+  rndStop(true);
+  showWait('Compañero encontrado','Conectando con '+name+'…');
+  await partyJoin(name);
+  if(party)party.rand=true;
+}
+function rndStart(){
+  if(!(party&&party.ready&&party.rand&&party.role==='host'))return;
+  recAdd(party.mate,'2 vs 2 aleatorio');tRk=false;
+  psend({t:'pgo',k:'t2',vr:0,rk:0});startT2(true,false);
+}
+function rndRematch(){
+  if(!(party&&party.ready&&party.rand))return;
+  party.rm=true;psend({t:'prm'});
+  if(party.rmO){if(party.role==='host')rndAgain()}
+  else{el('endSub').textContent='⏳ Esperando a que '+party.mate+' también quiera jugar otra…';el('againBtn').style.display='none'}
+}
+function rndAgain(){party.rm=false;party.rmO=false;party.done=false;tRk=false;psend({t:'pgo',k:'t2',vr:0,rk:0});startT2(true,false)}
+el('tmRnd').onclick=()=>{if(needNet())return;tRk=false;rndSearch()};
+renderSocial();
 
 /* ---- nombres de admin: arcoíris + efecto "hacker" (DOM y canvas) ---- */
 (function(){
