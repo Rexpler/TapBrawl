@@ -20,8 +20,6 @@
   canvas{position:fixed;left:0;top:0;width:100%;height:100%}
   button{font-family:inherit}
 
-  #ui{display:none!important}
-  #ui{position:fixed;left:0;right:0;bottom:0;padding:8px;background:#000c;border-top:1px solid #222;display:none;z-index:3}
   #pq{font-size:12px;color:#aaa;text-align:center;margin-bottom:6px}
   .row{display:flex;gap:6px}
   .row button{flex:1;padding:14px 2px;border:2px solid #444;border-radius:10px;background:#111;color:#fff;font-size:13px}
@@ -260,7 +258,7 @@
   #splash .sn b{color:#ffe600;text-shadow:0 0 10px #ffe60099}
   #splash .sbar{width:120px;height:3px;background:#222;border-radius:2px;overflow:hidden;margin-top:6px;opacity:0;animation:spF .4s ease-out 1.5s forwards}
   #splash .sbar div{height:100%;width:0;background:#ffe600;box-shadow:0 0 10px #ffe600;animation:spB 1.6s linear 1.5s forwards}
-  #splash .stap{margin-top:26px;color:#ffe600;font-size:15px;font-weight:700;letter-spacing:2px;opacity:0;animation:spF .5s ease-out 2.5s forwards,spP 1.4s ease-in-out 3s infinite}
+  #splash .stap{margin-top:26px;color:#ffe600;font-size:15px;font-weight:700;letter-spacing:2px;opacity:0;animation:spF .5s ease-out 1.4s forwards,spP 1.4s ease-in-out 1.9s infinite}
   @keyframes spP{0%,100%{opacity:1}50%{opacity:.25}}
   @media (prefers-reduced-motion:reduce){#splash .sl span,#splash .sb,#splash .sn,#splash .stap{animation-duration:.01s!important;animation-delay:0s!important;opacity:1;transform:none}}
 </style>
@@ -268,7 +266,6 @@
 <body>
 <canvas id="c"></canvas>
 
-<div id="ui"></div>
 
 <!-- MENÚ PRINCIPAL (desliza ← →) -->
 <div class="menu" id="menu">
@@ -328,11 +325,11 @@
   <button class="big ghost" id="lkNo" style="margin:0">Ahora no</button>
  </div>
 </div>
-<div id="splash"><div class="sl" id="splL"></div><div class="sb" id="splBy">creado por</div><div class="sn"><b>Rexly</b> y <b>Luiskepler</b></div><div class="stap" id="splTap">Toca para continuar</div></div>
+<div id="splash"><div class="sl" id="splL"></div><div class="stap" id="splTap">Toca para continuar</div></div>
 <script>(function(){
   var sp=document.getElementById('splash'),L=document.getElementById('splL');if(!sp)return;
   var en=false;try{var c=JSON.parse(localStorage.getItem('tb_cfg')||'{}');en=c.lang==='en'}catch(e){}
-  if(en){document.getElementById('splBy').textContent='created by';document.getElementById('splTap').textContent='Tap to continue'}
+  if(en){document.getElementById('splTap').textContent='Tap to continue'}
   var seen=false;try{seen=sessionStorage.getItem('tb_splash')==='1'}catch(e){}
   if(seen||location.hash==='#nosplash'){sp.remove();return}
   try{sessionStorage.setItem('tb_splash','1')}catch(e){}
@@ -802,7 +799,7 @@ function saveAll(){LS.set('tb_friends',friends);LS.set('tb_pending',pending);LS.
 let mode='menu',now=0,myName='',texts=[],ripples=[],nid=1,RSV=90,lastFrame=0;
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function lerp(a,b,t){return a+(b-a)*clamp(t,0,1)}
-function uiHeight(){return el('ui').offsetHeight}
+function uiHeight(){return 0}
 function playArea(){return {top:130,bottom:H-uiHeight()-20}}
 function mapPos(nx,ny){
   // los círculos solo salen de la mitad de la pantalla hacia abajo
@@ -1271,7 +1268,7 @@ function softMenu(){   // volver al menú SIN recargar (así el grupo y la conex
   try{m2Stop(true)}catch(e){}spec=null;try{el('specBar').style.display='none'}catch(e){}
   mode='menu';S=null;st=null;br=null;sv=null;tt=null;t2=null;bot=null;dead=false;connected=false;solo=false;searching=false;role=null;reconn=0;
   texts=[];ripples=[];parts=[];hidden={};endShown=false;brEndShown=false;svEndShown=false;hbOn=false;
-  el('end').style.display='none';el('ui').style.display='none';el('wait').style.display='none';
+  el('end').style.display='none';el('wait').style.display='none';
   placeMute(false);hideMenus();el('menu').style.display='flex';goPage(2,false);
 }
 el('menuBtn').onclick=()=>{if(party&&(party.ready||party.pend))softMenu();else location.reload()};
@@ -2007,12 +2004,12 @@ function onConnClose(){
   startReconnect();
 }
 function enterDuel(){
-  if(t2&&t2.vsReal&&t2.ph==='search')t2.ph='duel';else t2=null;msReset();mode='duel';RSV=24;placeMute(true);hideMenus();el('ui').style.display='block';
+  if(t2&&t2.vsReal&&t2.ph==='search')t2.ph='duel';else t2=null;msReset();mode='duel';RSV=24;placeMute(true);hideMenus();
 }
 function onDisconnected(msg){
   if(dead||solo)return;
   dead=true;reconn=0;
-  el('ui').style.display='none';
+  
   el('endTitle').textContent='Rival desconectado';
   el('endSub').textContent=msg||'Se cortó la conexión.';
   el('againBtn').style.display='none';el('rjBtn').style.display='none';el('srchBtn').style.display=(!t2&&!party&&(duelKind==='casual'||duelKind==='ranked'))?'':'none';
@@ -2047,8 +2044,6 @@ function resumeMatch(){
   st.begin+=d;
   for(let q=0;q<2;q++){
     st.items[q].forEach(it=>{it.born+=d});
-    if(st.offU[q]>st.pauseAt)st.offU[q]+=d;
-    if(st.frU[q]>st.pauseAt)st.frU[q]+=d;
     st.lg[q][1]+=d;
   }
   st.paused=false;
@@ -2116,7 +2111,6 @@ function onData(m){
   if(duelX(m))return;
   if(role==='host'){
     if(m.t==='tap'){if(st&&!st.paused)hostAct(1,m.a,performance.now()-lat)}
-    else if(m.t==='pow')hostPow(1,m.id);
     else if(m.t==='pgr')lat=clamp(lat*0.7+((performance.now()-m.ts)/2)*0.3,0,400);
     else if(m.t==='rm'){if(st&&st.ph==='end')startMatch()}
   }else{
@@ -2140,7 +2134,7 @@ function hostEv(x,y,s0,s1,c0,c1){const e={x,y,s:[s0,s1],c:[c0,c1]};evOut.push(e)
 // =====================================================================
 function startMatch(){
   const t=performance.now();
-  st={ph:'play',bar:50,f:[0,0],used:[{},{}],offU:[0,0],frU:[0,0],items:[[],[]],
+  st={ph:'play',bar:50,f:[0,0],items:[[],[]],
       begin:t+COUNT_MS,started:{},lg:[['',0],['',0]],win:null,len:MATCH_LEN,ot:false,paused:false,nm:[myName,solo?D.name:(oppName||'Rival')]};
   hidden={};texts=[];ripples=[];endShown=false;
   el('end').style.display='none';
@@ -2168,7 +2162,7 @@ function hostUpdate(t){
 }
 function hostAct(p,a,tt){
   if(!st||st.ph!=='play'||st.paused||!a)return;
-  if(tt<st.begin||tt<st.frU[p])return;
+  if(tt<st.begin)return;
   if(a.k==='m'){dmgPct(p,STRAY_PEN*K);return}      // tocar fuera: -1 punto
   if(a.k!=='i')return;
   const arr=st.items[p],i=arr.findIndex(it=>it.id===a.id);
@@ -2180,14 +2174,11 @@ function hostAct(p,a,tt){
     dmgPct(p,4);
   }else{st.f[p]++;dmgPct(1-p,3*K)}
 }
-function hostPow(){}
 function buildS(t){
   if(st.paused)t=st.pauseAt;
-  return {ph:st.ph,bar:st.bar,f:st.f,used:st.used,nm:st.nm,len:st.len,ot:st.ot?1:0,paused:st.paused?1:0,
+  return {ph:st.ph,bar:st.bar,f:st.f,nm:st.nm,len:st.len,ot:st.ot?1:0,paused:st.paused?1:0,
     items:st.items.map(a=>a.map(it=>({id:it.id,x:it.x,y:it.y,a:t-it.born,l:it.life,b:it.bomb?1:0,c:it.bc||0}))),
     tf:(t-st.begin)/1000,
-    off:[Math.max(0,st.offU[0]-t),Math.max(0,st.offU[1]-t)],
-    fr:[Math.max(0,st.frU[0]-t),Math.max(0,st.frU[1]-t)],
     lg:[[st.lg[0][0],t-st.lg[0][1]],[st.lg[1][0],t-st.lg[1][1]]],
     win:st.win,recvAt:t};
 }
@@ -2200,15 +2191,14 @@ function startMachine(){
   againAction=()=>{if(st&&st.ph==='end')startMatch()};
 }
 function botReset(t){
-  bot={next:t+COUNT_MS+600,done:{},plan:{off:t+COUNT_MS+(4+Math.random()*35)*1000,freeze:t+COUNT_MS+(4+Math.random()*35)*1000},offSeen:0};
+  bot={next:t+COUNT_MS+600};
 }
 function botStep(t){
   if(!bot||!st||st.ph!=='play')return;
   const tf=(t-st.begin)/1000;if(tf<0)return;
-  const lvl=Math.floor(tf/SPEEDUP_EVERY),blocked=t<st.frU[1]||t<st.offU[1];
+  const lvl=Math.floor(tf/SPEEDUP_EVERY);
   if(t>=bot.next){
-    if(blocked)bot.next=t+200;
-    else{
+    {
       const acc=Math.max(D.accMin,D.acc-lvl*D.accDrop),r=Math.random();
       const arr=st.items[1].filter(it=>t-it.born<it.life);
       if(r<D.bomb){const b=arr.filter(i=>i.bomb);if(b.length)hostAct(1,{k:'i',id:b[0].id},t)}
@@ -2598,7 +2588,7 @@ function t2Branch(myW,mateW){
 }
 function startTie(){
   const t=performance.now();
-  mode='tt';RSV=24;placeMute(true);hideMenus();el('ui').style.display='none';texts=[];ripples=[];parts=[];msReset();
+  mode='tt';RSV=24;placeMute(true);hideMenus();texts=[];ripples=[];parts=[];msReset();
   const mk=(name,human,team,base,acc)=>({name,human,team,score:0,hits:0,miss:0,base,acc,nextAct:0});
   const rb=()=>1.2+Math.random()*.5,ra=()=>.8+Math.random()*.12;
   tt={ph:'count',playStart:t+COUNT_MS,pl:[mk(myName,true,0),mk(t2.mate,false,0,rb(),ra()),mk(t2.rivals[0],false,1,rb(),ra()),mk(t2.rivals[1],false,1,rb(),ra())],items:[],started:{},last:t,t:0,len:45,over:false,go:0,lastSc:0};
@@ -2696,10 +2686,8 @@ el('tmDuoHK').onclick=()=>{tRk=true;if(party&&party.ready)return toast('Sal del 
 el('tmGrp').onclick=()=>{hideMenus();el('menu').style.display='flex';goPage(1,false);toast('Pulsa «👥 Grupo» junto a un amigo conectado',3500)};
 
 // ---------- 1v1: interfaz ----------
-function refreshUI(t){}
 function duelPointer(x,y,t){
   if(!S||S.ph!=='play'||S.paused||reconn)return;
-  if(S.fr[me]-(t-S.recvAt)>0)return;
   if(S.tf+(t-S.recvAt)/1000<0)return;
   let best=null,bd=1e9;
   for(const it of S.items[me]){
@@ -2741,8 +2729,7 @@ function drawDuel(t){
   const lg=S.lg[me];
   if(lg[0]&&lg[1]+age<2500){g.fillStyle='#90caf9';g.fillText(lg[0],W/2,by+bh+42)}
 
-  const blackout=S.off[me]-age>0,frozen=S.fr[me]-age>0;
-  if(!blackout&&S.ph!=='end'&&tf>=0){
+  if(S.ph!=='end'&&tf>=0){
     for(const it of S.items[me]){
       const ia=it.a+age;
       if(hidden[it.id]||ia>=it.l)continue;
@@ -2761,8 +2748,6 @@ function drawDuel(t){
     g.fillStyle='#fff';g.font='bold 26px system-ui';g.fillText(String(S.f[1-me]),cx,y+104);
   }
   g.textAlign='center';
-  if(blackout){g.fillStyle='#000';g.fillRect(0,100,W,H-100);g.fillStyle='#666';g.font='bold 22px system-ui';g.fillText('🌑 PANTALLA APAGADA',W/2,H/2)}
-  if(frozen){g.fillStyle='rgba(144,202,249,0.35)';g.fillRect(0,100,W,H-100);g.fillStyle='#fff';g.font='bold 28px system-ui';g.fillText('❄️ CONGELADO',W/2,H/2)}
   if(S.ph==='play'){
     if(tf<0)drawCountdown(-tf*1000);
     else if(tf<0.7)drawGo();
@@ -2778,7 +2763,7 @@ function drawDuel(t){
     g.font='15px system-ui';g.fillStyle='#ffcc80';g.fillText('Reconectando… '+Math.max(0,Math.ceil((rcDeadline-t)/1000))+' s',W/2,H/2+22);
     g.fillStyle='#bbb';g.fillText('La partida está en pausa',W/2,H/2+46);
   }
-  brHeart(S.ph==='play'&&tf>=0&&myBar<=20&&!blackout,100);   /* latido: te queda ≤20% en el 1 vs 1 */
+  brHeart(S.ph==='play'&&tf>=0&&myBar<=20,100);   /* latido: te queda ≤20% en el 1 vs 1 */
 }
 function checkDuelEnd(){
   if(!S||dead)return;
@@ -2817,7 +2802,7 @@ let sv=null,svEndShown=false;
 el('sSurv').onclick=startSurvival;
 function startSurvival(){
   const t=performance.now();
-  mode='solo';RSV=24;placeMute(true);hideMenus();el('ui').style.display='none';
+  mode='solo';RSV=24;placeMute(true);hideMenus();
   texts=[];ripples=[];parts=[];svEndShown=false;
   msReset();sv={ph:'count',playStart:t+COUNT_MS,hp:100,score:0,items:[],started:{},nextSpawn:0,frenzyT:0,last:t,go:0,over:false,lvl:0,newRec:false};
   againAction=startSurvival;
@@ -2917,7 +2902,7 @@ function startBR(kind,duo){
       last:t,phEnd:0,banner:null};
   players.forEach(p=>{p.miss=0});
   if(duo){players.forEach((p,i)=>{p.team=i>>1});const m=players[1];m.mate=true;m.name='🤝 '+m.name;m.base=1.25;m.acc=.86;br.duo=true}
-  hideMenus();el('ui').style.display='none';
+  hideMenus();
   againAction=()=>{startBR(brKind,duo)};
   br.net=false;br.hostNet=false;
 }
@@ -3359,7 +3344,7 @@ function brMake(players,tm,net,hostNet){
   br={players,alive:BR_PLAYERS,every:tm.every,tm:tm,t:0,nextElim:tm.first,span:tm.first,lightPtr:0,
       ph:'count',playStart:t+COUNT_MS,go:0,items:[],started:{},feed:[],toast:null,light:null,result:null,over:null,
       last:t,phEnd:0,banner:null,net,hostNet,evq:[]};
-  hideMenus();el('ui').style.display='none';
+  hideMenus();
 }
 function brHostStart(){
   const b=bn;if(!b||b.state!=='lobby')return;
@@ -4001,7 +3986,7 @@ function loop(){
     }
     if(spec){drawSpec(now)}
     else{
-      refreshUI(now);checkDuelEnd();drawDuel(now);
+      checkDuelEnd();drawDuel(now);
       if(t2&&t2.real&&t2.ph==='duel'&&party&&party.ready&&S&&now-lastSp>=170){lastSp=now;const sn=Object.assign({},S);delete sn.ev;psend({t:'psp',me,S:sn})}
     }
   }else if(mode==='br'){
