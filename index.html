@@ -20,7 +20,7 @@
   canvas{position:fixed;left:0;top:0;width:100%;height:100%}
   button{font-family:inherit}
 
-  /* barra de poderes */
+  #ui{display:none!important}
   #ui{position:fixed;left:0;right:0;bottom:0;padding:8px;background:#000c;border-top:1px solid #222;display:none;z-index:3}
   #pq{font-size:12px;color:#aaa;text-align:center;margin-bottom:6px}
   .row{display:flex;gap:6px}
@@ -196,7 +196,8 @@
 
   /* V88: sin scroll en ningún móvil */
   :root{--vh:100dvh}
-  html,body{position:fixed;inset:0;width:100%;height:var(--vh);overflow:hidden}
+  html,body{position:fixed;left:0;top:0;width:var(--vw,100%);height:var(--vh);overflow:hidden}
+  body{transform:translateZ(0)}
   .menu{bottom:auto;height:var(--vh);overflow:hidden}
   .pager{min-height:0}
   .page{min-height:0}
@@ -206,12 +207,68 @@
   .menu nav{flex:0 0 auto;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
   .sheet,.overlay{height:var(--vh);padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   @media (max-height:540px){#mPl{gap:4px}#mPl p{display:none}#mPl h1{font-size:20px}.sheet .big,#mPl .big{padding:7px 16px}}
+
+  /* V95: animaciones al entrar en un modo */
+  @keyframes shIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes itIn{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+  @keyframes wash{0%{transform:translate(-50%,-50%) scale(0);opacity:.95}70%{opacity:.55}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  @keyframes cardPop{0%{transform:scale(1)}35%{transform:scale(.94)}70%{transform:scale(1.04)}100%{transform:scale(1)}}
+  .sheet{animation:shIn .32s cubic-bezier(.2,.9,.3,1) both}
+  .sheet>*{animation:itIn .3s cubic-bezier(.15,.85,.3,1) both}
+  .sheet>*:nth-child(1){animation-delay:0.080s}
+  .sheet>*:nth-child(2){animation-delay:0.155s}
+  .sheet>*:nth-child(3){animation-delay:0.230s}
+  .sheet>*:nth-child(4){animation-delay:0.305s}
+  .sheet>*:nth-child(5){animation-delay:0.380s}
+  .sheet>*:nth-child(6){animation-delay:0.455s}
+  .sheet>*:nth-child(7){animation-delay:0.530s}
+  .sheet>*:nth-child(8){animation-delay:0.605s}
+  .sheet>*:nth-child(9){animation-delay:0.680s}
+  .sheet>*:nth-child(10){animation-delay:0.755s}
+  .sheet>*:nth-child(11){animation-delay:0.830s}
+  .sheet>*:nth-child(12){animation-delay:0.905s}
+  .sheet>*:nth-child(n+13){animation-delay:1s}
+  #mPl>*{animation:itIn .3s cubic-bezier(.15,.85,.3,1) both}
+  #mPl>*:nth-child(1){animation-delay:0.080s}
+  #mPl>*:nth-child(2){animation-delay:0.155s}
+  #mPl>*:nth-child(3){animation-delay:0.230s}
+  #mPl>*:nth-child(4){animation-delay:0.305s}
+  #mPl>*:nth-child(5){animation-delay:0.380s}
+  #mPl>*:nth-child(6){animation-delay:0.455s}
+  #mPl>*:nth-child(7){animation-delay:0.530s}
+  #mPl>*:nth-child(8){animation-delay:0.605s}
+  #mPl>*:nth-child(9){animation-delay:0.680s}
+  #mPl>*:nth-child(10){animation-delay:0.755s}
+  #mPl>*:nth-child(11){animation-delay:0.830s}
+  #mPl>*:nth-child(12){animation-delay:0.905s}
+  #mPl>*:nth-child(n+13){animation-delay:1s}
+
+  #pgPlay .card{transition:transform .15s,filter .15s}
+  #pgPlay .card:active{transform:scale(.96);filter:brightness(1.15)}
+  @media (prefers-reduced-motion:reduce){.sheet,.sheet>*,#mPl>*{animation:none!important}}
+
+  /* V98: intro */
+  #splash{position:fixed;left:0;top:0;width:100%;height:100%;z-index:9990;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+  #splash.out{opacity:0;pointer-events:none}
+  #splash .sl{display:flex;gap:2px;font-size:clamp(40px,13vw,64px);font-weight:900;letter-spacing:2px;color:#ffe600;text-shadow:0 0 12px #ffe600,0 0 34px #ffb300}
+  #splash .sl span{opacity:0;transform:translateY(30px) scale(.6);animation:spL .5s cubic-bezier(.2,.9,.3,1.3) forwards}
+  #splash .sl i{width:.35em}
+  @keyframes spL{to{opacity:1;transform:none}}
+  @keyframes spF{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  #splash .sb{color:#9a9a9a;font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:0;animation:spF .6s ease-out 1.5s forwards}
+  #splash .sn{font-size:clamp(20px,6vw,28px);font-weight:800;color:#fff;opacity:0;animation:spF .6s ease-out 1.9s forwards;text-align:center;line-height:1.3}
+  #splash .sn b{color:#ffe600;text-shadow:0 0 10px #ffe60099}
+  #splash .sbar{width:120px;height:3px;background:#222;border-radius:2px;overflow:hidden;margin-top:6px;opacity:0;animation:spF .4s ease-out 1.5s forwards}
+  #splash .sbar div{height:100%;width:0;background:#ffe600;box-shadow:0 0 10px #ffe600;animation:spB 1.6s linear 1.5s forwards}
+  #splash .stap{margin-top:26px;color:#ffe600;font-size:15px;font-weight:700;letter-spacing:2px;opacity:0;animation:spF .5s ease-out 2.5s forwards,spP 1.4s ease-in-out 3s infinite}
+  @keyframes spP{0%,100%{opacity:1}50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){#splash .sl span,#splash .sb,#splash .sn,#splash .stap{animation-duration:.01s!important;animation-delay:0s!important;opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 
-<div id="ui"><div id="pq"></div><div class="row" id="abRow"></div></div>
+<div id="ui"></div>
 
 <!-- MENÚ PRINCIPAL (desliza ← →) -->
 <div class="menu" id="menu">
@@ -271,6 +328,18 @@
   <button class="big ghost" id="lkNo" style="margin:0">Ahora no</button>
  </div>
 </div>
+<div id="splash"><div class="sl" id="splL"></div><div class="sb" id="splBy">creado por</div><div class="sn"><b>Rexly</b> y <b>Luiskepler</b></div><div class="stap" id="splTap">Toca para continuar</div></div>
+<script>(function(){
+  var sp=document.getElementById('splash'),L=document.getElementById('splL');if(!sp)return;
+  var en=false;try{var c=JSON.parse(localStorage.getItem('tb_cfg')||'{}');en=c.lang==='en'}catch(e){}
+  if(en){document.getElementById('splBy').textContent='created by';document.getElementById('splTap').textContent='Tap to continue'}
+  var seen=false;try{seen=sessionStorage.getItem('tb_splash')==='1'}catch(e){}
+  if(seen||location.hash==='#nosplash'){sp.remove();return}
+  try{sessionStorage.setItem('tb_splash','1')}catch(e){}
+  'TAP BRAWL'.split('').forEach(function(ch,i){var s=document.createElement('span');if(ch===' '){s=document.createElement('i')}else{s.textContent=ch;s.style.animationDelay=(0.1+i*0.09)+'s'}L.appendChild(s)});
+  var done=false;function close(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){try{sp.remove()}catch(e){}},700)}
+  sp.addEventListener('pointerdown',close);
+})();</script>
 <!-- ARCADE -->
 <div class="sheet" id="sheetArcade">
   </div>
@@ -541,7 +610,7 @@
 <div id="toast"></div>
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script>(function(){function f(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty('--vh',Math.round(h)+'px')}f();window.addEventListener('resize',f);window.addEventListener('orientationchange',function(){setTimeout(f,200)});if(window.visualViewport)window.visualViewport.addEventListener('resize',f);setInterval(f,1500)})();</script>
+<script>(function(){function f(){var v=window.visualViewport,ok=v&&Math.abs((v.scale||1)-1)<.02,h=ok?v.height:window.innerHeight,w=ok?v.width:window.innerWidth,d=document.documentElement.style;h=Math.round(h);w=Math.round(w);if(d.getPropertyValue('--vh')!==h+'px'||d.getPropertyValue('--vw')!==w+'px'){d.setProperty('--vh',h+'px');d.setProperty('--vw',w+'px');try{if(window.rs)window.rs()}catch(e){}}}f();window.__vf=f;window.addEventListener('resize',f);window.addEventListener('orientationchange',function(){setTimeout(f,200)});if(window.visualViewport){window.visualViewport.addEventListener('resize',f);window.visualViewport.addEventListener('scroll',f)}setInterval(f,1000)})();</script>
 <script>if(!window.Peer)document.write('<script src="https://unpkg.com/peerjs@1.3.2/dist/peerjs.min.js"><\/script>')</script>
 <script>if(!window.Peer)document.write('<script src="https://cdn.jsdelivr.net/npm/peerjs@1.3.2/dist/peerjs.min.js"><\/script>')</script>
 <script>
@@ -671,7 +740,7 @@
 const c=document.getElementById('c');let g=c.getContext('2d');
 let W,H;
 let DPR=1;
-function rs(){DPR=Math.min(2,Math.max(1,window.devicePixelRatio||1));W=innerWidth;H=innerHeight;c.width=Math.round(W*DPR);c.height=Math.round(H*DPR)}
+function rs(){DPR=Math.min(2,Math.max(1,window.devicePixelRatio||1));{const v=window.visualViewport,ok=v&&Math.abs((v.scale||1)-1)<.02;W=Math.round(ok?v.width:innerWidth);H=Math.round(ok?v.height:innerHeight)}c.width=Math.round(W*DPR);c.height=Math.round(H*DPR)}
 addEventListener('resize',rs);rs();
 const el=id=>document.getElementById(id);
 
@@ -692,11 +761,6 @@ const LIGHT_R=40;             // círculo del semáforo (mediano)
 const STRAY_PEN=1;            // tocar fuera de un círculo = -1 punto
 const SV_MISS=8,SV_BOMB=25,SV_HIT=1;   // supervivencia: vida que quita un fallo / una bomba / cura un acierto
 const QID='tapbrawl-queue-0';          // sala de espera del emparejamiento
-const ABIL=[
-  {id:'off',   name:'🌑 Apagar rival'},
-  {id:'on',    name:'💡 Encender mía'},
-  {id:'freeze',name:'❄️ Congelar'}
-];
 const DIFFS={
   normal:   {name:'Robot Novato',int:420,step:15,minInt:220,acc:.60,accDrop:.020,accMin:.35,bomb:.10,cure:800},
   dificil:  {name:'Robot Pro',   int:310,step:14,minInt:150,acc:.78,accDrop:.020,accMin:.45,bomb:.06,cure:500},
@@ -2116,23 +2180,7 @@ function hostAct(p,a,tt){
     dmgPct(p,4);
   }else{st.f[p]++;dmgPct(1-p,3*K)}
 }
-function hostPow(p,id){
-  const t=performance.now();
-  if(!st||st.ph!=='play'||st.paused||t<st.begin||st.used[p][id])return;
-  const o=1-p;
-  if(id==='on'){
-    if(!(t<st.offU[p]))return;
-    st.offU[p]=0;
-    st.lg[p]=['Encendiste tu pantalla 💡',t];st.lg[o]=['Rival encendió su pantalla 💡',t];
-  }else if(id==='off'){
-    st.offU[o]=t+2500;
-    st.lg[p]=['Apagaste su pantalla 🌑',t];st.lg[o]=['Rival apagó tu pantalla 🌑',t];
-  }else if(id==='freeze'){
-    st.frU[o]=t+1000;
-    st.lg[p]=['Lo congelaste ❄️',t];st.lg[o]=['Rival te congeló ❄️',t];
-  }else return;
-  st.used[p][id]=true;
-}
+function hostPow(){}
 function buildS(t){
   if(st.paused)t=st.pauseAt;
   return {ph:st.ph,bar:st.bar,f:st.f,used:st.used,nm:st.nm,len:st.len,ot:st.ot?1:0,paused:st.paused?1:0,
@@ -2168,13 +2216,6 @@ function botStep(t){
       bot.next=t+Math.max(D.minInt,D.int-lvl*D.step)*(0.85+Math.random()*0.3);
     }
   }
-  for(const id of ['off','freeze']){
-    if(!bot.done[id]&&!st.used[1][id]&&(t>=bot.plan[id]||(st.bar>62&&tf>4))&&!(t<st.frU[1])){bot.done[id]=true;hostPow(1,id)}
-  }
-  if(t<st.offU[1]){
-    if(!bot.offSeen)bot.offSeen=t+D.cure;
-    else if(t>=bot.offSeen&&!st.used[1].on){hostPow(1,'on');bot.offSeen=0}
-  }else bot.offSeen=0;
 }
 
 // =====================================================================
@@ -2655,27 +2696,7 @@ el('tmDuoHK').onclick=()=>{tRk=true;if(party&&party.ready)return toast('Sal del 
 el('tmGrp').onclick=()=>{hideMenus();el('menu').style.display='flex';goPage(1,false);toast('Pulsa «👥 Grupo» junto a un amigo conectado',3500)};
 
 // ---------- 1v1: interfaz ----------
-function usePow(id){
-  if(role==='host')hostPow(0,id);else send({t:'pow',id});
-}
-const abRow=el('abRow');
-ABIL.forEach(a=>{
-  const b=document.createElement('button');
-  b.id='ab_'+a.id;b.textContent=a.name;
-  b.onpointerdown=e=>{e.stopPropagation();usePow(a.id)};
-  abRow.appendChild(b);
-});
-function refreshUI(t){
-  if(!S)return;
-  el('pq').textContent='Poderes: 1 uso de cada uno por partida';
-  const offLeft=S.off[me]-(t-S.recvAt),tf=S.tf+(t-S.recvAt)/1000;
-  ABIL.forEach(a=>{
-    const b=el('ab_'+a.id),isUsed=!!S.used[me][a.id];
-    const dis=S.ph!=='play'||tf<0||isUsed||(a.id==='on'&&offLeft<=0);
-    b.classList.toggle('cd',dis);
-    b.textContent=(isUsed?'✓ ':'')+a.name;
-  });
-}
+function refreshUI(t){}
 function duelPointer(x,y,t){
   if(!S||S.ph!=='play'||S.paused||reconn)return;
   if(S.fr[me]-(t-S.recvAt)>0)return;
@@ -3715,15 +3736,13 @@ const TUT=[
    pos.forEach((p,i)=>neon(p[0],p[1],11+Math.sin(tt*3+i)));bombIcon(112,150,12,tt*1000);
    tf2('5',60,100,pal().m,44);
   }},
- {t:'1 vs 1 online',x:'Cada acierto empuja la barra hacia tu rival. Dura 3 minutos (+1 minuto si hay empate). Una vez por partida: 🌑 apagar su pantalla, 💡 encender la tuya o ❄️ congelarlo.',
+ {t:'1 vs 1 online',x:'Cada acierto empuja la barra hacia tu rival. Dura 3 minutos (+1 minuto si hay empate).',
   d:tt=>{
    const f=0.5+0.12*Math.sin(tt*1.3);
    g.fillStyle='#1e4fd8';g.fillRect(20,40,260,26);tutBar(f,20,40,260,26,'#e53935');
    g.fillStyle='#fff';g.fillRect(149,36,2,34);
    g.textAlign='left';g.fillStyle='#ff8a80';g.font='bold 14px system-ui';g.fillText('TÚ',20,32);
    g.textAlign='right';g.fillStyle='#90caf9';g.fillText('RIVAL',280,32);
-   g.textAlign='center';g.font='28px system-ui';g.fillText('🌑   💡   ❄️',150,128);
-   tf2('apagar · encender · congelar',150,160,'#bbb',12);
   }},
  {t:'Battle Royale',x:'100 jugadores. Los puntos se acumulan y cada cierto tiempo cae el que menos tiene. Cuando sale el semáforo, en VERDE aparece un círculo en un sitio al azar: tócalo el primero. Si te adelantas o eres el más lento, fuera. La velocidad sube con cada semáforo.',
   d:tt=>{
@@ -4423,6 +4442,8 @@ setInterval(()=>{try{const b=el('admBox');if(b&&b.style.display!=='none'){const 
   };
   window.__lkChk=linked;
 })();
+
+
 </script>
 </body>
 </html>
