@@ -60,6 +60,65 @@ jobs:
           g=re.sub(r'(buildTypes \{\s*release \{)',r'\1\n            if (System.getenv("KS_PATH")) { signingConfig signingConfigs.release }',g,1)
           open(b+'build.gradle','w').write(g)
           PY
+      - name: Pantalla completa tipo juego
+        run: |
+          python3 - <<'PY'
+          import os,re,glob
+          b='build_app/android/app/src/main/'
+          f=glob.glob(b+'java/**/MainActivity.java',recursive=True)[0]
+          pkg=os.environ['APP_ID']
+          open(f,'w').write("""package %s;
+
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.graphics.Color;
+          import android.view.View;
+          import android.view.Window;
+          import android.view.WindowManager;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  Window w = getWindow();
+                  w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                  if (Build.VERSION.SDK_INT >= 28) {
+                      w.getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                  }
+                  try {
+                      View v = getBridge().getWebView();
+                      v.setBackgroundColor(Color.BLACK);
+                      v.setOverScrollMode(View.OVER_SCROLL_NEVER);
+                      v.setHapticFeedbackEnabled(false);
+                      v.setLongClickable(false);
+                      v.setOnLongClickListener(x -> true);
+                  } catch (Exception e) {}
+                  hideBars();
+              }
+              private void hideBars() {
+                  Window w = getWindow();
+                  WindowCompat.setDecorFitsSystemWindows(w, false);
+                  WindowInsetsControllerCompat c = new WindowInsetsControllerCompat(w, w.getDecorView());
+                  c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                  c.hide(WindowInsetsCompat.Type.systemBars());
+              }
+              @Override
+              public void onWindowFocusChanged(boolean hasFocus) {
+                  super.onWindowFocusChanged(hasFocus);
+                  if (hasFocus) hideBars();
+              }
+          }
+          """ % pkg)
+          # fondo negro en el tema (evita destellos blancos)
+          sp=b+'res/values/styles.xml'
+          x=open(sp).read()
+          x=re.sub(r'(<style name="AppTheme.NoActionBar"[^>]*>)',r'\1\n        <item name="android:windowBackground">@android:color/black</item>\n        <item name="android:statusBarColor">@android:color/black</item>\n        <item name="android:navigationBarColor">@android:color/black</item>',x,1)
+          open(sp,'w').write(x)
+          PY
       - name: APK de prueba
         run: cd build_app/android && ./gradlew assembleDebug
       - name: AAB firmado para Play
@@ -77,7 +136,7 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: tapbrawl-android
+          name: nitrotap-android
           path: |
             build_app/android/app/build/outputs/apk/debug/app-debug.apk
             build_app/android/app/build/outputs/bundle/release/app-release.aab
