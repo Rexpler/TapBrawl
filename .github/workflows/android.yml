@@ -57,7 +57,7 @@ jobs:
               }
               buildTypes {'''
           g=g.replace('buildTypes {',sc,1)
-          g=re.sub(r'(release \{)',r'\1\n            if (System.getenv("KS_PATH")) { signingConfig signingConfigs.release }',g,1)
+          g=re.sub(r'(buildTypes \{\s*release \{)',r'\1\n            if (System.getenv("KS_PATH")) { signingConfig signingConfigs.release }',g,1)
           open(b+'build.gradle','w').write(g)
           PY
       - name: APK de prueba
