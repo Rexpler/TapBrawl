@@ -48,7 +48,7 @@ jobs:
           sc='''signingConfigs {
                   release {
                       if (System.getenv("KS_PATH")) {
-                          storeFile file(System.getenv("KS_PATH"))
+                          storeFile new File(System.getenv("KS_PATH"))
                           storePassword System.getenv("KS_PASS")
                           keyAlias System.getenv("K_ALIAS")
                           keyPassword System.getenv("K_PASS")
