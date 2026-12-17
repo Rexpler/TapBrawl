@@ -1,0 +1,83 @@
+name: 2 - Crear app Android (APK de prueba + AAB para Play)
+on: workflow_dispatch
+env:
+  APP_ID: com.rexpler.nitrotap    # ¡PERMANENTE una vez subida a Play!
+  APP_NAME: NitroTap             # nombre que se ve bajo el icono
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Proyecto Capacitor
+        run: |
+          mkdir -p build_app/www && cd build_app
+          cp ../index.html www/index.html
+          npm init -y >/dev/null
+          npm i @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/assets
+          npx cap init "$APP_NAME" "$APP_ID" --web-dir www
+          npx cap add android
+      - name: Iconos
+        run: |
+          cd build_app && mkdir -p assets
+          for f in icon-only icon-foreground icon-background; do
+            if [ -f ../assets/$f.png ]; then cp ../assets/$f.png assets/; elif [ -f ../$f.png ]; then cp ../$f.png assets/; fi
+          done
+          if [ -f assets/icon-only.png ]; then
+            npx capacitor-assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000'
+          fi
+      - name: Permisos, orientación, versión y firma
+        run: |
+          python3 - <<'PY'
+          import re,os
+          b='build_app/android/app/'
+          m=open(b+'src/main/AndroidManifest.xml').read()
+          perms=['INTERNET','ACCESS_NETWORK_STATE','MODIFY_AUDIO_SETTINGS']
+          for p in perms:
+              t='<uses-permission android:name="android.permission.%s" />'%p
+              if t not in m: m=m.replace('</manifest>','    '+t+'\n</manifest>')
+          if 'screenOrientation' not in m:
+              m=m.replace('<activity','<activity android:screenOrientation="portrait"',1)
+          open(b+'src/main/AndroidManifest.xml','w').write(m)
+          g=open(b+'build.gradle').read()
+          g=re.sub(r'versionCode \d+','versionCode '+os.environ['GITHUB_RUN_NUMBER'],g)
+          g=re.sub(r'versionName "[^"]*"','versionName "1.'+os.environ['GITHUB_RUN_NUMBER']+'"',g)
+          sc='''signingConfigs {
+                  release {
+                      if (System.getenv("KS_PATH")) {
+                          storeFile file(System.getenv("KS_PATH"))
+                          storePassword System.getenv("KS_PASS")
+                          keyAlias System.getenv("K_ALIAS")
+                          keyPassword System.getenv("K_PASS")
+                      }
+                  }
+              }
+              buildTypes {'''
+          g=g.replace('buildTypes {',sc,1)
+          g=re.sub(r'(release \{)',r'\1\n            if (System.getenv("KS_PATH")) { signingConfig signingConfigs.release }',g,1)
+          open(b+'build.gradle','w').write(g)
+          PY
+      - name: APK de prueba
+        run: cd build_app/android && ./gradlew assembleDebug
+      - name: AAB firmado para Play
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          K_PASS: ${{ secrets.KEY_PASSWORD }}
+          K_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          if [ -f keystore.enc ] && [ -n "$KS_PASS" ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in keystore.enc -out "$RUNNER_TEMP/upload.jks" -pass env:KS_PASS
+            export KS_PATH="$RUNNER_TEMP/upload.jks"
+            cd build_app/android && ./gradlew bundleRelease
+          else
+            echo "No hay keystore.enc: se salta el AAB (solo APK de prueba)."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tapbrawl-android
+          path: |
+            build_app/android/app/build/outputs/apk/debug/app-debug.apk
+            build_app/android/app/build/outputs/bundle/release/app-release.aab
