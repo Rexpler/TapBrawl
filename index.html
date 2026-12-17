@@ -424,17 +424,27 @@
     /* chispazos sincronizados con el parpadeo de la letra (flk .95s) */
     [.0,.1,.2,.4,.6].forEach(function(f,i){crackle(f,.5-i*.06)});
   }
-  var ph=1,tm=[],done=false;
+  var ph=1,tm=[],done=false,gate=false,EN=cfg.lang==='en';
   function at(f,ms){tm.push(setTimeout(f,ms))}
   function close(){if(done)return;done=true;humOff();sp.classList.add('out');setTimeout(function(){try{sp.remove()}catch(e){}},700)}
   function ready(){ph=3;TP.style.animation='spF .5s ease-out forwards,spP 1.4s ease-in-out .6s infinite'}
   function start2(){
     if(ph!==1)return;ph=2;R.classList.add('off');
     at(function(){R.style.display='none';G.style.display='flex';
+      try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}
+      at(function(){
+        if(ac&&!mute&&vol>0&&ac.state!=='running'){
+          gate=true;TP.textContent=EN?'Tap to start':'Toca para empezar';TP.style.animation='spF .5s ease-out forwards,spP 1.4s ease-in-out .6s infinite';
+        }else run();
+      },160);
+    },450);
+  }
+  function run(){
+    {
       nl.forEach(function(s,i){at(function(){s.classList.add('on');neonLetter()},250+i*300)});
       at(function(){humOff();try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}P.classList.add('hit');T.classList.add('shake');RG.classList.add('go');boom();try{if(navigator.vibrate&&!cfg.vibOff)navigator.vibrate(70)}catch(e){}},2300);
       at(ready,3100);
-    },450);
+    }
   }
   function skip(){
     tm.forEach(clearTimeout);tm=[];humOff();
@@ -445,7 +455,10 @@
   at(function(){start2()},2300);
   sp.addEventListener('pointerdown',function(){
     if(ph===1){try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}start2()}
-    else if(ph===2){if(G.style.display==='flex')skip()}
+    else if(ph===2){
+      if(gate){gate=false;TP.style.animation='none';TP.style.opacity=0;TP.textContent=EN?'Tap to continue':'Toca para continuar';
+        var go=function(){run()};try{var pr=ac.resume();if(pr&&pr.then)pr.then(go,go);else go()}catch(e){go()}}
+      else if(G.style.display==='flex')skip()}
     else if(ph===3)close();
   });
 })();</script>
@@ -1314,7 +1327,9 @@ el('regAge').onchange=()=>{el('regAgeNote').style.display=el('regAge').value==='
 const KID_DOM='@kid.nitrotap.app';
 function kidMail(n){return slug(n)+KID_DOM}
 function isKid(){return !!(profile&&profile.kid)}
-el('regBtn').onclick=()=>{
+let regBusy=false;
+el('regBtn').onclick=async()=>{
+  if(regBusy)return;
   const n=el('regName').value.trim();
   if(!validName(n)){el('regMsg').textContent='Nombre no válido: 3-14 caracteres, solo letras, números o _.';return}
   {const nr=nameRule(n);
@@ -1322,6 +1337,24 @@ el('regBtn').onclick=()=>{
    else if(nr){el('regMsg').textContent='🛡 '+nr;return}}
   if(!el('regAge').value){el('regMsg').textContent='Elige tu edad para poder entrar.';return}
   if(!el('regCountry').value){el('regMsg').textContent='Elige tu país para poder entrar. Después no se podrá cambiar.';return}
+  /* nombre único: se comprueba y se reserva en Firebase antes de entrar */
+  if(nameRule(n)!=='admin'){
+    regBusy=true;const B=el('regBtn'),old=B.textContent;B.textContent='Comprobando nombre…';el('regMsg').textContent='';
+    try{
+      await Promise.race([(async()=>{
+        await fbBoot();const au=firebase.auth();
+        if(!au.currentUser)await au.signInAnonymously();
+        const ref=firebase.database().ref('names/'+slug(n)),ex=await ref.once('value');
+        if(ex.exists()&&ex.val()!==au.currentUser.uid)throw {taken:1};
+        if(!ex.exists())await ref.set(au.currentUser.uid);
+      })(),fbTO(9000,'tiempo agotado')]);
+    }catch(e){
+      regBusy=false;B.textContent=old;
+      if(e&&e.taken){el('regMsg').textContent='⛔ Ese nombre ya está en uso. Elige otro nombre.';return}
+      /* sin conexión: se deja entrar y se vuelve a comprobar al guardar la cuenta */
+    }
+    regBusy=false;B.textContent=old;
+  }
   profile={name:n,created:Date.now(),country:el('regCountry').value,age:el('regAge').value,kid:el('regAge').value==='k'};LS.set('tb_profile',profile);
   el('reg').style.display='none';initProfile();
 };
@@ -4009,6 +4042,7 @@ Object.assign(EN_DICT,{"Cada división tiene 5 palitos: ganas 1 por victoria. Co
 Object.assign(EN_DICT,{"🏅 MI RANGO": "🏅 MY RANK", "JUGAR ▶": "PLAY ▶", "¡Has llegado a lo más alto!": "You've reached the top!", "Siguiente: ": "Next: ", " · faltan ": " · ", " victoria": " win", " victorias": " wins", " · 🔥 racha ": " · 🔥 streak ", "Para 2 vs 2 Ranked con personas necesitas un grupo con un amigo.": "For 2 vs 2 Ranked with people you need a group with a friend.", "BR dúos": "BR duos"});
 Object.assign(EN_DICT,{"Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2. En Battle Royale (solo) sube según tu puesto: TOP 1 = +1 rango entero · 2-3 = +3 palitos · 4-10 = +2 · 11-40 = +1 · 41-60 = 0 · 61-100 = −1.": "Each division has 5 pips: you earn 1 per win. With 3 wins in a row you get 🔥 and each win gives 2. In Battle Royale (solo) you move by placement: TOP 1 = +1 full rank · 2-3 = +3 pips · 4-10 = +2 · 11-40 = +1 · 41-60 = 0 · 61-100 = −1.", "Puesto #": "Place #", "¡TOP 1! Subes un rango entero": "TOP 1! You rise a full rank", " palito": " pip", " palitos": " pips", "−1 palito": "−1 pip"});
 Object.assign(EN_DICT,{"Falta tu permiso de admin: añade tu UID en Firebase (admins) y recarga.": "Missing admin permission: add your UID in Firebase (admins) and reload.", "ID de cuenta (UID): ": "Account ID (UID): ", "Tu UID: ": "Your UID: "});
+Object.assign(EN_DICT,{"⛔ Ese nombre ya está en uso. Elige otro nombre.":"⛔ That name is already taken. Choose another one.","Comprobando nombre…":"Checking name…"});
 Object.assign(EN_DICT,{"💾 ¡No pierdas tu progreso!":"💾 Don't lose your progress!","Vincula tu cuenta a un correo para guardar tu ranking, tus amigos y tus récords. Así también puedes entrar desde otro móvil.":"Link your account to an email to keep your rank, friends and records. You can also sign in from another phone.","Guardar mi cuenta":"Save my account","Ahora no":"Not now","Puedes vincular tu correo en cualquier momento en Ajustes ⚙️ → Mi cuenta, para no perder tu progreso.":"You can link your email at any time in Settings ⚙️ → My account, so you don't lose your progress.","Correo":"Email","Contraseña (mínimo 6)":"Password (min. 6)"});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
 const _trc={};let _trn=0;
