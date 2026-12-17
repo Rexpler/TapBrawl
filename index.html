@@ -683,7 +683,11 @@
       <input id="accPass" type="password" placeholder="Contraseña (mínimo 6)" autocomplete="new-password">
       <button class="big gold" id="accCreate" style="margin:0">Guardar mi cuenta con correo</button>
     </div>
-    <div id="accDone" style="display:none;flex-direction:column;gap:8px"></div>
+    <div id="accDone" style="display:none;flex-direction:column;gap:8px">
+      <input id="accOld" type="password" placeholder="Contraseña actual" autocomplete="current-password">
+      <input id="accNew" type="password" placeholder="Contraseña nueva (mínimo 6)" autocomplete="new-password">
+      <button class="big blue" id="accChg" style="margin:0">🔑 Cambiar contraseña</button>
+    </div>
     <button class="big ghost" id="accOut" style="margin:0">Cerrar sesión</button>
     <div id="accMsg" class="muted" style="min-height:18px"></div>
   </div>
@@ -1043,7 +1047,7 @@ function burst(x,y,col,n){
 }
 const ms={hits:0,bombs:0,strays:0,streak:0,best:0,t0:0,pulse:0};
 // ---- partidas gratis: 5 al día y +1 cada 45 min (premium = ilimitadas)
-const ADM_HASH='10a36c04b84fbf';
+const ADM_HASH='1d9ee81944a60a';
 const ADMIN_NAMES=['rexly','luiskepler','luiskpelr'];   // administradores: siempre premium y con panel
 function isAdmin(){return !!(profile&&ADMIN_NAMES.indexOf(slug(profile.name))>=0)}
 const EN_MAX=5,EN_MS=45*60000;
@@ -1545,6 +1549,27 @@ el('accCreate').onclick=async()=>{
     el('accPass').value='';M.textContent=kd?'✅ Cuenta guardada con tu nombre y contraseña.':'✅ Cuenta guardada. Te hemos enviado un correo para verificarla.';accRender();
   }catch(e){M.textContent=accErr(e)}
 };
+el('accChg').onclick=async()=>{
+  const M=el('accMsg'),old=el('accOld').value,nw=el('accNew').value;
+  if(!old)return M.textContent='Escribe tu contraseña actual.';
+  if(nw.length<6)return M.textContent='La contraseña nueva debe tener al menos 6 caracteres.';
+  if(nw===old)return M.textContent='La contraseña nueva es igual que la actual.';
+  M.textContent='Cambiando…';
+  try{
+    await Promise.race([(async()=>{
+      await fbBoot();const u=firebase.auth().currentUser;
+      if(!u||u.isAnonymous||!u.email)throw {code:'sin-cuenta'};
+      await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,old));
+      await u.updatePassword(nw);
+    })(),fbTO(15000,'tiempo agotado')]);
+    el('accOld').value='';el('accNew').value='';M.textContent='✅ Contraseña cambiada.';
+  }catch(e){
+    const c=(e&&e.code)||'';
+    M.textContent=(e&&e.message==='tiempo agotado')?'No se pudo conectar. Revisa tu internet y vuelve a intentarlo.':
+      (c==='auth/wrong-password'||c==='auth/invalid-credential')?'La contraseña actual no es correcta.':
+      c==='sin-cuenta'?'Primero guarda tu cuenta con correo o contraseña.':accErr(e);
+  }
+};
 let accOutT=0;
 el('accOut').onclick=async()=>{
   const b=el('accOut');
@@ -1575,7 +1600,10 @@ el('regLogin').onclick=async()=>{
 el('regReset').onclick=async()=>{
   const mail=el('regMail').value.trim(),M=el('regLoginMsg');
   if(!mail)return M.textContent='Escribe tu correo arriba y pulsa otra vez.';
-  try{await fbBoot();await firebase.auth().sendPasswordResetEmail(mail);M.textContent='📧 Te hemos enviado un correo para cambiar la contraseña.'}catch(e){M.textContent=accErr(e)}
+  if(!/^\S+@\S+\.\S+$/.test(mail))return M.textContent='Para recuperar la contraseña escribe tu CORREO (no el nombre de usuario). Las cuentas sin correo no se pueden recuperar.';
+  M.textContent='Enviando…';
+  try{await Promise.race([(async()=>{await fbBoot();await firebase.auth().sendPasswordResetEmail(mail)})(),fbTO(12000,'tiempo agotado')]);M.textContent='📧 Te hemos enviado un correo para cambiar la contraseña. Mira también en Spam.'}
+  catch(e){M.textContent=(e&&e.message==='tiempo agotado')?'No se pudo conectar. Revisa tu internet y vuelve a intentarlo.':accErr(e)}
 };
 async function fbStart(){
   if(fbMode)return;fbMode='starting';
@@ -4043,6 +4071,8 @@ Object.assign(EN_DICT,{"🏅 MI RANGO": "🏅 MY RANK", "JUGAR ▶": "PLAY ▶",
 Object.assign(EN_DICT,{"Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2. En Battle Royale (solo) sube según tu puesto: TOP 1 = +1 rango entero · 2-3 = +3 palitos · 4-10 = +2 · 11-40 = +1 · 41-60 = 0 · 61-100 = −1.": "Each division has 5 pips: you earn 1 per win. With 3 wins in a row you get 🔥 and each win gives 2. In Battle Royale (solo) you move by placement: TOP 1 = +1 full rank · 2-3 = +3 pips · 4-10 = +2 · 11-40 = +1 · 41-60 = 0 · 61-100 = −1.", "Puesto #": "Place #", "¡TOP 1! Subes un rango entero": "TOP 1! You rise a full rank", " palito": " pip", " palitos": " pips", "−1 palito": "−1 pip"});
 Object.assign(EN_DICT,{"Falta tu permiso de admin: añade tu UID en Firebase (admins) y recarga.": "Missing admin permission: add your UID in Firebase (admins) and reload.", "ID de cuenta (UID): ": "Account ID (UID): ", "Tu UID: ": "Your UID: "});
 Object.assign(EN_DICT,{"⛔ Ese nombre ya está en uso. Elige otro nombre.":"⛔ That name is already taken. Choose another one.","Comprobando nombre…":"Checking name…"});
+Object.assign(EN_DICT,{"Para recuperar la contraseña escribe tu CORREO (no el nombre de usuario). Las cuentas sin correo no se pueden recuperar.":"To recover your password enter your EMAIL (not your username). Accounts without email cannot be recovered.","Enviando…":"Sending…","📧 Te hemos enviado un correo para cambiar la contraseña. Mira también en Spam.":"📧 We sent you an email to change your password. Check Spam too.","No se pudo conectar. Revisa tu internet y vuelve a intentarlo.":"Could not connect. Check your internet and try again."});
+Object.assign(EN_DICT,{"Contraseña actual":"Current password","Contraseña nueva (mínimo 6)":"New password (min 6)","🔑 Cambiar contraseña":"🔑 Change password","Escribe tu contraseña actual.":"Enter your current password.","La contraseña nueva debe tener al menos 6 caracteres.":"The new password must be at least 6 characters.","La contraseña nueva es igual que la actual.":"The new password is the same as the current one.","Cambiando…":"Changing…","✅ Contraseña cambiada.":"✅ Password changed.","La contraseña actual no es correcta.":"The current password is not correct.","Primero guarda tu cuenta con correo o contraseña.":"First save your account with email or password."});
 Object.assign(EN_DICT,{"💾 ¡No pierdas tu progreso!":"💾 Don't lose your progress!","Vincula tu cuenta a un correo para guardar tu ranking, tus amigos y tus récords. Así también puedes entrar desde otro móvil.":"Link your account to an email to keep your rank, friends and records. You can also sign in from another phone.","Guardar mi cuenta":"Save my account","Ahora no":"Not now","Puedes vincular tu correo en cualquier momento en Ajustes ⚙️ → Mi cuenta, para no perder tu progreso.":"You can link your email at any time in Settings ⚙️ → My account, so you don't lose your progress.","Correo":"Email","Contraseña (mínimo 6)":"Password (min. 6)"});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
 const _trc={};let _trn=0;
