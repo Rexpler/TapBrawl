@@ -19,7 +19,7 @@ jobs:
           mkdir -p build_app/www && cd build_app
           cp ../index.html www/index.html
           npm init -y >/dev/null
-          npm i @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/assets
+          npm i @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/local-notifications@8 @capacitor/assets
           npx cap init "$APP_NAME" "$APP_ID" --web-dir www
           npx cap add android
       - name: Iconos
@@ -37,7 +37,7 @@ jobs:
           import re,os
           b='build_app/android/app/'
           m=open(b+'src/main/AndroidManifest.xml').read()
-          perms=['INTERNET','ACCESS_NETWORK_STATE','MODIFY_AUDIO_SETTINGS','VIBRATE']
+          perms=['INTERNET','ACCESS_NETWORK_STATE','MODIFY_AUDIO_SETTINGS','VIBRATE','POST_NOTIFICATIONS']
           for p in perms:
               t='<uses-permission android:name="android.permission.%s" />'%p
               if t not in m: m=m.replace('</manifest>','    '+t+'\n</manifest>')
