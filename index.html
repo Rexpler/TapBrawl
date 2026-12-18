@@ -591,12 +591,12 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
 <div class="sheet" id="sheetSolo">
   <h1>🎯 SOLITARIO</h1>
   <h3 class="hh">⚔️ 1 VS 1</h3>
-  <button class="big green" id="sMachine">🤖 CASUAL · CONTRA BOTS</button>
+  <button class="big green" id="sMachine">🤖 CASUAL · VS IA</button>
   <label class="muted">Dificultad:
     <select id="botDiff"><option value="normal">Normal</option><option value="dificil" selected>Difícil</option><option value="pesadilla">Pesadilla</option></select>
   </label>
-  <button class="big blue" id="s1Casual">🌍 CASUAL · PERSONAS REALES</button>
-  <button class="big" id="s1Ranked" style="background:#c62828">🏅 RANKED · PERSONAS REALES</button>
+  <button class="big blue" id="s1Casual">🌍 CASUAL · ONLINE</button>
+  <button class="big" id="s1Ranked" style="background:#c62828">🏅 RANKED · ONLINE</button>
   <button class="big gold" id="s1Priv">🔒 PARTIDA PRIVADA (con código)</button>
   <div id="privBox" style="display:none;flex-direction:column;align-items:center;gap:8px">
     <p>Crea una partida y pasa el código a tu rival, o escribe el código que te hayan pasado.</p>
@@ -615,11 +615,11 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
 <div class="sheet" id="sheetTeam">
   <h1>👥 2 VS 2</h1>
   <p>En pareja: los puntos de los dos se suman. Sin grupo, tu compañero es un bot.</p>
-  <button class="big blue" id="tmT2">🤖 CASUAL · CONTRA BOTS</button>
-  <button class="big" id="tmRnd" style="background:#6a1b9a;color:#fff">🎲 CASUAL · COMPAÑERO ALEATORIO</button>
-  <button class="big" id="tmT2R" style="background:#00897b;color:#fff">🌍 CASUAL · PERSONAS REALES</button>
-  <button class="big" id="tmT2RK" style="background:#8e1a1a;color:#fff">🏅🌍 RANKED · PERSONAS REALES</button>
-  <p>«Personas reales» necesita un grupo con un amigo: buscáis otro equipo de 2 (hacen falta 4 personas).</p>
+  <button class="big blue" id="tmT2">🤖 CASUAL · VS IA</button>
+  <button class="big" id="tmRnd" style="background:#6a1b9a;color:#fff">🎲 CASUAL · COMPAÑERO REAL VS IA</button>
+  <button class="big" id="tmT2R" style="background:#00897b;color:#fff">🌍 CASUAL · ONLINE</button>
+  <button class="big" id="tmT2RK" style="background:#8e1a1a;color:#fff">🏅🌍 RANKED · ONLINE</button>
+  <p>«Compañero real VS IA»: te emparejamos con otra persona y jugáis juntos contra bots.<br>«Online»: te juntamos con otra persona y otro equipo de 2 (hacen falta 4 personas buscando). Si tienes un amigo en tu grupo, jugáis juntos.</p>
   <div id="grpBox" style="display:flex;flex-direction:column;align-items:center;gap:8px">
     <p id="tmParty" style="color:#8fc3ff"></p>
     <button class="big ghost" id="tmGrp">👥 Crear grupo con un amigo</button>
@@ -635,13 +635,13 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
     <select id="brSpeed"><option value="normal" selected>Normal</option><option value="rapido">Rápido para probar</option></select>
   </label>
   <h3 class="hh">🏆 TÚ SOLO · 100 jugadores</h3>
-  <button class="big" id="brStart" style="background:#2b3cff">🤖 CASUAL · CONTRA BOTS</button>
-  <button class="big" id="brOnC" style="background:#00897b">🌍 CASUAL · PERSONAS REALES</button>
-  <button class="big" id="brOnR" style="background:#c62828">🏅 RANKED · PERSONAS REALES</button>
+  <button class="big" id="brStart" style="background:#2b3cff">🤖 CASUAL · VS IA</button>
+  <button class="big" id="brOnC" style="background:#00897b">🌍 CASUAL · ONLINE</button>
+  <button class="big" id="brOnR" style="background:#c62828">🏅 RANKED · ONLINE</button>
   <h3 class="hh">👥 DÚOS · 50 equipos</h3>
-  <button class="big" id="tmDuo" style="background:#ff9800;color:#1b1500">🤖 CASUAL · CONTRA BOTS</button>
-  <button class="big" id="tmDuoH" style="background:#00897b;color:#fff;">🌍 CASUAL · PERSONAS REALES</button>
-  <button class="big" id="tmDuoHK" style="background:#8e1a1a;color:#fff;">🏅🌍 RANKED · PERSONAS REALES</button>
+  <button class="big" id="tmDuo" style="background:#ff9800;color:#1b1500">🤖 CASUAL · VS IA</button>
+  <button class="big" id="tmDuoH" style="background:#00897b;color:#fff;">🌍 CASUAL · ONLINE</button>
+  <button class="big" id="tmDuoHK" style="background:#8e1a1a;color:#fff;">🏅🌍 RANKED · ONLINE</button>
   <button class="big ghost" id="brOnline" style="display:none"></button>
   <button class="big ghost" id="brBack">← Volver</button>
 </div>
@@ -699,7 +699,7 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
   <h1>⚡ Partidas</h1>
   <p id="enTxt" style="max-width:300px"></p>
   <button class="big gold" id="enAd">📺 Ver anuncio y jugar 1 partida</button>
-  <button class="big blue" id="enPrem">⭐ Premium 3 €/mes · partidas infinitas</button>
+  <button class="big blue" id="enPrem">⭐ Premium 4,99 €/mes · partidas infinitas y sin anuncios</button>
   <button class="big ghost" id="enBack">← Volver</button>
 </div>
 
@@ -781,7 +781,7 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
   </div>
   <div id="invBox" style="width:300px;text-align:left;font-size:14px;color:#ddd;border:1px solid #333;border-radius:12px;padding:12px 14px;display:none;flex-direction:column;gap:8px">
     <b>🎁 Invita y gana Premium</b>
-    <div class="muted" style="font-size:12px;line-height:1.4">Si <b>5 amigos</b> crean su cuenta con correo y juegan <b>20 partidas</b>, ganas <b>3 días de Premium</b> (partidas ilimitadas y sin anuncios). Cuando se registren, tienen que escribir tu usuario: <b id="invUser" style="color:#7cf"></b></div>
+    <div class="muted" style="font-size:12px;line-height:1.4">Cuando <b>5 amigos</b> creen su cuenta con correo y jueguen <b>20 partidas</b>, ganas <b>3 días de Premium</b> (partidas infinitas y sin ningún anuncio). Al registrarse, tienen que escribir tu usuario: <b id="invUser" style="color:#7cf"></b></div>
     <div id="invProg" style="font-size:13px"></div>
     <button class="big blue" id="invCopy" style="margin:0">📋 Copiar mensaje para invitar</button>
     <div id="invInRow" style="display:none;gap:6px"><input id="invIn" maxlength="14" placeholder="¿Te invitó alguien? Su usuario" style="flex:1;min-width:0"><button class="sm go" id="invSave">OK</button></div>
@@ -796,13 +796,26 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
   <h1>❓ Ayuda</h1>
   <button class="big blue" id="hTuto">📖 VER TUTORIAL</button>
   <button class="big gold" id="hRep">🚩 REPORTAR A UN JUGADOR</button>
+  <button class="big blue" id="hFb">💬 ENVIAR DUDA O SUGERENCIA</button>
 
   <button class="big ghost" id="hDiag">🔧 Diagnóstico de conexión</button>
-  <div style="text-align:center;max-width:330px;margin:6px 0"><div class="muted" style="font-size:12px">✉️ Soporte (dudas, errores, cuentas)</div><a id="hMailA" href="mailto:RexplerStudios@gmail.com" style="color:#7cf;font-weight:700;font-size:15px;word-break:break-all">RexplerStudios@gmail.com</a><br><button class="sm" id="hMailCp" style="margin-top:6px">📋 Copiar correo</button></div>
+  <div style="text-align:center;max-width:330px;margin:6px 0"><div class="muted" style="font-size:12px">✉️ Soporte por correo (baneos y cambios de cuenta, correo, país o contraseña)</div><a id="hMailA" href="mailto:RexplerStudios@gmail.com" style="color:#7cf;font-weight:700;font-size:15px;word-break:break-all">RexplerStudios@gmail.com</a><br><button class="sm" id="hMailCp" style="margin-top:6px">📋 Copiar correo</button></div>
   <button class="big ghost" id="hEngine">🔁 Cambiar motor de red</button>
   <pre id="diagOut" style="display:none;text-align:left;white-space:pre-wrap;font-size:11px;color:#9f9;background:#0a140a;border:1px solid #243;border-radius:10px;padding:10px;max-width:330px;margin:0"></pre>
   <p>Círculo = <b>+1</b> · Bomba = <b>−3</b> · Tocar fuera = <b>−1</b>.<br>Siempre hay 5 círculos buenos en la mitad inferior de la pantalla (y a veces alguna bomba extra).<br>🔥 Racha de más de 100 aciertos: cada círculo vale 1,2. Si fallas, vuelve a 1.<br>1 vs 1: 3 minutos (+1 si hay empate). Battle Royale: la velocidad sube con cada semáforo.</p>
   <button class="big ghost" id="hBack">← Volver</button>
+</div>
+
+<!-- BUZÓN: dudas y sugerencias -->
+<div class="overlay" id="fbSheet" style="z-index:45;background:#05060ff5">
+  <h1>💬 Duda o sugerencia</h1>
+  <select id="fbKind"><option value="💡 Sugerencia">💡 Sugerencia</option><option value="❓ Duda">❓ Duda</option><option value="🐞 Error">🐞 Error</option></select>
+  <textarea id="fbTxt" maxlength="500" style="width:290px;height:120px;font-size:15px;background:#10131f;color:#fff;border:1px solid #334;border-radius:12px;padding:10px;font-family:inherit;resize:none" placeholder="Cuéntanos qué te gustaría mejorar, qué no entiendes o qué ha fallado"></textarea>
+  <input id="fbMail" type="email" maxlength="80" style="font-size:15px;width:290px" placeholder="Correo para responderte (opcional)" autocomplete="off">
+  <p class="muted" style="max-width:320px;font-size:12px">Para baneos y cambios de cuenta, correo, país o contraseña escribe por correo a RexplerStudios@gmail.com</p>
+  <button class="big blue" id="fbSend">ENVIAR</button>
+  <p id="fbMsg" class="muted"></p>
+  <button class="big ghost" id="fbBack">← Volver</button>
 </div>
 
 <!-- REPORTES -->
@@ -971,7 +984,8 @@ addEventListener('resize',rs);rs();
 const el=id=>document.getElementById(id);
 
 // ---------- CONFIG (ajusta aquí) ----------
-const COUNT_MS=3000;          // cuenta atrás 3-2-1
+const COUNT_MS=window.UI_NEW?5800:3000;   // intro (2,8 s) + cuenta atrás 3-2-1
+const COUNT_SIMPLE=3000;
 const MATCH_LEN=180;          // duración del 1v1 (s)
 const OT_LEN=60;              // prórroga si hay empate (s)
 const SPEEDUP_EVERY=10;       // cada cuántos s sube la velocidad
@@ -1161,7 +1175,7 @@ function enUse(){if(enPrem())return;enTick();if(enS.n>=EN_MAX)enS.t=Date.now();i
 function enRender(){enTick();const c=el('enChip');if(!c)return;
   const pr=enPrem();{const a1=el('enAd'),a2=el('enPrem');if(a1)a1.style.display=pr?'none':'';if(a2)a2.style.display=pr?'none':''}
   c.textContent=enPrem()?'⭐ Premium':'⚡'+enS.n+'/'+EN_MAX+(enS.n<EN_MAX?' · '+enFmt(enLeft()):'');
-  if(el('sheetEn').style.display==='flex')el('enTxt').textContent=enPrem()?'⭐ Tienes Premium: partidas ilimitadas y sin anuncios.':enS.n>0?'Te quedan '+enS.n+' de '+EN_MAX+' partidas.':'Te has quedado sin partidas. Mira un anuncio para jugar 1 partida, o espera: llega 1 gratis en '+enFmt(enLeft())+' (cada 45 min, hasta 5).'}
+  if(el('sheetEn').style.display==='flex')el('enTxt').textContent=enPrem()?'⭐ Tienes Premium: partidas infinitas y sin ningún anuncio (dura mientras la suscripción mensual esté activa).':enS.n>0?'Te quedan '+enS.n+' de '+EN_MAX+' partidas.':'Te has quedado sin partidas. Mira un anuncio para jugar 1 partida, o espera: llega 1 gratis en '+enFmt(enLeft())+' (cada 45 min, hasta 5).'}
 function enShow(){showSheet('sheetEn');enRender()}
 let enPend='';
 function enGate(e){if(!enCan()){e.preventDefault();e.stopImmediatePropagation();enPend=(e.currentTarget&&e.currentTarget.id)||'';enShow()}}
@@ -1216,7 +1230,7 @@ el('enBack').onclick=backMenu;
   let repArr=[];
   function repOpen(id){
     const r=repArr.find(x=>x.id===id);if(!r)return;
-    el('admRep').innerHTML='<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="font-size:15px;line-height:1.5"><b>📋 Reporte</b><br>👤 <b>Quién reporta:</b> '+esc(r.by||'?')+'<br>🎯 <b>Reportado:</b> '+esc(r.u||'?')+'<br>⚠️ <b>Motivo:</b> '+esc(r.why||'')+'<br>🕒 '+(r.ts?new Date(r.ts).toLocaleString():'')+'<br><br><b>💬 Mensaje completo:</b><div style="background:#0b0b12;border-radius:8px;padding:8px;margin:4px 0 8px">'+esc(r.txt||'(sin texto)')+'</div>'+chatHtml(r)+'<b>Castigo:</b><input id="rpWhy" maxlength="100" value="'+esc(r.why||'')+'" placeholder="Motivo del baneo" style="width:100%;margin:4px 0"><select id="rpDur" style="width:100%;font-size:16px;padding:8px;margin-bottom:8px;background:#15151f;color:#fff;border:1px solid #333;border-radius:8px"><option value="3600000">1 hora</option><option value="86400000">1 día</option><option value="259200000">3 días</option><option value="604800000">7 días</option><option value="2592000000">30 días</option><option value="0" selected>Permanente</option></select><br><button class="sm" data-a="ban" style="background:#c62828;color:#fff">🚫 Banear a '+esc(r.u||'')+'</button><button class="sm" data-a="del">🗑 Borrar</button><button class="sm" data-a="back">← Lista</button></div>';
+    el('admRep').innerHTML='<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="font-size:15px;line-height:1.5"><b>'+(r.k==='fb'?'💬 Mensaje de un jugador':'📋 Reporte')+'</b><br>👤 <b>'+(r.k==='fb'?'De:':'Quién reporta:')+'</b> '+esc(r.by||'?')+'<br>'+(r.k==='fb'?'':'🎯 <b>Reportado:</b> '+esc(r.u||'?')+'<br>')+'⚠️ <b>'+(r.k==='fb'?'Tipo:':'Motivo:')+'</b> '+esc(r.why||'')+'<br>🕒 '+(r.ts?new Date(r.ts).toLocaleString():'')+'<br><br><b>💬 Mensaje completo:</b><div style="background:#0b0b12;border-radius:8px;padding:8px;margin:4px 0 8px">'+esc(r.txt||'(sin texto)')+'</div>'+chatHtml(r)+'<b>Castigo:</b><input id="rpWhy" maxlength="100" value="'+esc(r.why||'')+'" placeholder="Motivo del baneo" style="width:100%;margin:4px 0"><select id="rpDur" style="width:100%;font-size:16px;padding:8px;margin-bottom:8px;background:#15151f;color:#fff;border:1px solid #333;border-radius:8px"><option value="3600000">1 hora</option><option value="86400000">1 día</option><option value="259200000">3 días</option><option value="604800000">7 días</option><option value="2592000000">30 días</option><option value="0" selected>Permanente</option></select><br><button class="sm" data-a="ban" style="background:#c62828;color:#fff">🚫 Banear a '+esc(r.u||'')+'</button><button class="sm" data-a="del">🗑 Borrar</button><button class="sm" data-a="back">← Lista</button></div>';
   }
   async function loadReps(){
     const box=el('admRep');
@@ -1228,7 +1242,7 @@ el('enBack').onclick=backMenu;
       arr.reverse();
       if(!arr.length){box.textContent='No hay reportes.';return}
       repArr=arr;
-      box.innerHTML=arr.map(r=>'<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="cursor:pointer"><b>👤 '+esc(r.by||'?')+'</b> reportó a <b>'+esc(r.u||'?')+'</b><br><span style="color:#8fc3ff">'+esc(r.why||'')+'</span><br><span style="color:#aaa">'+esc((r.txt||'(sin texto)').slice(0,60))+((r.txt||'').length>60?'…':'')+'</span><br><small style="color:#888">'+(r.ts?new Date(r.ts).toLocaleString():'')+' · toca para ver completo</small></div>').join('');
+      box.innerHTML=arr.map(r=>'<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="cursor:pointer"><b>'+(r.k==='fb'?'💬 Mensaje de ':'👤 ')+esc(r.by||'?')+'</b>'+(r.k==='fb'?'':' reportó a <b>'+esc(r.u||'?')+'</b>')+'<br><span style="color:#8fc3ff">'+esc(r.why||'')+'</span><br><span style="color:#aaa">'+esc((r.txt||'(sin texto)').slice(0,60))+((r.txt||'').length>60?'…':'')+'</span><br><small style="color:#888">'+(r.ts?new Date(r.ts).toLocaleString():'')+' · toca para ver completo</small></div>').join('');
     }catch(e){box.textContent='No se pudieron leer los reportes ('+((e&&e.code)||'error')+'). Falta tu permiso de admin: añade tu UID en Firebase (admins) y recarga.'}
   }
   try{new MutationObserver(()=>{const t=el('admMsg').textContent;if(t&&el('admP_s').style.display==='none')toast(t,3500)}).observe(el('admMsg'),{childList:true,characterData:true,subtree:true})}catch(e){}
@@ -1346,7 +1360,7 @@ function drawFx(t){
     otxt(tx.s,tx.x,tx.y-(tx.sz>=34?0:70+(t-tx.born)/14),tx.col,'bold '+tx.sz+'px system-ui');g.globalAlpha=1;
   }
 }
-function drawCountdown(msLeft){
+function drawCountdown0(msLeft){
   const n=Math.ceil(msLeft/1000),ph=msLeft/1000-Math.floor(msLeft/1000)||1;
   g.fillStyle='rgba(0,0,0,0.5)';g.fillRect(0,112,W,H-112);
   g.textAlign='center';
@@ -1355,8 +1369,101 @@ function drawCountdown(msLeft){
   otxt(String(n),W/2,H/2+45,pal().m,'bold '+Math.round(150*(0.85+0.4*ph))+'px system-ui');
   g.globalAlpha=1;
 }
-function drawGo(){otxt('¡YA!',W/2,H/2+20,'#69f0ae','bold 80px system-ui')}
-function headerBg(){g.fillStyle='rgba(255,255,255,0.05)';g.fillRect(0,0,W,112);g.fillStyle='rgba(255,255,255,0.12)';g.fillRect(0,112,W,1)}
+function drawGo0(){otxt('¡YA!',W/2,H/2+20,'#69f0ae','bold 80px system-ui')}
+function headerBg0(){g.fillStyle='rgba(255,255,255,0.05)';g.fillRect(0,0,W,112);g.fillStyle='rgba(255,255,255,0.12)';g.fillRect(0,112,W,1)}
+/* ===== HUD y cuenta atrás nuevos (solo con UI_NEW; si es false se usa el antiguo) ===== */
+const NF='ui-rounded,"Arial Rounded MT Bold","Avenir Next",system-ui,sans-serif';
+function headerBg(){
+  if(!window.UI_NEW)return headerBg0();
+  const gr=g.createLinearGradient(0,0,0,112);gr.addColorStop(0,'rgba(20,30,80,.55)');gr.addColorStop(1,'rgba(8,10,30,.15)');
+  g.fillStyle=gr;g.fillRect(0,0,W,112);
+  const l=g.createLinearGradient(0,0,W,0);l.addColorStop(0,'rgba(255,60,110,0)');l.addColorStop(.25,'rgba(255,60,110,.8)');l.addColorStop(.5,'rgba(120,220,255,.9)');l.addColorStop(.75,'rgba(60,140,255,.8)');l.addColorStop(1,'rgba(60,140,255,0)');
+  g.fillStyle=l;g.fillRect(0,111,W,2);
+}
+function hbar(x,y,w,h,fr,cL,cR){
+  if(!window.UI_NEW){g.fillStyle=cR;g.fillRect(x,y,w,h);g.fillStyle=cL;g.fillRect(x,y,w*fr,h);g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(x,y,w,h);return}
+  fr=Math.max(0,Math.min(1,fr));
+  g.save();roundRect(x,y,w,h,h/2);g.fillStyle='#070a1c';g.fill();g.clip();
+  const a=g.createLinearGradient(0,y,0,y+h);
+  if(fr>0){const gl=g.createLinearGradient(x,0,x+w*fr,0);gl.addColorStop(0,cL);gl.addColorStop(1,cL);g.fillStyle=gl;g.fillRect(x,y,w*fr,h)}
+  if(fr<1){g.globalAlpha=.85;g.fillStyle=cR;g.fillRect(x+w*fr,y,w*(1-fr),h);g.globalAlpha=1}
+  a.addColorStop(0,'rgba(255,255,255,.38)');a.addColorStop(.5,'rgba(255,255,255,.06)');a.addColorStop(1,'rgba(0,0,0,.25)');
+  g.fillStyle=a;g.fillRect(x,y,w,h);
+  g.restore();
+  g.save();g.shadowColor='rgba(120,200,255,.8)';g.shadowBlur=10;roundRect(x,y,w,h,h/2);g.strokeStyle='rgba(200,230,255,.9)';g.lineWidth=2;g.stroke();g.restore();
+  if(fr>0.02&&fr<0.98){g.save();g.shadowColor='#fff';g.shadowBlur=12;g.fillStyle='#fff';g.fillRect(x+w*fr-1.5,y-3,3,h+6);g.restore()}
+}
+function nglow(txt,x,y,size,c1,c2,glow,sc){
+  txt=tr(String(txt));g.save();g.translate(x,y);g.scale(sc||1,sc||1);g.textAlign='center';g.textBaseline='middle';
+  g.font='900 '+size+'px '+NF;
+  g.shadowColor=glow;g.shadowBlur=size*.28;g.lineWidth=Math.max(3,size*.05);g.strokeStyle='rgba(255,255,255,.95)';g.lineJoin='round';g.strokeText(txt,0,0);
+  const gr=g.createLinearGradient(0,-size*.5,0,size*.5);gr.addColorStop(0,c1);gr.addColorStop(1,c2);
+  g.shadowBlur=0;g.fillStyle=gr;g.fillText(txt,0,0);g.restore();
+}
+let cdSnd=-9;
+function drawCountdown(msLeft,nm){
+  if(!window.UI_NEW)return drawCountdown0(msLeft);
+  const cy=H/2-10,P=pal();
+  const dim=g.createLinearGradient(0,112,0,H);dim.addColorStop(0,'rgba(3,4,14,.72)');dim.addColorStop(1,'rgba(3,4,14,.55)');g.fillStyle=dim;g.fillRect(0,112,W,H-112);
+  let count=msLeft;
+  if(nm&&msLeft>COUNT_SIMPLE){
+    const e=COUNT_MS-msLeft;                     // ms desde el inicio de la intro (0..2800)
+    const ease=k=>1-Math.pow(1-Math.min(1,Math.max(0,k)),3);
+    const lx=W*.27,rx=W*.73,cyN=cy-70;
+    const cL='#ff5c7a',cR='#4aa8ff';
+    const sz=n=>Math.max(18,Math.min(40,(W*.4)/Math.max(4,n.length)*1.9));
+    // nombre propio: aparece grande en el centro y se desliza a la izquierda
+    const kS=ease((e-500)/600);
+    const xL=W/2+(lx-W/2)*kS, scL=1.5-.5*kS, aL=Math.min(1,e/300);
+    g.globalAlpha=aL;nglow(nm[0],xL,cyN,sz(nm[0]),'#fff',cL,cL,scL);g.globalAlpha=1;
+    // rival: entra desde la derecha
+    const kR=ease((e-700)/600);
+    if(kR>0){const xR=W+120+(rx-W-120)*kR;g.globalAlpha=Math.min(1,kR*1.5);nglow(nm[1],xR,cyN,sz(nm[1]),'#fff',cR,cR,1);g.globalAlpha=1}
+    // orbe con purpurina entre los dos
+    const oS=1200,oE=2300;
+    if(e>=oS&&e<oE+450){
+      const k=Math.min(1,(e-oS)/(oE-oS)),pos=kk=>({x:lx+(rx-lx)*kk+Math.sin(kk*Math.PI*3)*18,y:cy+Math.sin(kk*Math.PI*2.2)*46});
+      g.save();g.globalCompositeOperation='lighter';
+      if(e<oE){
+        for(let i=0;i<34;i++){const kk=k-i*.011;if(kk<0)break;const q=pos(kk),r=Math.sin(i*12.9898)*43758.5453,j=r-Math.floor(r),r2=Math.sin(i*78.233)*12345.6,j2=r2-Math.floor(r2);
+          const fade=1-i/34;g.fillStyle=['#00e5ff','#7c4dff','#ffffff','#2f8bff','#ea80fc'][i%5];g.globalAlpha=fade*.9;
+          const rr=(1.2+3*j)*fade+.5;g.beginPath();g.arc(q.x+(j-.5)*20,q.y+(j2-.5)*20+i*.4,rr,0,7);g.fill()}
+        const q=pos(k),rd=16+3*Math.sin(e/60);
+        const og=g.createRadialGradient(q.x,q.y,0,q.x,q.y,rd*2.6);og.addColorStop(0,'rgba(255,255,255,1)');og.addColorStop(.25,'rgba(120,230,255,.95)');og.addColorStop(.6,'rgba(47,139,255,.45)');og.addColorStop(1,'rgba(47,139,255,0)');
+        g.globalAlpha=1;g.fillStyle=og;g.beginPath();g.arc(q.x,q.y,rd*2.6,0,7);g.fill();
+      }else{
+        // explosión
+        const a=(e-oE)/450,q=pos(1),R=20+a*Math.max(W,H)*.35;
+        if(cdSnd!==oE){cdSnd=oE;try{sfx('clink')}catch(x){}}
+        g.globalAlpha=(1-a)*.9;g.strokeStyle='#bfefff';g.lineWidth=6*(1-a)+1;g.beginPath();g.arc(q.x,q.y,R,0,7);g.stroke();
+        for(let i=0;i<54;i++){const ang=i*2.399,sp=(.35+((i*37)%10)/12)*Math.max(W,H)*.5*a,rr=(1-a)*4+1;
+          g.fillStyle=['#00e5ff','#7c4dff','#fff','#2f8bff','#ea80fc','#ffd54f'][i%6];g.globalAlpha=1-a;g.beginPath();g.arc(q.x+Math.cos(ang)*sp,q.y+Math.sin(ang)*sp+a*a*40,rr,0,7);g.fill()}
+        g.globalAlpha=.55*(1-a);g.fillStyle='#fff';g.fillRect(0,112,W,H-112);
+      }
+      g.restore();g.globalAlpha=1;
+    }
+    return;
+  }
+  // cuenta atrás 3-2-1
+  const n=Math.ceil(count/1000),ph=count/1000-Math.floor(count/1000)||1;  // ph: 1→0 dentro de cada segundo
+  const R=Math.min(W,H)*.2;
+  g.save();g.translate(W/2,cy);
+  g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=8;g.beginPath();g.arc(0,0,R,0,7);g.stroke();
+  g.shadowColor=P.m;g.shadowBlur=18;g.strokeStyle=P.m;g.lineCap='round';g.lineWidth=8;
+  g.beginPath();g.arc(0,0,R,-Math.PI/2,-Math.PI/2+Math.PI*2*ph);g.stroke();g.restore();
+  g.textAlign='center';g.textBaseline='middle';g.font='800 20px '+NF;g.fillStyle='#fff';g.shadowColor=P.m;g.shadowBlur=10;
+  try{g.letterSpacing='4px'}catch(e){}g.fillText(tr('¡Prepárate!').toUpperCase(),W/2,cy-R-34);try{g.letterSpacing='0px'}catch(e){}g.shadowBlur=0;
+  const pop=1+.35*Math.pow(ph,6);
+  g.globalAlpha=Math.min(1,.35+ph*1.4);nglow(String(n),W/2,cy+4,Math.round(R*1.55),'#ffffff',P.m,P.m,pop);g.globalAlpha=1;
+  g.textBaseline='alphabetic';
+}
+function drawGo(){
+  if(!window.UI_NEW)return drawGo0();
+  const a=1,k=Math.min(1,(performance.now()%700)/700);
+  nglow('¡YA!',W/2,H/2,92,'#eafff4','#00e676','#00e676',1.1);
+  g.textBaseline='alphabetic';
+}
+
 // fondo animado del menú
 const dots=[];for(let i=0;i<18;i++)dots.push({x:Math.random(),y:Math.random(),r:8+Math.random()*30,vx:(Math.random()-0.5)*0.02,vy:(Math.random()-0.5)*0.02,a:0.07+Math.random()*0.14});
 function drawMenuBg(dt){
@@ -2623,7 +2730,7 @@ function partyUp(){
   const p=el('tmParty'),l=el('tmLeave');if(!p)return;
   if(party&&party.ready){p.textContent='👥 Grupo con '+party.mate+(party.role==='host'?' · eres el líder (tú inicias la partida)':' · espera a que el líder inicie');l.style.display=''}
   else if(party&&party.pend){p.textContent='⏳ Invitación enviada a '+party.pend+'…';l.style.display=''}
-  else{p.textContent='Sin grupo. Ve a Amigos y pulsa «👥 Grupo» junto a un amigo conectado.';l.style.display='none'}
+  else{p.textContent='Sin grupo: te emparejamos al azar. Para jugar con un amigo, ve a Amigos y pulsa «👥 Grupo».';l.style.display='none'}
 }
 function partyLost(){
   if(!party)return;partyClear();
@@ -3062,15 +3169,14 @@ function drawTT(t){
   g.textAlign='right';g.fillStyle='#fff';g.fillText('⏱ '+Math.max(0,Math.ceil(tt.len-tt.t))+' s',W-16,30);
   const a=ttSum(0),b=ttSum(1),tot=Math.max(1,Math.abs(a)+Math.abs(b)),fr=clamp(.5+(a-b)/(2*Math.max(10,tot)),.05,.95);
   const bx=16,by=40,bw=W-32,bh=26;
-  g.fillStyle='#1e4fd8';g.fillRect(bx,by,bw,bh);g.fillStyle='#e53935';g.fillRect(bx,by,bw*fr,bh);
-  g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(bx,by,bw,bh);
+  hbar(bx,by,bw,bh,fr,'#e53935','#1e4fd8');
   otxt('🤝 DESEMPATE · '+a+' – '+b,W/2,by+19,'#fff','bold 14px system-ui');
   g.textAlign='center';g.font='bold 14px system-ui';g.fillStyle='#fff';
   g.fillText('Tú '+tt.pl[0].score+' + 🤝 '+tt.pl[1].score+'  vs  '+(tt.pl[2].score+tt.pl[3].score)+' rivales',W/2,by+bh+22,W-16);
   g.font='13px system-ui';g.fillStyle='#bbb';g.fillText(tt.t>=tt.len?'⏳ Esperando el resultado…':'Los puntos de la pareja se suman · bomba −'+BOMB_SCORE+' · fuera −'+STRAY_PEN,W/2,by+bh+42,W-16);
   if(tt.ph==='play'&&tt.t<tt.len)for(const it of tt.items)drawItem(mapPos(it.x,it.y),it.bomb,1-(t-it.born)/it.life,it.bc);
   drawFx(t);
-  if(tt.ph==='count')drawCountdown(tt.playStart-t);else if(t-tt.go<700)drawGo();
+  if(tt.ph==='count')drawCountdown(tt.playStart-t,[myName+(t2&&t2.mate?' + '+t2.mate:''),(t2&&t2.rivals?t2.rivals.join(' + '):'RIVALES')]);else if(t-tt.go<700)drawGo();
 }
 el('mTeam').onclick=()=>{placeGrp('sheetTeam');showSheet('sheetTeam');partyUp()};
 el('tmBack').onclick=()=>backMenu();
@@ -3082,7 +3188,7 @@ function go2B(){
 }
 el('tmT2').onclick=()=>{tRk=false;go2B()};
 function go2R(){
-  if(!(party&&party.ready))return toast('Para jugar 2 vs 2 contra jugadores reales necesitas un grupo con un amigo (pestaña Amigos → 👥 Grupo).',4500);
+  if(!(party&&party.ready)){if(needNet())return;RND.online=true;RND.rk=tRk?1:0;return rndSearch()}   // sin grupo: compañero al azar y luego equipo rival
   if(party.role!=='host')return toast('Solo el líder ('+esc(party.mate)+') busca partida. Espera a que la empiece.');
   m2Search();
 }
@@ -3131,10 +3237,8 @@ function drawDuel(t){
   g.textAlign='center';g.font='bold 11px system-ui';g.fillStyle=duelKind==='ranked'?'#ff8a80':'#888';g.fillText(duelKind==='ranked'?'🏅 RANKED':(duelKind==='casual'?'🎲 CASUAL':(duelKind==='private'?'🔒 PRIVADA':'')),W/2,14);
   if(t2&&t2.mate){g.textAlign='center';g.font='bold 11px system-ui';g.fillStyle='#a5d6a7';g.fillText('🤝 Equipo con '+t2.mate,W/2,27,W/3)}
   const bx=16,by=40,bw=W-32,bh=26;
-  g.fillStyle='#1e4fd8';g.fillRect(bx,by,bw,bh);
-  g.fillStyle='#e53935';g.fillRect(bx,by,bw*myBar/100,bh);
-  g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(bx,by,bw,bh);
-  g.fillStyle='#fff';g.fillRect(bx+bw/2-1,by-4,2,bh+8);
+  hbar(bx,by,bw,bh,myBar/100,'#e53935','#1e4fd8');
+  if(!window.UI_NEW){g.fillStyle='#fff';g.fillRect(bx+bw/2-1,by-4,2,bh+8)}
   g.font='bold 16px system-ui';
   g.textAlign='left';g.fillStyle='#ff8a80';g.fillText(nmMe,bx,by-10,bw/2-14);
   g.textAlign='right';g.fillStyle='#90caf9';g.fillText(nmRv,bx+bw,by-10,bw/2-14);
@@ -3156,8 +3260,9 @@ function drawDuel(t){
   drawFx(t);
   if(S.ph!=='end'){
     const w=74,h=118,x=W-w-6,y=130,cx=x+w/2;
-    g.fillStyle='rgba(255,255,255,0.06)';g.fillRect(x,y,w,h);
-    g.strokeStyle='rgba(255,255,255,0.25)';g.lineWidth=1;g.strokeRect(x,y,w,h);
+    if(window.UI_NEW){g.save();roundRect(x,y,w,h,14);const pg=g.createLinearGradient(0,y,0,y+h);pg.addColorStop(0,'rgba(40,60,140,.55)');pg.addColorStop(1,'rgba(10,12,40,.55)');g.fillStyle=pg;g.fill();g.shadowColor='rgba(120,200,255,.7)';g.shadowBlur=10;g.strokeStyle='rgba(160,215,255,.8)';g.lineWidth=1.5;g.stroke();g.restore()}
+    else{g.fillStyle='rgba(255,255,255,0.06)';g.fillRect(x,y,w,h);
+    g.strokeStyle='rgba(255,255,255,0.25)';g.lineWidth=1;g.strokeRect(x,y,w,h)}
     g.textAlign='center';g.fillStyle='#ccc';g.font='bold 11px system-ui';g.fillText('ACIERTOS',cx,y+16);
     g.fillStyle='#ff8a80';g.font='11px system-ui';g.fillText(nmMe,cx,y+34,w-8);
     g.fillStyle='#fff';g.font='bold 26px system-ui';g.fillText(String(S.f[me]),cx,y+60);
@@ -3166,7 +3271,7 @@ function drawDuel(t){
   }
   g.textAlign='center';
   if(S.ph==='play'){
-    if(tf<0)drawCountdown(-tf*1000);
+    if(tf<0)drawCountdown(-tf*1000,[nmMe,nmRv]);
     else if(tf<0.7)drawGo();
     if(S.ot&&tf>=(S.len||0)-OT_LEN&&tf<(S.len||0)-OT_LEN+2.6){
       g.fillStyle='rgba(0,0,0,0.7)';g.fillRect(0,H/2-60,W,110);
@@ -3222,7 +3327,7 @@ function startSurvival(){
   const t=performance.now();
   mode='solo';RSV=24;placeMute(true);hideMenus();
   texts=[];ripples=[];parts=[];svEndShown=false;
-  msReset();sv={ph:'count',playStart:t+COUNT_MS,hp:100,score:0,items:[],started:{},nextSpawn:0,frenzyT:0,last:t,go:0,over:false,lvl:0,newRec:false};
+  msReset();sv={ph:'count',playStart:t+COUNT_SIMPLE,hp:100,score:0,items:[],started:{},nextSpawn:0,frenzyT:0,last:t,go:0,over:false,lvl:0,newRec:false};
   againAction=startSurvival;
 }
 function svUpdate(t){
@@ -3261,9 +3366,7 @@ function drawSV(t){
   g.font='bold 16px system-ui';g.textAlign='left';g.fillStyle=pal().m;g.fillText('★ '+myName,16,30,W/2-24);
   g.textAlign='right';g.fillStyle='#bbb';g.fillText('Récord: '+Math.max(stats.solo,sv.score),W-16,30);
   const bx=16,by=40,bw=W-32,bh=26;
-  g.fillStyle='#1a1a1a';g.fillRect(bx,by,bw,bh);
-  g.fillStyle='hsl('+Math.round(sv.hp*1.2)+',85%,48%)';g.fillRect(bx,by,bw*sv.hp/100,bh);
-  g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(bx,by,bw,bh);
+  hbar(bx,by,bw,bh,sv.hp/100,'hsl('+Math.round(sv.hp*1.2)+',85%,48%)','#1a1a1a');
   otxt('❤ '+Math.round(sv.hp),W/2,by+19,'#fff','bold 14px system-ui');
   g.textAlign='center';g.font='bold 20px system-ui';g.fillStyle='#fff';g.fillText('Puntos: '+sv.score,W/2,by+bh+26);
   g.font='13px system-ui';g.fillStyle='#bbb';g.fillText('Nivel '+(sv.lvl+1)+' · fallar −'+SV_MISS+' · bomba −'+SV_BOMB,W/2,by+bh+46);
@@ -3316,7 +3419,7 @@ function startBR(kind,duo){
     base:0.6+Math.random()*1.8,acc:0.7+Math.random()*0.28,
     rtm:300+(Math.random()+Math.random()+Math.random()-1.5)*70,nextAct:0,lt:0}));
   br={players,alive:BR_PLAYERS,every:tm.every,tm:tm,t:0,nextElim:tm.first,span:tm.first,lightPtr:0,
-      ph:'count',playStart:t+COUNT_MS,go:0,items:[],started:{},feed:[],toast:null,light:null,result:null,over:null,
+      ph:'count',playStart:t+COUNT_SIMPLE,go:0,items:[],started:{},feed:[],toast:null,light:null,result:null,over:null,
       last:t,phEnd:0,banner:null};
   players.forEach(p=>{p.miss=0});
   if(duo){players.forEach((p,i)=>{p.team=i>>1});const m=players[1];m.mate=true;m.name='🤝 '+m.name;m.base=1.25;m.acc=.86;br.duo=true}
@@ -3557,7 +3660,7 @@ function drawBR(t){
   const h=br.players[0];
   const sorted=brSorted(),alive=sorted.length,rank=Math.max(1,brMyIdx(sorted)+1);
   const danger=h.alive&&alive>3&&rank>=alive-2;
-  headerBg();
+  headerBg0();
   g.font='bold 16px system-ui';g.textAlign='left';g.fillStyle=pal().m;g.fillText('★ '+myName+(br.duo?' + '+br.players[1].name.replace('🤝 ',''):''),16,30,W/2+20);
   g.textAlign='right';g.fillStyle='#fff';g.fillText('⏱ '+fmtT(br.t),W-16,30);
   const bx=16,by=40,bw=W-32,bh=26;
@@ -3760,7 +3863,7 @@ function brMake(players,tm,net,hostNet){
   const t=performance.now();
   msReset();mode='br';RSV=24;brEndShown=false;texts=[];ripples=[];parts=[];placeMute(true);
   br={players,alive:BR_PLAYERS,every:tm.every,tm:tm,t:0,nextElim:tm.first,span:tm.first,lightPtr:0,
-      ph:'count',playStart:t+COUNT_MS,go:0,items:[],started:{},feed:[],toast:null,light:null,result:null,over:null,
+      ph:'count',playStart:t+COUNT_SIMPLE,go:0,items:[],started:{},feed:[],toast:null,light:null,result:null,over:null,
       last:t,phEnd:0,banner:null,net,hostNet,evq:[]};
   hideMenus();
 }
@@ -4223,7 +4326,7 @@ el('helpBtn').onclick=()=>showSheet('sheetHelp');
   if(typeof MutationObserver!=='undefined')new MutationObserver(fill).observe(end,{attributes:true,attributeFilter:['style']});
 })();
 // ---------- IDIOMA (español por defecto · inglés opcional) ----------
-const EN_DICT={"🔑 Ya tengo una cuenta":"🔑 I already have an account","Correo":"Email","Contraseña":"Password","ENTRAR":"LOG IN","Olvidé mi contraseña":"I forgot my password","📧 Mi cuenta":"📧 My account","Guardar mi cuenta con correo":"Save my account with email","Cerrar sesión":"Log out","Tu usuario solo está en este móvil. Guárdalo con un correo para no perderlo y poder entrar desde otro dispositivo.":"Your user only lives on this phone. Save it with an email so you don't lose it and can log in from another device.","⚡ Partidas":"⚡ Games","Te quedan ":"You have "," partidas.":" games left.","Te has quedado sin partidas. La próxima llega en ":"You are out of games. The next one arrives in ",". Recibes 1 cada 45 minutos y se rellenan hasta 5.":". You get 1 every 45 minutes, refilling up to 5.","📺 Ver anuncio (+1 partida)":"📺 Watch ad (+1 game)","📺 Anuncio de prueba… ":"📺 Test ad… ","⭐ Premium 3 €/mes · partidas infinitas":"⭐ Premium €3/month · unlimited games","⭐ Premium estará disponible cuando la app esté en las tiendas.":"⭐ Premium will be available when the app is in the stores.","Tus puntos: ":"Your points: "," vivos":" alive","Puesto ":"Place ","círculo +1 · bomba −":"circle +1 · bomb −"," · fuera −":" · outside −"," · fallar −":" · miss −"," · bomba −":" · bomb −"," · Récord ":" · Record ","Próxima eliminación":"Next elimination","🎯 Récord ":"🎯 Record ",
+const EN_DICT={"🔑 Ya tengo una cuenta":"🔑 I already have an account","Correo":"Email","Contraseña":"Password","ENTRAR":"LOG IN","Olvidé mi contraseña":"I forgot my password","📧 Mi cuenta":"📧 My account","Guardar mi cuenta con correo":"Save my account with email","Cerrar sesión":"Log out","Tu usuario solo está en este móvil. Guárdalo con un correo para no perderlo y poder entrar desde otro dispositivo.":"Your user only lives on this phone. Save it with an email so you don't lose it and can log in from another device.","⚡ Partidas":"⚡ Games","Te quedan ":"You have "," partidas.":" games left.","Te has quedado sin partidas. La próxima llega en ":"You are out of games. The next one arrives in ",". Recibes 1 cada 45 minutos y se rellenan hasta 5.":". You get 1 every 45 minutes, refilling up to 5.","📺 Ver anuncio (+1 partida)":"📺 Watch ad (+1 game)","📺 Anuncio de prueba… ":"📺 Test ad… ","⭐ Premium 4,99 €/mes · partidas infinitas y sin anuncios":"⭐ Premium €4.99/month · unlimited games and no ads","⭐ Premium estará disponible cuando la app esté en las tiendas.":"⭐ Premium will be available when the app is in the stores.","Tus puntos: ":"Your points: "," vivos":" alive","Puesto ":"Place ","círculo +1 · bomba −":"circle +1 · bomb −"," · fuera −":" · outside −"," · fallar −":" · miss −"," · bomba −":" · bomb −"," · Récord ":" · Record ","Próxima eliminación":"Next elimination","🎯 Récord ":"🎯 Record ",
 "Toca rápido · evita las bombas":"Tap fast · avoid the bombs","Practica contra la máquina o a ver hasta dónde llegas":"Practice against the machine or see how far you get",
 "🎯 SOLITARIO":"🎯 SOLO","♾️ SUPERVIVENCIA":"♾️ SURVIVAL","🤖 CONTRA LA MÁQUINA":"🤖 VS THE MACHINE","🏆 BATTLE ROYALE":"🏆 BATTLE ROYALE",
 "Online contra otra persona":"Online against another player","🔒 PRIVADA":"🔒 PRIVATE","🎲 CASUAL":"🎲 CASUAL","🏅 RANKED":"🏅 RANKED","🔒 PRIVADO · próximamente":"🔒 PRIVATE · coming soon",
@@ -4242,7 +4345,7 @@ const EN_DICT={"🔑 Ya tengo una cuenta":"🔑 I already have an account","Corr
 "3-14 caracteres: letras, números o _ (sin espacios ni acentos).":"3-14 characters: letters, numbers or _ (no spaces or accents).","Tu país (para el ranking por países)":"Your country (for country rankings)",
 "Elige tu país para poder entrar. Después no se podrá cambiar.":"Choose your country to enter. It can't be changed afterwards.","Elige tu país…":"Choose your country…","Guardar (no se podrá cambiar)":"Save (can't be changed)",
 "❓ Ayuda":"❓ Help","📖 VER TUTORIAL":"📖 VIEW TUTORIAL","🚩 REPORTAR A UN JUGADOR":"🚩 REPORT A PLAYER","🚩 Reportar":"🚩 Report","🚩 Reportar rival":"🚩 Report opponent","ENVIAR REPORTE":"SEND REPORT",
-"🔧 Diagnóstico de conexión":"🔧 Connection diagnostics","✉️ Soporte (dudas, errores, cuentas)":"✉️ Support (questions, bugs, accounts)","📋 Copiar correo":"📋 Copy email","🔁 Cambiar motor de red":"🔁 Switch network engine","Nombre ofensivo":"Offensive name","Trampas o hacks":"Cheating or hacks","Insultos o acoso":"Insults or harassment","Otro motivo":"Other reason",
+"🔧 Diagnóstico de conexión":"🔧 Connection diagnostics","✉️ Soporte por correo (baneos y cambios de cuenta, correo, país o contraseña)":"✉️ Support (questions, bugs, accounts)","📋 Copiar correo":"📋 Copy email","🔁 Cambiar motor de red":"🔁 Switch network engine","Nombre ofensivo":"Offensive name","Trampas o hacks":"Cheating or hacks","Insultos o acoso":"Insults or harassment","Otro motivo":"Other reason",
 "Usuario a reportar":"User to report","Qué pasó (opcional)":"What happened (optional)","Escribe el usuario que quieres reportar.":"Type the user you want to report.",
 "✅ Reporte guardado. Se enviará al equipo de moderación cuando el servidor esté activo.":"✅ Report saved. It will be sent to the moderation team when the server is live.",
 "⚙️ Ajustes":"⚙️ Settings","© 2026 Rexpler Studios. Todos los derechos reservados.":"© 2026 Rexpler Studios. All rights reserved.","NitroTap · Prohibida su copia o reutilización sin permiso.":"NitroTap · Copying or reuse without permission is prohibited.","🎵 Música":"🎵 Music","Volumen música":"Music volume","🔊 Efectos":"🔊 Effects","📳 Vibración":"📳 Vibration","👁 Modo daltónico (bombas con marca extra)":"👁 Colorblind mode (extra mark on bombs)","🌐 Idioma":"🌐 Language","Español":"Spanish","Música activada":"Music on",
@@ -4287,16 +4390,16 @@ const EN_DICT={"🔑 Ya tengo una cuenta":"🔑 I already have an account","Corr
 "Motor de red: ":"Network engine: ","Navegador: ":"Browser: ","sin conectar":"not connected","probando…":"testing…","conectado ✅":"connected ✅","cerrado ❌":"closed ❌"," ya no está conectado. Pásale este código si quieres.":" is no longer online. Give them this code if you want.",
 "Sin conexión con el servidor de amigos.":"No connection to the friends server.","… conectando":"… connecting"
 };
-Object.assign(EN_DICT,{"🔥 Racha de más de 100 aciertos: cada círculo vale 1,2. Si fallas, vuelve a 1.":"🔥 Streak over 100 hits: each circle is worth 1.2. If you miss, it goes back to 1.","Siempre hay 5 círculos buenos en la mitad inferior de la pantalla (y a veces alguna bomba extra).":"There are always 5 good circles in the lower half of the screen (and sometimes an extra bomb).","Verás siempre 5 círculos buenos a la vez, solo en la mitad inferior de la pantalla, y a veces alguna bomba extra. En cuanto tocas un círculo, sale otro al instante.":"You will always see 5 good circles at once, only in the lower half of the screen, and sometimes an extra bomb. As soon as you tap a circle, another appears instantly.","Solitario":"Solo","Siempre hay 5":"Always 5 on screen","TÚ":"YOU","RIVAL":"RIVAL","¡TOCA!":"TAP!","NO TOQUES":"DON'T TAP","¡Atento…!":"Get ready…"," aquí": " here", " cuando coincidáis online": " when you meet online", " de hielo": " of ice", " en el mundo · ": " in the world · ", " por elegir": " left to choose", " te ha derrotado.": " has defeated you.", " te reta!": " challenges you!", " tu base:": " your base:", " · Velocidad nivel ": " · Speed level ", " · evita las bombas": " · avoid the bombs", " · te quedan ": " · you have ", " al día)": " per day)", "+1% a todo por nivel · cada 5 niveles eliges una mejora": "+1% to everything per level · every 5 levels you pick an upgrade", "Se podrá conseguir más adelante": "Coming later", "PRÓXIMAMENTE": "COMING SOON", "ENTRAR AL MUNDO": "ENTER THE WORLD", "Ropa normal": "Normal clothes", "Equipada · la de siempre": "Equipped · the usual", "Equipado · gris, sin brillo": "Equipped · grey, no shine", "Mejores bases del mundo · tu puesto: ": "Best bases in the world · your rank: ", "COMENZAR": "START", "Arquero": "Archer", "Guerrero": "Warrior", "Mago": "Mage", "Arrastra para moverte · acércate a un monstruo": "Drag to move · get close to a monster", "Aún no tienes amigos.": "You have no friends yet.", "BASE DAÑADA": "BASE DAMAGED", "Base": "Base", "Base Nv ": "Base Lv ", "Base al nivel máximo": "Base at max level", "Bastón arcano. Bolas de fuego.": "Arcane staff. Fireballs.", "Báculo": "Staff", "Campo de batalla": "Battlefield", "Campo de batalla desbloqueado": "Battlefield unlocked", "Campo de batalla: los rivales te buscan": "Battlefield: rivals are looking for you", "Campo de entrenamiento": "Training field", "Daño por toque": "Damage per tap", "Defensa de ": "Defense of ", "Empate con ": "Draw with ", "Empieza en…": "Starting in…", "Ese nombre está reservado. Elige otro.": "That name is reserved. Pick another.", "Este es el comienzo de una nueva historia": "This is the beginning of a new story", "Está ocupado ahora": "Busy right now", "Explora el campo de batalla para": "Explore the battlefield to", "Ha rechazado el duelo": "Declined the duel", "Has llegado al nivel ": "You reached level ", "Juegas 2 minutos y tu defensa se enfrenta a todos.": "You play 2 minutes and your defense faces everyone.", "Necesitas nivel 5 para entrar al campo de batalla": "You need level 5 to enter the battlefield", "Nivel": "Level", "Nombre de 3 a 12 letras o números, sin espacios.": "Name of 3 to 12 letters or numbers, no spaces.", "Para que tu personaje sea más único": "To make your character more unique", "Portal · batalla": "Portal · battle", "Próximo en ": "Next in ", "Se entregará a ": "Will be given to ", "Sin sin ataques": "No attacks", "Sin ataques hoy (máx. ": "No attacks today (max. ", "Sin experiencia ni pérdidas.": "No XP and no losses.", "Sin pérdidas": "No losses", "Te faltan ": "You need ", "Te has quedado sin combates.": "You have run out of fights.", "Tu base": "Your base", "Tu base sube a ": "Your base rises to ", "Tu base: ": "Your base: ", "Tu dispositivo no permite gráficos 3D (WebGL).": "Your device does not support 3D graphics (WebGL).", "Vida máxima": "Max life", "Volver al campamento": "Back to camp", "Ya tienes un personaje con ese nombre.": "You already have a character with that name.", "conectado, pero no está en el MMORPG": "connected, but not in the MMORPG", "en ": "in ", "sin conexión de amigos": "no friends connection", "toca para continuar": "tap to continue", "¡BASE ASALTADA!": "BASE RAIDED!", "¡BASE DEFENDIDA!": "BASE DEFENDED!", "¡Campo de batalla desbloqueado! Cruza el portal": "Battlefield unlocked! Cross the portal", "¡Elige una mejora!": "Pick an upgrade!", "¡REMATE!": "FINISH!", "¡Subes a nivel ": "You reach level ", "¡TE DERROTAN!": "YOU ARE DEFEATED!", "¡VICTORIA!": "VICTORY!", "← Menú": "← Menu", "☰ Salir": "☰ Exit", "⚔ DAÑO  +2%": "⚔ DAMAGE  +2%", "⚔ Está en combate": "⚔ In combat", "⚔ ¡Te has cruzado con ": "⚔ You crossed paths with ", "Arco neón resplandeciente": "Glowing neon bow", "Báculo neón resplandeciente": "Glowing neon staff", "Espada neón resplandeciente": "Glowing neon sword", "Arco de hielo": "Ice bow", "Báculo de hielo": "Ice staff", "Espada de hielo": "Ice sword", "Arco de hojas": "Leaf bow", "Báculo de hojas": "Leaf staff", "Espada de hojas": "Leaf sword", "Arco de llamas": "Flame bow", "Báculo de llamas": "Flame staff", "Espada de llamas": "Flame sword", "🌐 En línea · ": "🌐 Online · ", "🌐 en ": "🌐 in ", "🏰 ATACANDO LA BASE DE ": "🏰 ATTACKING THE BASE OF ", "🏰 Tu base y enemigos": "🏰 Your base and enemies", "🏰 ¡Has encontrado la base de ": "🏰 You found the base of ", "🏰 ¡Se ha creado tu base! Empieza débil: mejórala": "🏰 Your base is built! It starts weak: upgrade it", "👑 Premium (3 €/mes): combates ilimitados · próximamente": "👑 Premium (3 €/month): unlimited fights · coming soon", "👘 Túnicas y armaduras": "👘 Robes and armor", "📍 Empiezas en el Campo de entrenamiento.": "📍 You start in the Training field.", "📍 Seguirás en el Campo de batalla, donde te quedaste.": "📍 You continue in the Battlefield, where you left off.", "📍 aquí · ": "📍 here · ", "🔨 Base al máximo": "🔨 Base maxed", "🔨 Mejorar base a Nv ": "🔨 Upgrade base to Lv ", "🛡 DEFIENDE TU BASE": "🛡 DEFEND YOUR BASE", "🛡 ¡Atacan tu base!": "🛡 Your base is under attack!", "Crea tu héroe": "Create your hero", "↔ Arrastra para girar a tu héroe": "↔ Drag to rotate your hero", "Nombre del héroe": "Hero name", "Volver": "Back", "← Volver": "← Back", "Bienvenid@ a": "Welcome to", "Cerrar": "Close", "Ranking": "Ranking"});
+Object.assign(EN_DICT,{"🔥 Racha de más de 100 aciertos: cada círculo vale 1,2. Si fallas, vuelve a 1.":"🔥 Streak over 100 hits: each circle is worth 1.2. If you miss, it goes back to 1.","Siempre hay 5 círculos buenos en la mitad inferior de la pantalla (y a veces alguna bomba extra).":"There are always 5 good circles in the lower half of the screen (and sometimes an extra bomb).","Verás siempre 5 círculos buenos a la vez, solo en la mitad inferior de la pantalla, y a veces alguna bomba extra. En cuanto tocas un círculo, sale otro al instante.":"You will always see 5 good circles at once, only in the lower half of the screen, and sometimes an extra bomb. As soon as you tap a circle, another appears instantly.","Solitario":"Solo","Siempre hay 5":"Always 5 on screen","TÚ":"YOU","RIVAL":"RIVAL","¡TOCA!":"TAP!","NO TOQUES":"DON'T TAP","¡Atento…!":"Get ready…"," aquí": " here", " cuando coincidáis online": " when you meet online", " de hielo": " of ice", " en el mundo · ": " in the world · ", " por elegir": " left to choose", " te ha derrotado.": " has defeated you.", " te reta!": " challenges you!", " tu base:": " your base:", " · Velocidad nivel ": " · Speed level ", " · evita las bombas": " · avoid the bombs", " · te quedan ": " · you have ", " al día)": " per day)", "+1% a todo por nivel · cada 5 niveles eliges una mejora": "+1% to everything per level · every 5 levels you pick an upgrade", "Se podrá conseguir más adelante": "Coming later", "PRÓXIMAMENTE": "COMING SOON", "ENTRAR AL MUNDO": "ENTER THE WORLD", "Ropa normal": "Normal clothes", "Equipada · la de siempre": "Equipped · the usual", "Equipado · gris, sin brillo": "Equipped · grey, no shine", "Mejores bases del mundo · tu puesto: ": "Best bases in the world · your rank: ", "COMENZAR": "START", "Arquero": "Archer", "Guerrero": "Warrior", "Mago": "Mage", "Arrastra para moverte · acércate a un monstruo": "Drag to move · get close to a monster", "Aún no tienes amigos.": "You have no friends yet.", "BASE DAÑADA": "BASE DAMAGED", "Base": "Base", "Base Nv ": "Base Lv ", "Base al nivel máximo": "Base at max level", "Bastón arcano. Bolas de fuego.": "Arcane staff. Fireballs.", "Báculo": "Staff", "Campo de batalla": "Battlefield", "Campo de batalla desbloqueado": "Battlefield unlocked", "Campo de batalla: los rivales te buscan": "Battlefield: rivals are looking for you", "Campo de entrenamiento": "Training field", "Daño por toque": "Damage per tap", "Defensa de ": "Defense of ", "Empate con ": "Draw with ", "Empieza en…": "Starting in…", "Ese nombre está reservado. Elige otro.": "That name is reserved. Pick another.", "Este es el comienzo de una nueva historia": "This is the beginning of a new story", "Está ocupado ahora": "Busy right now", "Explora el campo de batalla para": "Explore the battlefield to", "Ha rechazado el duelo": "Declined the duel", "Has llegado al nivel ": "You reached level ", "Juegas 2 minutos y tu defensa se enfrenta a todos.": "You play 2 minutes and your defense faces everyone.", "Necesitas nivel 5 para entrar al campo de batalla": "You need level 5 to enter the battlefield", "Nivel": "Level", "Nombre de 3 a 12 letras o números, sin espacios.": "Name of 3 to 12 letters or numbers, no spaces.", "Para que tu personaje sea más único": "To make your character more unique", "Portal · batalla": "Portal · battle", "Próximo en ": "Next in ", "Se entregará a ": "Will be given to ", "Sin sin ataques": "No attacks", "Sin ataques hoy (máx. ": "No attacks today (max. ", "Sin experiencia ni pérdidas.": "No XP and no losses.", "Sin pérdidas": "No losses", "Te faltan ": "You need ", "Te has quedado sin combates.": "You have run out of fights.", "Tu base": "Your base", "Tu base sube a ": "Your base rises to ", "Tu base: ": "Your base: ", "Tu dispositivo no permite gráficos 3D (WebGL).": "Your device does not support 3D graphics (WebGL).", "Vida máxima": "Max life", "Volver al campamento": "Back to camp", "Ya tienes un personaje con ese nombre.": "You already have a character with that name.", "conectado, pero no está en el MMORPG": "connected, but not in the MMORPG", "en ": "in ", "sin conexión de amigos": "no friends connection", "toca para continuar": "tap to continue", "¡BASE ASALTADA!": "BASE RAIDED!", "¡BASE DEFENDIDA!": "BASE DEFENDED!", "¡Campo de batalla desbloqueado! Cruza el portal": "Battlefield unlocked! Cross the portal", "¡Elige una mejora!": "Pick an upgrade!", "¡REMATE!": "FINISH!", "¡Subes a nivel ": "You reach level ", "¡TE DERROTAN!": "YOU ARE DEFEATED!", "¡VICTORIA!": "VICTORY!", "← Menú": "← Menu", "☰ Salir": "☰ Exit", "⚔ DAÑO  +2%": "⚔ DAMAGE  +2%", "⚔ Está en combate": "⚔ In combat", "⚔ ¡Te has cruzado con ": "⚔ You crossed paths with ", "Arco neón resplandeciente": "Glowing neon bow", "Báculo neón resplandeciente": "Glowing neon staff", "Espada neón resplandeciente": "Glowing neon sword", "Arco de hielo": "Ice bow", "Báculo de hielo": "Ice staff", "Espada de hielo": "Ice sword", "Arco de hojas": "Leaf bow", "Báculo de hojas": "Leaf staff", "Espada de hojas": "Leaf sword", "Arco de llamas": "Flame bow", "Báculo de llamas": "Flame staff", "Espada de llamas": "Flame sword", "🌐 En línea · ": "🌐 Online · ", "🌐 en ": "🌐 in ", "🏰 ATACANDO LA BASE DE ": "🏰 ATTACKING THE BASE OF ", "🏰 Tu base y enemigos": "🏰 Your base and enemies", "🏰 ¡Has encontrado la base de ": "🏰 You found the base of ", "🏰 ¡Se ha creado tu base! Empieza débil: mejórala": "🏰 Your base is built! It starts weak: upgrade it", "👑 Premium (4,99 €/mes): combates infinitos · próximamente": "👑 Premium (€4.99/month): unlimited fights · coming soon", "👘 Túnicas y armaduras": "👘 Robes and armor", "📍 Empiezas en el Campo de entrenamiento.": "📍 You start in the Training field.", "📍 Seguirás en el Campo de batalla, donde te quedaste.": "📍 You continue in the Battlefield, where you left off.", "📍 aquí · ": "📍 here · ", "🔨 Base al máximo": "🔨 Base maxed", "🔨 Mejorar base a Nv ": "🔨 Upgrade base to Lv ", "🛡 DEFIENDE TU BASE": "🛡 DEFEND YOUR BASE", "🛡 ¡Atacan tu base!": "🛡 Your base is under attack!", "Crea tu héroe": "Create your hero", "↔ Arrastra para girar a tu héroe": "↔ Drag to rotate your hero", "Nombre del héroe": "Hero name", "Volver": "Back", "← Volver": "← Back", "Bienvenid@ a": "Welcome to", "Cerrar": "Close", "Ranking": "Ranking"});
 Object.assign(EN_DICT,{"Espada y escudo. Golpes cuerpo a cuerpo.": "Sword and shield. Melee strikes.", "Arco largo. Flechas desde lejos.": "Longbow. Arrows from afar."});
-Object.assign(EN_DICT,{" (aunque no esté conectado)": " (even if not connected)", " (añade amigos para comparar)": " (add friends to compare)", " (revisa tu correo para verificarlo)": " (check your email to verify it)", " (se aplica aunque no esté conectado)": " (applies even if not connected)", " abandonó la partida.": " left the game.", " aceptó tu solicitud!": " accepted your request!", " conectado ahora. Tiene que tener el juego abierto para recibir la solicitud.": " connected right now. They must have the game open to receive the request.", " está buscando otro equipo de 2. Hacen falta 4 personas conectadas.": " is looking for another team of 2. 4 people online are needed.", " no está conectado ahora mismo.": " is not online right now.", " perdió la conexión. Partida cancelada.": " lost connection. Game cancelled.", " se ha disuelto": " has been dissolved", " se ha salido del grupo. Partida cancelada.": " left the group. Game cancelled.", " y tú ya sois amigos!": " and you are now friends!", " ya es tu amigo.": " is already your friend.", " · Equipo: ": " · Team: ", " · eres el líder (tú inicias la partida)": " · you are the leader (you start the game)", " · espera a que el líder inicie": " · wait for the leader to start", " · (la partida de los demás sigue: no cierres)": " · (the others' game goes on: don't close)", " · el resto hasta 100 son bots": " · the rest up to 100 are bots", " ms · más rápido que ": " ms · faster than ", "(elígelo abajo) quedará guardado": "(choose below) it will be saved", "(la verá el jugador)": "(the player will see it)", "(lo verá el jugador)": "(the player will see it)", ". No podrá invitarte, escribirte ni enviarte solicitudes.": ". They won't be able to invite, message or send you requests.", ". Pulsa 🎙 para hablar.": ". Press 🎙 to talk.", ". Pídele que te vuelva a invitar.": ". Ask them to invite you again.", "2 vs 2 · Battle Royale de dúos": "2 vs 2 · Battle Royale duos", "2 vs 2 · compañero": "2 vs 2 · teammate", "2 vs 2 · rival": "2 vs 2 · opponent", "1 día": "1 day", "3 días": "3 days", "7 días": "7 days", "30 días": "30 days", "📅 1 día": "📅 1 day", "📅 3 días": "📅 3 days", "📅 7 días": "📅 7 days", "📅 30 días": "📅 30 days", "Apelación rechazada": "Appeal rejected", "✅ Apelación aceptada": "✅ Appeal accepted", "❌ Apelación rechazada": "❌ Appeal rejected", "Battle Royale DÚOS ": "Battle Royale DUOS ", "Battle Royale dúos": "Battle Royale duos", "🏆 BATTLE ROYALE DÚOS": "🏆 BATTLE ROYALE DUOS", "👥 BR dúos": "👥 BR duos", "Buscando compañero…": "Looking for a teammate…", "Buscando equipo rival…": "Looking for an opposing team…", "Buscando usuario…": "Looking for user…", "Campeón": "Champion", "Gran Campeón": "Grand Champion", "Bronce": "Bronze", "Plata": "Silver", "Oro": "Gold", "Platino": "Platinum", "Diamante": "Diamond", "Compañero desconectado": "Teammate disconnected", "Compañero encontrado": "Teammate found", "Compañero fuera": "Teammate out", "Conectando con la sala…": "Connecting to the room…", "Conectando con ": "Connecting to ", "Cuenta suspendida": "Account suspended", "Tu cuenta ha sido suspendida.": "Your account has been suspended.", "Suspensión permanente": "Permanent suspension", "Desempate: tu equipo ": "Tie-break: your team ", "Ej: Revisado, se levanta el baneo": "E.g.: Reviewed, ban lifted", "Ej: insultos en partida": "E.g.: insults in game", "El correo no es válido.": "The email is not valid.", "Escribe correo y contraseña.": "Enter email and password.", "Escribe un correo válido.": "Enter a valid email.", "Escribe tu correo arriba y pulsa otra vez.": "Enter your email above and press again.", "Esa cuenta no tiene usuario guardado.": "That account has no saved username.", "Escribe a tu compañero…": "Write to your teammate…", "Escribe tu apelación: explica por qué crees que el baneo es injusto": "Write your appeal: explain why you think the ban is unfair", "Escribe un poco más para explicarte.": "Write a bit more to explain yourself.", "Ese correo ya tiene una cuenta.": "That email already has an account.", "Ese correo ya tiene una cuenta. Usa «Ya tengo una cuenta» al entrar.": "That email already has an account. Use “I already have an account” when logging in.", "Ese nombre de usuario ya pertenece a otra cuenta. Cambia de nombre o entra con esa cuenta.": "That username already belongs to another account. Change your name or log in with that account.", "Ese nombre se parece a uno reservado para los administradores.": "That name is too similar to one reserved for administrators.", "Espera a que ": "Wait for ", "Espera a que el líder inicie otra": "Wait for the leader to start another", "Has bloqueado a ese jugador.": "You have blocked that player.", "Has bloqueado a ese jugador. Desbloquéalo primero (abajo, en Bloqueados).": "You have blocked that player. Unblock them first (below, in Blocked).", "Hay una sala abierta: entrando…": "There is an open room: joining…", "Igual, pero en la sala RANKED y cuenta para los rankings.": "Same, but in the RANKED room and it counts for the rankings.", "La contraseña debe tener al menos 6 caracteres.": "The password must have at least 6 characters.", "La sala se cerró. Buscando otra…": "The room closed. Looking for another…", "NO cargado ❌": "NOT loaded ❌", "No hay apelaciones.": "No appeals.", "No hay reportes.": "No reports.", "No hay nadie conectado con el usuario «": "Nobody is online with the username «", "No se pudieron leer las apelaciones (": "Could not read the appeals (", "No se pudieron leer los reportes (": "Could not read the reports (", "No se pudo conectar con el compañero. Prueba otra vez.": "Could not connect with your teammate. Try again.", "No se pudo conectar con ": "Could not connect with ", "No se pudo enviar (": "Could not send (", "No se pudo unir al grupo de ": "Could not join the group of ", "No se pueden usar palabras como admin, moderador o creador en un nombre.": "Words like admin, moderator or creator can't be used in a name.", "No se pueden usar palabras como mod, admin o creador en un nombre.": "Words like mod, admin or creator can't be used in a name.", "Nombre de usuario": "Username", "Página: ": "Page: ", "Problema de red (": "Network problem (", "Pulsa «👥 Grupo» junto a un amigo conectado": "Press “👥 Group” next to an online friend", "Quién reporta:": "Reported by:", "Ranking": "Ranking", "Tu equipo": "Your team", "Tu respuesta": "Your reply", "Sal del grupo para buscar Battle Royale dúos con gente, o juega contra bots con tu amigo.": "Leave the group to look for Battle Royale duos with people, or play against bots with your friend.", "Se levanta en ": "Lifted in ", "Si crees que es un error, puedes apelar:": "If you think it's a mistake, you can appeal:", "Sin conexión con el servidor de amigos": "No connection to the friends server", "Sin conexión con el servidor de amigos (": "No connection to the friends server (", "Solicitud ya enviada.": "Request already sent.", "Solo el líder (": "Only the leader (", "Tu amigo aún no está unido al grupo. Espera unos segundos o sal del grupo.": "Your friend hasn't joined the group yet. Wait a few seconds or leave the group.", "Tu líder ": "Your leader ", "Tu 1 vs 1: ": "Your 1 vs 1: ", "Tu usuario ya está conectado en otra pestaña o dispositivo (reintentando…).": "Your username is already connected in another tab or device (retrying…).", "Tú: ": "You: ", "Tú ": "You ", "Usuario no válido.": "Invalid user.", "Ya estás en un grupo con ": "You're already in a group with ", "Ya tienes un grupo. Sal de él (Equipos → Salir del grupo) para buscar compañero aleatorio.": "You already have a group. Leave it (Teams → Leave group) to look for a random teammate.", "amigos": "friends", "el líder": "the leader", "ganaste": "you won", "ganaste 🏆": "you won 🏆", "perdiste": "you lost", "perdió": "lost", "reportó a": "reported", "semáforo": "traffic light", "te invita a un grupo de 2": "invites you to a group of 2", "te invita a una partida 1v1": "invites you to a 1v1 game", "¡A JUGAR!": "LET'S PLAY!", "¡CAMPEONES! 🏆": "CHAMPIONS! 🏆", "¡Sois el último equipo en pie!": "You're the last team standing!", "¡TOCA EL CÍRCULO!": "TAP THE CIRCLE!", "¡VICTORIA 2–0! 🏆": "VICTORY 2–0! 🏆", "¡VICTORIA 2–1! 🏆": "VICTORY 2–1! 🏆", "¿Seguro? Pulsa otra vez": "Sure? Press again", "¿Seguro? Toca otra vez": "Sure? Tap again", "← personalizar y amigos": "← customize & friends", "⏳ Duración": "⏳ Duration", "⏳ Entrando en la partida…": "⏳ Joining the game…", "⏳ Esperando el resultado…": "⏳ Waiting for the result…", "⚠ Se perdió el anfitrión · sigues contra bots": "⚠ Host lost · you continue against bots", "⚠️ Enviado, pero no llegó confirmación.": "⚠️ Sent, but no confirmation arrived.", "⚡ PRÓRROGA": "⚡ OVERTIME", "✅ Cuenta guardada: ": "✅ Account saved: ", "✅ Grupo con <b>": "✅ Group with <b>", "✅ Reporte enviado al equipo de moderación.": "✅ Report sent to the moderation team.", "✅ Reporte guardado. Se enviará cuando haya conexión con el servidor.": "✅ Report saved. It will be sent when the server connection is back.", "✔ amigo": "✔ friend", "❌ Escribe un usuario válido.": "❌ Enter a valid username.", "❌ Firebase no te deja guardarlo: ": "❌ Firebase won't let you save it: ", "⬆️ ¡SUBES DE DIVISIÓN! ": "⬆️ DIVISION UP! ", "⬇️ Bajas de división": "⬇️ Division down", "⭐ ¡Ahora tienes Premium!": "⭐ You now have Premium!", "🌑 Apagar rival": "🌑 Turn off rival", "🎉 ¡": "🎉 ", "🎙 No puedo usar el micrófono. Permítelo en los ajustes del navegador.": "🎙 I can't use the microphone. Allow it in your browser settings.", "🎙 Voz activada con ": "🎙 Voice on with ", "🎮 Modo: CASUAL (toca para Ranked)": "🎮 Mode: CASUAL (tap for Ranked)", "🏅 Modo: RANKED (toca para Casual)": "🏅 Mode: RANKED (tap for Casual)", "🎲 CASUAL · COMPAÑERO ALEATORIO": "🎲 CASUAL · RANDOM TEAMMATE", "🏆 Ranking": "🏆 Ranking", "👥 Buscando a ": "👥 Looking for ", "👥 Crear grupo con un amigo": "👥 Create a group with a friend", "👥 El grupo con ": "👥 The group with ", "👥 Grupo con ": "👥 Group with ", "👥 Invitación de grupo enviada a <b>": "👥 Group invitation sent to <b>", "👥 Reconectado al grupo con <b>": "👥 Reconnected to the group with <b>", "💬 Lo que dice el jugador:": "💬 What the player says:", "💬 No hay chat guardado de este jugador.": "💬 No chat saved for this player.", "💬 Se adjuntará tu conversación con ": "💬 Your conversation with will be attached: ", "📧 Te hemos enviado un correo para cambiar la contraseña.": "📧 We sent you an email to change your password.", "📨 Apelación": "📨 Appeal", "📨 ENVIAR APELACIÓN": "📨 SEND APPEAL", "📺 Ver anuncio y jugar 1 partida": "📺 Watch an ad and play 1 game", "🔁 OTRA CON ": "🔁 ANOTHER WITH ", "🔎 Usuario no encontrado: «": "🔎 User not found: «", "🔒 El ranking ": "🔒 Ranking ", "🔥 ¡EN LLAMAS! racha de ": "🔥 ON FIRE! streak of ", "🚦 SEMÁFORO": "🚦 TRAFFIC LIGHT", "🚦 ¡SEMÁFORO!": "🚦 TRAFFIC LIGHT!", "🛠 Administración": "🛠 Administration", "🤝 Equipo con": "🤝 Team with", " quiere jugar otra. Pulsa «OTRA» si tú también.": " wants to play another. Press “ANOTHER” if you do too.", " ha abandonado la partida": " has left the game", " se ha unido a tu grupo": " has joined your group", ". El líder inicia la partida desde Equipos.": ". The leader starts the game from Teams.", "Entras en una sala con otras personas (se espera ~20 s a que se junten). Los huecos hasta 100 se rellenan con ": "You join a room with other people (it waits ~20 s for them to gather). Gaps up to 100 are filled with ", ": toca al ponerse verde; quien se adelante o sea el más lento, fuera.": ": tap when it turns green; whoever jumps early or is slowest is out.", "Equipo rival encontrado": "Opposing team found", "🔥 EN LLAMAS": "🔥 ON FIRE", "Cuenta ": "Account "});
+Object.assign(EN_DICT,{" (aunque no esté conectado)": " (even if not connected)", " (añade amigos para comparar)": " (add friends to compare)", " (revisa tu correo para verificarlo)": " (check your email to verify it)", " (se aplica aunque no esté conectado)": " (applies even if not connected)", " abandonó la partida.": " left the game.", " aceptó tu solicitud!": " accepted your request!", " conectado ahora. Tiene que tener el juego abierto para recibir la solicitud.": " connected right now. They must have the game open to receive the request.", " está buscando otro equipo de 2. Hacen falta 4 personas conectadas.": " is looking for another team of 2. 4 people online are needed.", " no está conectado ahora mismo.": " is not online right now.", " perdió la conexión. Partida cancelada.": " lost connection. Game cancelled.", " se ha disuelto": " has been dissolved", " se ha salido del grupo. Partida cancelada.": " left the group. Game cancelled.", " y tú ya sois amigos!": " and you are now friends!", " ya es tu amigo.": " is already your friend.", " · Equipo: ": " · Team: ", " · eres el líder (tú inicias la partida)": " · you are the leader (you start the game)", " · espera a que el líder inicie": " · wait for the leader to start", " · (la partida de los demás sigue: no cierres)": " · (the others' game goes on: don't close)", " · el resto hasta 100 son bots": " · the rest up to 100 are bots", " ms · más rápido que ": " ms · faster than ", "(elígelo abajo) quedará guardado": "(choose below) it will be saved", "(la verá el jugador)": "(the player will see it)", "(lo verá el jugador)": "(the player will see it)", ". No podrá invitarte, escribirte ni enviarte solicitudes.": ". They won't be able to invite, message or send you requests.", ". Pulsa 🎙 para hablar.": ". Press 🎙 to talk.", ". Pídele que te vuelva a invitar.": ". Ask them to invite you again.", "2 vs 2 · Battle Royale de dúos": "2 vs 2 · Battle Royale duos", "2 vs 2 · compañero": "2 vs 2 · teammate", "2 vs 2 · rival": "2 vs 2 · opponent", "1 día": "1 day", "3 días": "3 days", "7 días": "7 days", "30 días": "30 days", "📅 1 día": "📅 1 day", "📅 3 días": "📅 3 days", "📅 7 días": "📅 7 days", "📅 30 días": "📅 30 days", "Apelación rechazada": "Appeal rejected", "✅ Apelación aceptada": "✅ Appeal accepted", "❌ Apelación rechazada": "❌ Appeal rejected", "Battle Royale DÚOS ": "Battle Royale DUOS ", "Battle Royale dúos": "Battle Royale duos", "🏆 BATTLE ROYALE DÚOS": "🏆 BATTLE ROYALE DUOS", "👥 BR dúos": "👥 BR duos", "Buscando compañero…": "Looking for a teammate…", "Buscando equipo rival…": "Looking for an opposing team…", "Buscando usuario…": "Looking for user…", "Campeón": "Champion", "Gran Campeón": "Grand Champion", "Bronce": "Bronze", "Plata": "Silver", "Oro": "Gold", "Platino": "Platinum", "Diamante": "Diamond", "Compañero desconectado": "Teammate disconnected", "Compañero encontrado": "Teammate found", "Compañero fuera": "Teammate out", "Conectando con la sala…": "Connecting to the room…", "Conectando con ": "Connecting to ", "Cuenta suspendida": "Account suspended", "Tu cuenta ha sido suspendida.": "Your account has been suspended.", "Suspensión permanente": "Permanent suspension", "Desempate: tu equipo ": "Tie-break: your team ", "Ej: Revisado, se levanta el baneo": "E.g.: Reviewed, ban lifted", "Ej: insultos en partida": "E.g.: insults in game", "El correo no es válido.": "The email is not valid.", "Escribe correo y contraseña.": "Enter email and password.", "Escribe un correo válido.": "Enter a valid email.", "Escribe tu correo arriba y pulsa otra vez.": "Enter your email above and press again.", "Esa cuenta no tiene usuario guardado.": "That account has no saved username.", "Escribe a tu compañero…": "Write to your teammate…", "Escribe tu apelación: explica por qué crees que el baneo es injusto": "Write your appeal: explain why you think the ban is unfair", "Escribe un poco más para explicarte.": "Write a bit more to explain yourself.", "Ese correo ya tiene una cuenta.": "That email already has an account.", "Ese correo ya tiene una cuenta. Usa «Ya tengo una cuenta» al entrar.": "That email already has an account. Use “I already have an account” when logging in.", "Ese nombre de usuario ya pertenece a otra cuenta. Cambia de nombre o entra con esa cuenta.": "That username already belongs to another account. Change your name or log in with that account.", "Ese nombre se parece a uno reservado para los administradores.": "That name is too similar to one reserved for administrators.", "Espera a que ": "Wait for ", "Espera a que el líder inicie otra": "Wait for the leader to start another", "Has bloqueado a ese jugador.": "You have blocked that player.", "Has bloqueado a ese jugador. Desbloquéalo primero (abajo, en Bloqueados).": "You have blocked that player. Unblock them first (below, in Blocked).", "Hay una sala abierta: entrando…": "There is an open room: joining…", "Igual, pero en la sala RANKED y cuenta para los rankings.": "Same, but in the RANKED room and it counts for the rankings.", "La contraseña debe tener al menos 6 caracteres.": "The password must have at least 6 characters.", "La sala se cerró. Buscando otra…": "The room closed. Looking for another…", "NO cargado ❌": "NOT loaded ❌", "No hay apelaciones.": "No appeals.", "No hay reportes.": "No reports.", "No hay nadie conectado con el usuario «": "Nobody is online with the username «", "No se pudieron leer las apelaciones (": "Could not read the appeals (", "No se pudieron leer los reportes (": "Could not read the reports (", "No se pudo conectar con el compañero. Prueba otra vez.": "Could not connect with your teammate. Try again.", "No se pudo conectar con ": "Could not connect with ", "No se pudo enviar (": "Could not send (", "No se pudo unir al grupo de ": "Could not join the group of ", "No se pueden usar palabras como admin, moderador o creador en un nombre.": "Words like admin, moderator or creator can't be used in a name.", "No se pueden usar palabras como mod, admin o creador en un nombre.": "Words like mod, admin or creator can't be used in a name.", "Nombre de usuario": "Username", "Página: ": "Page: ", "Problema de red (": "Network problem (", "Pulsa «👥 Grupo» junto a un amigo conectado": "Press “👥 Group” next to an online friend", "Quién reporta:": "Reported by:", "Ranking": "Ranking", "Tu equipo": "Your team", "Tu respuesta": "Your reply", "Sal del grupo para buscar Battle Royale dúos con gente, o juega contra bots con tu amigo.": "Leave the group to look for Battle Royale duos with people, or play against bots with your friend.", "Se levanta en ": "Lifted in ", "Si crees que es un error, puedes apelar:": "If you think it's a mistake, you can appeal:", "Sin conexión con el servidor de amigos": "No connection to the friends server", "Sin conexión con el servidor de amigos (": "No connection to the friends server (", "Solicitud ya enviada.": "Request already sent.", "Solo el líder (": "Only the leader (", "Tu amigo aún no está unido al grupo. Espera unos segundos o sal del grupo.": "Your friend hasn't joined the group yet. Wait a few seconds or leave the group.", "Tu líder ": "Your leader ", "Tu 1 vs 1: ": "Your 1 vs 1: ", "Tu usuario ya está conectado en otra pestaña o dispositivo (reintentando…).": "Your username is already connected in another tab or device (retrying…).", "Tú: ": "You: ", "Tú ": "You ", "Usuario no válido.": "Invalid user.", "Ya estás en un grupo con ": "You're already in a group with ", "Ya tienes un grupo. Sal de él (Equipos → Salir del grupo) para buscar compañero aleatorio.": "You already have a group. Leave it (Teams → Leave group) to look for a random teammate.", "amigos": "friends", "el líder": "the leader", "ganaste": "you won", "ganaste 🏆": "you won 🏆", "perdiste": "you lost", "perdió": "lost", "reportó a": "reported", "semáforo": "traffic light", "te invita a un grupo de 2": "invites you to a group of 2", "te invita a una partida 1v1": "invites you to a 1v1 game", "¡A JUGAR!": "LET'S PLAY!", "¡CAMPEONES! 🏆": "CHAMPIONS! 🏆", "¡Sois el último equipo en pie!": "You're the last team standing!", "¡TOCA EL CÍRCULO!": "TAP THE CIRCLE!", "¡VICTORIA 2–0! 🏆": "VICTORY 2–0! 🏆", "¡VICTORIA 2–1! 🏆": "VICTORY 2–1! 🏆", "¿Seguro? Pulsa otra vez": "Sure? Press again", "¿Seguro? Toca otra vez": "Sure? Tap again", "← personalizar y amigos": "← customize & friends", "⏳ Duración": "⏳ Duration", "⏳ Entrando en la partida…": "⏳ Joining the game…", "⏳ Esperando el resultado…": "⏳ Waiting for the result…", "⚠ Se perdió el anfitrión · sigues contra bots": "⚠ Host lost · you continue against bots", "⚠️ Enviado, pero no llegó confirmación.": "⚠️ Sent, but no confirmation arrived.", "⚡ PRÓRROGA": "⚡ OVERTIME", "✅ Cuenta guardada: ": "✅ Account saved: ", "✅ Grupo con <b>": "✅ Group with <b>", "✅ Reporte enviado al equipo de moderación.": "✅ Report sent to the moderation team.", "✅ Reporte guardado. Se enviará cuando haya conexión con el servidor.": "✅ Report saved. It will be sent when the server connection is back.", "✔ amigo": "✔ friend", "❌ Escribe un usuario válido.": "❌ Enter a valid username.", "❌ Firebase no te deja guardarlo: ": "❌ Firebase won't let you save it: ", "⬆️ ¡SUBES DE DIVISIÓN! ": "⬆️ DIVISION UP! ", "⬇️ Bajas de división": "⬇️ Division down", "⭐ ¡Ahora tienes Premium!": "⭐ You now have Premium!", "🌑 Apagar rival": "🌑 Turn off rival", "🎉 ¡": "🎉 ", "🎙 No puedo usar el micrófono. Permítelo en los ajustes del navegador.": "🎙 I can't use the microphone. Allow it in your browser settings.", "🎙 Voz activada con ": "🎙 Voice on with ", "🎮 Modo: CASUAL (toca para Ranked)": "🎮 Mode: CASUAL (tap for Ranked)", "🏅 Modo: RANKED (toca para Casual)": "🏅 Mode: RANKED (tap for Casual)", "🎲 CASUAL · COMPAÑERO REAL VS IA": "🎲 CASUAL · REAL TEAMMATE VS AI", "🏆 Ranking": "🏆 Ranking", "👥 Buscando a ": "👥 Looking for ", "👥 Crear grupo con un amigo": "👥 Create a group with a friend", "👥 El grupo con ": "👥 The group with ", "👥 Grupo con ": "👥 Group with ", "👥 Invitación de grupo enviada a <b>": "👥 Group invitation sent to <b>", "👥 Reconectado al grupo con <b>": "👥 Reconnected to the group with <b>", "💬 Lo que dice el jugador:": "💬 What the player says:", "💬 No hay chat guardado de este jugador.": "💬 No chat saved for this player.", "💬 Se adjuntará tu conversación con ": "💬 Your conversation with will be attached: ", "📧 Te hemos enviado un correo para cambiar la contraseña.": "📧 We sent you an email to change your password.", "📨 Apelación": "📨 Appeal", "📨 ENVIAR APELACIÓN": "📨 SEND APPEAL", "📺 Ver anuncio y jugar 1 partida": "📺 Watch an ad and play 1 game", "🔁 OTRA CON ": "🔁 ANOTHER WITH ", "🔎 Usuario no encontrado: «": "🔎 User not found: «", "🔒 El ranking ": "🔒 Ranking ", "🔥 ¡EN LLAMAS! racha de ": "🔥 ON FIRE! streak of ", "🚦 SEMÁFORO": "🚦 TRAFFIC LIGHT", "🚦 ¡SEMÁFORO!": "🚦 TRAFFIC LIGHT!", "🛠 Administración": "🛠 Administration", "🤝 Equipo con": "🤝 Team with", " quiere jugar otra. Pulsa «OTRA» si tú también.": " wants to play another. Press “ANOTHER” if you do too.", " ha abandonado la partida": " has left the game", " se ha unido a tu grupo": " has joined your group", ". El líder inicia la partida desde Equipos.": ". The leader starts the game from Teams.", "Entras en una sala con otras personas (se espera ~20 s a que se junten). Los huecos hasta 100 se rellenan con ": "You join a room with other people (it waits ~20 s for them to gather). Gaps up to 100 are filled with ", ": toca al ponerse verde; quien se adelante o sea el más lento, fuera.": ": tap when it turns green; whoever jumps early or is slowest is out.", "Equipo rival encontrado": "Opposing team found", "🔥 EN LLAMAS": "🔥 ON FIRE", "Cuenta ": "Account "});
 Object.assign(EN_DICT,{" (líder) busque otra": " (leader) to search again", " (líder) empiece…": " (leader) to start…", " (líder) inicie otra": " (leader) to start another", " acepte otra partida…": " to accept another game…", " también quiera jugar otra…": " wants to play another too…", " · canal con el rival: ": " · channel with rival: ", " · toca para ver completo": " · tap to see full", "<b>🗨 Conversación completa (": "<b>🗨 Full conversation (", "Preparando tu 1 vs 1 contra ": "Preparing your 1 vs 1 against ", "no se podrá cambiar después": "it can't be changed later", "tu país": "your country", "El país es obligatorio y": "Country is required and", " en esta partida · ": " in this game · ", ". Si uno falla, cae el equipo entero. Sin grupo, tu compañero es un bot. Con un amigo en g": ". If one fails, the whole team falls. Without a group, your teammate is a bot. With a friend in a g", " pts (tú ": " pts (you ", "». Revisa que esté bien escrito (el jugador debe haber abierto el juego al menos una vez).": "». Check the spelling (the player must have opened the game at least once).", " necesita el servidor propio y se activará más adelante. Tu país ": " needs its own server and will be enabled later. Your country ", " se suman": " add up"});
 Object.assign(EN_DICT,{"Tu apelación está en revisión. Te avisaremos aquí.": "Your appeal is under review. We'll let you know here.", "⏳ Tu apelación está en revisión. Te avisaremos aquí.": "⏳ Your appeal is under review. We'll let you know here.", "Se levanta en ": "Lifts in "});
 Object.assign(EN_DICT,{"Contraseña de admin": "Admin password", "🔨 Sanciones": "🔨 Sanctions", "Sanciones": "Sanctions", "📋 Reportes": "📋 Reports", "Reportes": "Reports", "📨 Apelaciones": "📨 Appeals", "Apelaciones": "Appeals", "👤 Jugador": "👤 Player", "📝 Motivo": "📝 Reason", "(lo verá el jugador)": "(the player will see it)", "⏱ 1 hora": "⏱ 1 hour", "♾️ Permanente": "♾️ Permanent", "🚫 BANEAR": "🚫 BAN", "✅ QUITAR BANEO": "✅ LIFT BAN", "DAR": "GIVE", "QUITAR": "REMOVE", "🛡 Los administradores no se pueden banear. El jugador tiene que existir (haber abierto el juego). Los cambios se aplican aunque no esté conectado.": "🛡 Admins can't be banned. The player must exist (have opened the game). Changes apply even if they're not online.", "🔄 Actualizar reportes": "🔄 Refresh reports", "🔄 Actualizar apelaciones": "🔄 Refresh appeals", "Actualizar apelaciones": "Refresh appeals", "Actualizar reportes": "Refresh reports", "← Volver": "← Back", "Cargando…": "Loading…", "Sin conexión con Firebase.": "No connection to Firebase.", "Aceptada": "Accepted", "Rechazada": "Rejected", "Pendiente": "Pending", "📨 Apelación": "📨 Appeal", "Apelación": "Appeal", "Motivo del baneo:": "Ban reason:", "Motivo del baneo": "Ban reason", "(sin motivo)": "(no reason)", "(sin texto)": "(no text)", "Baneo:": "Ban:", "hasta ": "until ", "permanente": "permanent", "· toca para ver completo": "· tap to see full", "Tu respuesta": "Your reply", "Ej: Revisado, se levanta el baneo": "E.g.: Reviewed, ban lifted", "✅ Aceptar y quitar baneo": "✅ Accept and lift ban", "❌ Rechazar (mantener baneo)": "❌ Reject (keep ban)", "🗑 Borrar": "🗑 Delete", "← Lista": "← List", "📋 Reporte": "📋 Report", "Quién reporta:": "Reported by:", "Reportado:": "Reported:", "Motivo:": "Reason:", "💬 Mensaje completo:": "💬 Full message:", "🚫 Banear a ": "🚫 Ban ", "Banear": "Ban", "Enviando…": "Sending…", "Contraseña incorrecta": "Wrong password", "✅ Baneo quitado a ": "✅ Ban lifted for ", " es administrador y no se puede banear.": " is an admin and can't be banned.", "Apelación aceptada": "Appeal accepted", "Apelación rechazada": "Appeal rejected", " (tiene que tener el juego abierto)": " (they must have the game open)", " no está conectado ahora (tiene que tener el juego abierto).": " is not online right now (they must have the game open).", "❌ Baneo quitado": "❌ Ban lifted", "✅ Baneo quitado": "✅ Ban lifted", "Se levanta en ": "Lifts in ", "Motivo: ": "Reason: ", "⭐ Premium estará disponible cuando la app esté en las tiendas.": "⭐ Premium will be available when the app is in the stores.", "Todavía no hay reportes": "No reports yet", "Te has quedado sin partidas. Mira un anuncio para jugar 1 partida, o espera: llega 1 gratis en ": "You're out of games. Watch an ad to play 1 game, or wait: 1 free one arrives in "});
 Object.assign(EN_DICT,{"❌ RECHAZAR": "❌ DECLINE", "🔎 BUSCAR OTRA PARTIDA": "🔎 FIND ANOTHER GAME", "✅ ACEPTAR": "✅ ACCEPT", " acepte la revancha…": " to accept the rematch…", " quiere la revancha": " wants a rematch", " no quiere revancha.": " doesn't want a rematch.", "Esperando a que ": "Waiting for ", " no ha respondido. Puedes volver a intentarlo.": " didn't answer. You can try again.", "REVANCHA": "REMATCH"});
 Object.assign(EN_DICT,{"Buscando": "Searching", "¡RIVAL ENCONTRADO!": "OPPONENT FOUND!"});
-Object.assign(EN_DICT,{"Cerrando sesión…":"Logging out…","⚠️ Perderás tu progreso. Pulsa otra vez":"⚠️ You will lose your progress. Tap again","Cerrar sesión":"Log out","¿Cuántos años tienes?":"How old are you?","Menos de 13 años":"Under 13","13 años o más":"13 or older","Menos de 13: no uses tu nombre real ni datos personales. Podrás guardar tu cuenta con una contraseña, sin correo.":"Under 13: don't use your real name or personal info. You can save your account with a password, no email.","Elige tu edad para poder entrar.":"Choose your age to continue.","Guardar mi cuenta con contraseña":"Save my account with a password","✅ Cuenta guardada con tu nombre y tu contraseña (sin correo).":"✅ Account saved with your name and password (no email).","✅ Cuenta guardada con tu nombre y contraseña.":"✅ Account saved with your name and password.","Tu usuario solo está en este móvil. Guárdalo con una contraseña (sin correo) para no perderlo y poder entrar desde otro dispositivo.":"Your user is only on this phone. Save it with a password (no email) so you don't lose it and can log in from another device.","Correo o nombre de usuario":"Email or username","Escribe tu correo (o nombre de usuario) y la contraseña.":"Enter your email (or username) and password.","Puedes guardar tu cuenta con una contraseña en cualquier momento en Ajustes ⚙️ → Mi cuenta.":"You can save your account with a password any time in Settings ⚙️ → My account.","Guarda tu cuenta con una contraseña (sin correo) para no perder tu ranking, tus amigos y tus récords. Así también puedes entrar desde otro móvil.":"Save your account with a password (no email) so you don't lose your ranking, friends and records. You can also log in from another phone.","🎙 La voz no está disponible para menores de 13 años.":"🎙 Voice is not available for players under 13.","🔒 Una pregunta rápida":"🔒 Quick question","¿Cuántos años tienes? Así protegemos mejor a los jugadores más jóvenes.":"How old are you? This helps us protect younger players.","1 vs 1 · Supervivencia": "1 vs 1 · Survival", "En pareja · contra bots o personas": "As a pair · vs bots or people", "100 jugadores · tú solo o en dúos": "100 players · solo or in duos", "🏅 RANKED · PERSONAS REALES": "🏅 RANKED · REAL PEOPLE", "🔒 PARTIDA PRIVADA (con código)": "🔒 PRIVATE GAME (with code)", "♾️ SUPERVIVENCIA": "♾️ SURVIVAL", "♾️ A VER CUÁNTO AGUANTAS": "♾️ SEE HOW LONG YOU LAST", "🏆 TÚ SOLO · 100 jugadores": "🏆 SOLO · 100 players", "👥 DÚOS · 50 equipos": "👥 DUOS · 50 teams", "👥 2 VS 2": "👥 2 VS 2", "🎯 SOLITARIO": "🎯 SOLO", "En pareja: los puntos de los dos se suman. Sin grupo, tu compañero es un bot.": "As a pair: both your points add up. Without a group, your teammate is a bot.", "«Personas reales» necesita un grupo con un amigo: buscáis otro equipo de 2 (hacen falta 4 personas).": "“Real people” needs a group with a friend: you look for another team of 2 (4 people are needed).", "🤖 CASUAL · CONTRA BOTS": "🤖 CASUAL · VS BOTS", "🌍 CASUAL · PERSONAS REALES": "🌍 CASUAL · REAL PEOPLE", "🏅🌍 RANKED · PERSONAS REALES": "🏅🌍 RANKED · REAL PEOPLE", "Tu récord: ": "Your record: ", " puntos": " points"});
-Object.assign(EN_DICT,{"Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2.": "Each division has 5 pips: you earn 1 per win. With 3 wins in a row you get 🔥 and each win gives 2.", "Sin grupo. Ve a Amigos y pulsa «👥 Grupo» junto a un amigo conectado.": "No group. Go to Friends and press “👥 Group” next to an online friend.", "← Volver al menú": "← Back to menu", "Resultado": "Result", "Victorias": "Wins", " vict. · mejor ": " wins · best "});
+Object.assign(EN_DICT,{"JUGADORES":"PLAYERS","👥 Grupo":"👥 Group","Grupo":"Group","usuario":"username","reintentando...":"retrying...","reintentando…":"retrying…","SOLITARIO":"SOLO","Cuando ":"When ","5 amigos":"5 friends"," creen su cuenta con correo y jueguen ":" create their account with email and play ","20 partidas":"20 games",", ganas ":", you win ","3 días de Premium":"3 days of Premium"," (partidas infinitas y sin ningún anuncio). Al registrarse, tienen que escribir tu usuario: ":" (unlimited games and no ads at all). When they sign up, they must enter your username: ","💬 ENVIAR DUDA O SUGERENCIA":"💬 SEND A QUESTION OR SUGGESTION","💬 Duda o sugerencia":"💬 Question or suggestion","💡 Sugerencia":"💡 Suggestion","❓ Duda":"❓ Question","🐞 Error":"🐞 Bug","Cuéntanos qué te gustaría mejorar, qué no entiendes o qué ha fallado":"Tell us what you would like to improve, what you don't understand or what went wrong","Correo para responderte (opcional)":"Email so we can reply (optional)","Para baneos y cambios de cuenta, correo, país o contraseña escribe por correo a RexplerStudios@gmail.com":"For bans and changes of account, email, country or password, email RexplerStudios@gmail.com","ENVIAR":"SEND","Escribe algo más (mínimo 8 letras).":"Write a bit more (at least 8 letters).","Hoy ya has enviado 3 mensajes. Vuelve mañana 🙂":"You have already sent 3 messages today. Come back tomorrow 🙂","Sin conexión con el servidor. Inténtalo más tarde o escribe a RexplerStudios@gmail.com":"No connection to the server. Try later or email RexplerStudios@gmail.com","✅ ¡Gracias! Hemos recibido tu mensaje.":"✅ Thanks! We received your message.","No se pudo enviar. Inténtalo más tarde.":"Could not send. Try again later.","✉️ Soporte por correo (baneos y cambios de cuenta, correo, país o contraseña)":"✉️ Support by email (bans and changes of account, email, country or password)","💬 Mensaje de ":"💬 Message from ","💬 Mensaje de un jugador":"💬 Message from a player","🔔 Avisos (racha y vidas)":"🔔 Reminders (streak and lives)","Cerrando sesión…":"Logging out…","⚠️ Perderás tu progreso. Pulsa otra vez":"⚠️ You will lose your progress. Tap again","Cerrar sesión":"Log out","¿Cuántos años tienes?":"How old are you?","Menos de 13 años":"Under 13","13 años o más":"13 or older","Menos de 13: no uses tu nombre real ni datos personales. Podrás guardar tu cuenta con una contraseña, sin correo.":"Under 13: don't use your real name or personal info. You can save your account with a password, no email.","Elige tu edad para poder entrar.":"Choose your age to continue.","Guardar mi cuenta con contraseña":"Save my account with a password","✅ Cuenta guardada con tu nombre y tu contraseña (sin correo).":"✅ Account saved with your name and password (no email).","✅ Cuenta guardada con tu nombre y contraseña.":"✅ Account saved with your name and password.","Tu usuario solo está en este móvil. Guárdalo con una contraseña (sin correo) para no perderlo y poder entrar desde otro dispositivo.":"Your user is only on this phone. Save it with a password (no email) so you don't lose it and can log in from another device.","Correo o nombre de usuario":"Email or username","Escribe tu correo (o nombre de usuario) y la contraseña.":"Enter your email (or username) and password.","Puedes guardar tu cuenta con una contraseña en cualquier momento en Ajustes ⚙️ → Mi cuenta.":"You can save your account with a password any time in Settings ⚙️ → My account.","Guarda tu cuenta con una contraseña (sin correo) para no perder tu ranking, tus amigos y tus récords. Así también puedes entrar desde otro móvil.":"Save your account with a password (no email) so you don't lose your ranking, friends and records. You can also log in from another phone.","🎙 La voz no está disponible para menores de 13 años.":"🎙 Voice is not available for players under 13.","🔒 Una pregunta rápida":"🔒 Quick question","¿Cuántos años tienes? Así protegemos mejor a los jugadores más jóvenes.":"How old are you? This helps us protect younger players.","1 vs 1 · Supervivencia": "1 vs 1 · Survival", "En pareja · contra bots o personas": "As a pair · vs bots or people", "100 jugadores · tú solo o en dúos": "100 players · solo or in duos", "🏅 RANKED · ONLINE": "🏅 RANKED · ONLINE", "🔒 PARTIDA PRIVADA (con código)": "🔒 PRIVATE GAME (with code)", "♾️ SUPERVIVENCIA": "♾️ SURVIVAL", "♾️ A VER CUÁNTO AGUANTAS": "♾️ SEE HOW LONG YOU LAST", "🏆 TÚ SOLO · 100 jugadores": "🏆 SOLO · 100 players", "👥 DÚOS · 50 equipos": "👥 DUOS · 50 teams", "👥 2 VS 2": "👥 2 VS 2", "🎯 SOLITARIO": "🎯 SOLO", "En pareja: los puntos de los dos se suman. Sin grupo, tu compañero es un bot.": "As a pair: both your points add up. Without a group, your teammate is a bot.", "«Compañero real VS IA»: te emparejamos con otra persona y jugáis juntos contra bots.":"“Real teammate VS AI”: we match you with another person and you play together against bots.","«Online»: te juntamos con otra persona y otro equipo de 2 (hacen falta 4 personas buscando). Si tienes un amigo en tu grupo, jugáis juntos.":"“Online”: we pair you with another person and another team of 2 (4 people searching are needed). If you have a friend in your group, you play together.", "🤖 CASUAL · VS IA": "🤖 CASUAL · VS AI", "🌍 CASUAL · ONLINE": "🌍 CASUAL · ONLINE", "🏅🌍 RANKED · ONLINE": "🏅🌍 RANKED · ONLINE", "Tu récord: ": "Your record: ", " puntos": " points"});
+Object.assign(EN_DICT,{"Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2.": "Each division has 5 pips: you earn 1 per win. With 3 wins in a row you get 🔥 and each win gives 2.", "Sin grupo: te emparejamos al azar. Para jugar con un amigo, ve a Amigos y pulsa «👥 Grupo».": "No group: we pair you at random. To play with a friend, go to Friends and press “👥 Group”.", "← Volver al menú": "← Back to menu", "Resultado": "Result", "Victorias": "Wins", " vict. · mejor ": " wins · best "});
 Object.assign(EN_DICT,{"🏅 MI RANGO": "🏅 MY RANK", "JUGAR ▶": "PLAY ▶", "¡Has llegado a lo más alto!": "You've reached the top!", "Siguiente: ": "Next: ", " · faltan ": " · ", " victoria": " win", " victorias": " wins", " · 🔥 racha ": " · 🔥 streak ", "Para 2 vs 2 Ranked con personas necesitas un grupo con un amigo.": "For 2 vs 2 Ranked with people you need a group with a friend.", "BR dúos": "BR duos"});
 Object.assign(EN_DICT,{"Cada división tiene 5 palitos: ganas 1 por victoria. Con 3 victorias seguidas entras en 🔥 y cada victoria da 2. En Battle Royale (solo) sube según tu puesto: TOP 1 = +1 rango entero · 2-3 = +3 palitos · 4-10 = +2 · 11-40 = +1 · 41-60 = 0 · 61-100 = −1.": "Each division has 5 pips: you earn 1 per win. With 3 wins in a row you get 🔥 and each win gives 2. In Battle Royale (solo) you move by placement: TOP 1 = +1 full rank · 2-3 = +3 pips · 4-10 = +2 · 11-40 = +1 · 41-60 = 0 · 61-100 = −1.", "Puesto #": "Place #", "¡TOP 1! Subes un rango entero": "TOP 1! You rise a full rank", " palito": " pip", " palitos": " pips", "−1 palito": "−1 pip"});
 Object.assign(EN_DICT,{"Falta tu permiso de admin: añade tu UID en Firebase (admins) y recarga.": "Missing admin permission: add your UID in Firebase (admins) and reload.", "ID de cuenta (UID): ": "Account ID (UID): ", "Tu UID: ": "Your UID: "});
@@ -4402,6 +4505,19 @@ el('repSend').onclick=()=>{
     el('repMsg').textContent='✅ Reporte enviado al equipo de moderación.';
   }else el('repMsg').textContent='✅ Reporte guardado. Se enviará cuando haya conexión con el servidor.';
   setTimeout(()=>{el('repSheet').style.display='none'},1800);
+};
+el('hFb').onclick=()=>{el('fbMsg').textContent='';el('fbSheet').style.display='flex'};
+el('fbBack').onclick=()=>{el('fbSheet').style.display='none'};
+el('fbSend').onclick=()=>{
+  const tx=cleanTxt(el('fbTxt').value).trim(),m=el('fbMsg');
+  if(tx.length<8){m.textContent='Escribe algo más (mínimo 8 letras).';return}
+  const day=new Date().toISOString().slice(0,10);let o=LS.get('tb_fbn',{d:'',n:0});if(o.d!==day)o={d:day,n:0};
+  if(o.n>=3){m.textContent='Hoy ya has enviado 3 mensajes. Vuelve mañana 🙂';return}
+  if(!(fbMode==='fb'&&fbDB)){m.textContent='Sin conexión con el servidor. Inténtalo más tarde o escribe a RexplerStudios@gmail.com';return}
+  const ct=(el('fbMail').value||'').trim().slice(0,80);
+  try{
+    fbDB.ref('reports').push({k:'fb',u:'',why:el('fbKind').value,txt:tx+(ct?'\n\n📧 Contacto: '+ct:''),by:myName,ts:firebase.database.ServerValue.TIMESTAMP}).then(()=>{o.n++;LS.set('tb_fbn',o);el('fbTxt').value='';m.textContent='✅ ¡Gracias! Hemos recibido tu mensaje.';setTimeout(()=>{el('fbSheet').style.display='none'},1800)}).catch(()=>{m.textContent='No se pudo enviar. Inténtalo más tarde.'});
+  }catch(e){m.textContent='No se pudo enviar. Inténtalo más tarde.'}
 };
 
 // ---------- ENTRADA Y BUCLE ----------
@@ -4569,7 +4685,7 @@ el('repUser').addEventListener('input',repNote);
 {const oR=openReport;openReport=function(u){oR(u);repNote()}}
 
 // ---- 2 vs 2 con compañero aleatorio
-const RND={on:false,busy:false,key:'',cb:null,expect:''};
+const RND={on:false,busy:false,key:'',cb:null,expect:'',online:false,rk:0};
 function rndStop(rm){
   try{if(RND.cb&&fbDB)fbDB.ref('mm2s').off('value',RND.cb)}catch(e){}
   try{if(rm&&fbDB&&RND.key)fbDB.ref('mm2s/'+RND.key).remove()}catch(e){}
@@ -4579,7 +4695,7 @@ function rndSearch(){
   if(party&&(party.ready||party.pend))return toast('Ya tienes un grupo. Sal de él (Equipos → Salir del grupo) para buscar compañero aleatorio.',4000);
   if(fbMode!=='fb'||!fbDB||!presOk)return toast('Hace falta conexión con Firebase para buscar compañero.',3500);
   rndStop(true);
-  showWait('Buscando compañero…','Esperando a otra persona que también busque compañero para un 2 vs 2. No empieza hasta que haya 2 personas.');
+  if(RND.online)showWait('Buscando jugadores…','Hacen falta 4 personas buscando partida (2 equipos de 2). No empieza hasta encontrarlas.');else showWait('Buscando compañero…','Esperando a otra persona que también busque compañero para un 2 vs 2. No empieza hasta que haya 2 personas.');
   RND.on=true;RND.busy=false;RND.key=fbMe;
   const node=fbDB.ref('mm2s/'+fbMe);try{node.onDisconnect().remove()}catch(e){}
   node.set({n:myName,ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{});
@@ -4607,7 +4723,7 @@ function rndOffered(m,cn){
 }
 async function rndGo(name){
   rndStop(true);
-  party={role:'host',mate:name,cn:null,ready:false,pend:name,rand:true};
+  party={role:'host',mate:name,cn:null,ready:false,pend:name,rand:true,then2:RND.online?1:0,rk:RND.rk|0};
   showWait('Compañero encontrado','Conectando con '+name+'…');
   let cn=null;for(let i=0;i<4&&!cn;i++){cn=await presOpen(name,6000);if(!cn)await new Promise(r=>setTimeout(r,1200))}
   if(cn){try{cn.send({t:'pinv',from:myName,auto:1})}catch(e){}setTimeout(()=>{try{cn.close()}catch(e){}},600)}
@@ -4621,8 +4737,9 @@ async function rndAccept(name){
 }
 function rndStart(){
   if(!(party&&party.ready&&party.rand&&party.role==='host'))return;
-  recAdd(party.mate,'2 vs 2 aleatorio');tRk=false;
-  psend({t:'pgo',k:'t2',vr:0,rk:0});startT2(true,false);
+  recAdd(party.mate,'2 vs 2 aleatorio');
+  if(party.then2){tRk=!!party.rk;m2Search();return}
+  tRk=false;psend({t:'pgo',k:'t2',vr:0,rk:0});startT2(true,false);
 }
 function rndRematch(){
   if(!(party&&party.ready&&party.rand))return;
@@ -4630,8 +4747,8 @@ function rndRematch(){
   if(party.rmO){if(party.role==='host')rndAgain()}
   else{el('endSub').textContent='⏳ Esperando a que '+party.mate+' también quiera jugar otra…';el('againBtn').style.display='none'}
 }
-function rndAgain(){party.rm=false;party.rmO=false;party.done=false;tRk=false;psend({t:'pgo',k:'t2',vr:0,rk:0});startT2(true,false)}
-el('tmRnd').onclick=()=>{if(needNet())return;tRk=false;rndSearch()};
+function rndAgain(){party.rm=false;party.rmO=false;party.done=false;if(party.then2){tRk=!!party.rk;m2Search();return}tRk=false;psend({t:'pgo',k:'t2',vr:0,rk:0});startT2(true,false)}
+el('tmRnd').onclick=()=>{if(needNet())return;tRk=false;RND.online=false;rndSearch()};
 renderSocial();
 
 /* ---- nombres de admin: arcoíris + efecto "hacker" (DOM y canvas) ---- */
@@ -4846,7 +4963,7 @@ el('topRec').onclick=el('topName').onclick=rkHubOpen;
 el('topRec').style.cursor=el('topName').style.cursor='pointer';
 el('rkHubBack').onclick=backMenu;
 el('rkHub').onclick=e=>{const b=e.target.closest&&e.target.closest('button[data-b]');if(!b)return;const id=b.getAttribute('data-b');
-  if(id==='tmT2RK'){placeGrp('sheetTeam');showSheet('sheetTeam');partyUp();return toast('Para 2 vs 2 Ranked con personas necesitas un grupo con un amigo.',4000)}
+  if(id==='tmT2RK'){hideMenus();el(id).click();return}
   if(id==='tmDuoHK'){hideMenus();el(id).click();return}
   hideMenus();el(id).click()};
 
@@ -5027,47 +5144,56 @@ function runTr(kind,bx,by,cb){
   const T0=performance.now(),s=Math.min(1.05,W/440),gy=H*.62,cxm=W/2;
   const COLS=['#2f8bff','#ff4d6d','#ffd54a','#00e5ff','#7cff6b'];
   const crowd=kind==='br'?Array.from({length:46},()=>{const a=Math.random()*6.283,R=Math.max(W,H)*.75;return{sx:cxm+Math.cos(a)*R,sy:H*.5+Math.sin(a)*R,tx:cxm+(Math.random()-.5)*90,ty:H*.5+(Math.random()-.5)*90,c:COLS[(Math.random()*5)|0],d:Math.random()*120}}):null;
-  const sparks=[];let clinked=false,done=false;
-  function lane(dir,idx){const sc=s*(idx?.82:1),tx=cxm-dir*3;   // la punta de la espada llega al centro
-    const xF=tx-dir*186*s-dir*idx*78*s,len=(tx-(xF+dir*64*sc))*dir;
-    return{dir:dir,s:sc,xF:xF,len:len,a:idx?.85:1,y:gy-idx*16,idx:idx}}
+  const sparks=[];let clinked=false,done=false;const BR=kind==='br',TC=BR?760:650,TCB=BR?940:800,TEND=BR?1700:1100;
+  function lane(dir,idx){const tm=kind==='team',sc=tm?s*(idx?.6:.7):s,tx=cxm-dir*3;   // la punta de la espada llega al centro
+    const xF=tm?tx-dir*(150*s+idx*40*s):tx-dir*186*s,len=(tx-(xF+dir*64*sc))*dir;
+    return{dir:dir,s:sc,xF:xF,len:len,a:idx?.9:1,y:tm?gy+(idx?-34:10):gy,idx:idx}}
   const L=[];const n=kind==='team'?2:1;for(let i=0;i<n;i++){L.push(lane(1,i));L.push(lane(-1,i))}
   function f(now){
     const t=now-T0;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
-    g.save();if(t>650&&t<790)g.translate((Math.random()-.5)*7,(Math.random()-.5)*7);
-    g.fillStyle='rgba(2,3,10,'+Math.min(.94,t/240)+')';g.fillRect(0,0,W,H);
+    g.save();if(t>TC&&t<TC+140)g.translate((Math.random()-.5)*7,(Math.random()-.5)*7);
+    g.fillStyle='rgba(2,3,10,'+(t<TCB?Math.min(.94,t/240):Math.max(0,.94*(1-(t-TCB)/380)))+')';g.fillRect(0,0,W,H);
     if(t<360){const k=ease(t/300),R=Math.max(W,H)*.85*k;
       const gr=g.createRadialGradient(bx,by,0,bx,by,R+1);gr.addColorStop(0,'#000');gr.addColorStop(.7,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(bx,by,R,0,7);g.fill();
       g.strokeStyle='#7cf';g.shadowColor='#2f8bff';g.shadowBlur=12;g.lineWidth=3;
       for(let i=0;i<5;i++){g.globalAlpha=.7*(1-t/360);g.beginPath();g.arc(bx,by,(30+i*26)*(1+k*3),t/90+i,t/90+i+2.2);g.stroke()}
       g.globalAlpha=1;g.shadowBlur=0}
     if(t>200){
-      if(kind==='br'){
-        const p=ease((t-200)/460);
-        crowd.forEach(o=>{const pp=Math.max(0,Math.min(1,(t-200-o.d*.4)/(460-o.d*.3)));const e=ease(pp),x=o.sx+(o.tx-o.sx)*e,y=o.sy+(o.ty-o.sy)*e,x0=o.sx+(o.tx-o.sx)*Math.max(0,e-.12),y0=o.sy+(o.ty-o.sy)*Math.max(0,e-.12);
-          g.strokeStyle=o.c;g.shadowColor=o.c;g.shadowBlur=10;g.lineWidth=3;g.globalAlpha=.8;g.beginPath();g.moveTo(x0,y0);g.lineTo(x,y);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(x,y,5,0,7);g.fill()});
+      if(BR){
+        crowd.forEach((o,ix)=>{const pp=Math.max(0,Math.min(1,(t-200-o.d*.5)/(TC-200-o.d*.5)));const e=ease(pp);if(t>TC+60)return;
+          const x=o.sx+(o.tx-o.sx)*e,y=o.sy+(o.ty-o.sy)*e,sc=.45+.75*e,ph=t/70+ix;
+          g.save();g.translate(x,y);g.scale(sc,sc);g.strokeStyle=o.c;g.shadowColor=o.c;g.shadowBlur=6;g.lineWidth=4;g.lineCap='round';g.lineJoin='round';g.globalAlpha=Math.min(1,pp*3);
+          g.beginPath();g.arc(0,-26,6,0,7);g.moveTo(0,-20);g.lineTo(0,-2);
+          g.moveTo(0,-16);g.lineTo(-9,-8+Math.sin(ph)*5);g.moveTo(0,-16);g.lineTo(9,-8-Math.sin(ph)*5);
+          g.moveTo(0,-2);g.lineTo(-7+Math.sin(ph)*7,14);g.moveTo(0,-2);g.lineTo(7-Math.sin(ph)*7,14);g.stroke();g.restore()});
         g.globalAlpha=1;g.shadowBlur=0;
       }else{
         L.forEach(o=>{const p=ease((t-250-o.idx*60)/400),x=o.xF-o.dir*W*.55*(1-p);
           fencer(g,x,o.y,o.s,o.dir,o.dir>0?(o.idx?'#4aa8ff':'#2f8bff'):(o.idx?'#ff7b94':'#ff4d6d'),o.len,o.a)});
       }
     }
-    if(t>=650&&!clinked){clinked=true;try{sfx(kind==='br'?'clash':'clink')}catch(e){}
+    if(t>=TC&&!clinked){clinked=true;try{sfx(BR?'clash':'clink')}catch(e){}
       const px=cxm,py=kind==='br'?H*.5:gy-106*s;
-      for(let i=0;i<34;i++){const a=Math.random()*6.283,v=120+Math.random()*320;sparks.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,l:260+Math.random()*260,c:i%3?'#fff':'#ffd54a'})}
+      for(let i=0;i<(BR?90:34);i++){const a=Math.random()*6.283,v=120+Math.random()*(BR?560:320);sparks.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,l:260+Math.random()*260,c:i%3?'#fff':'#ffd54a'})}
       sparks.px=px;sparks.py=py}
     if(clinked){
-      const e=t-650;
+      const e=t-TC;
       sparks.forEach(p=>{p.t+=16;const k=p.t/p.l;if(k<1){p.x+=p.vx*.016;p.y+=p.vy*.016;g.globalAlpha=1-k;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,3*(1-k)+1,0,7);g.fill()}});
-      g.globalAlpha=Math.max(0,1-e/260);g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.arc(sparks.px,sparks.py,e*(kind==='br'?1.8:.9),0,7);g.stroke();
+      g.globalAlpha=Math.max(0,1-e/260);g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.arc(sparks.px,sparks.py,e*(BR?2.4:.9),0,7);g.stroke();
       g.globalAlpha=1;
     }
     g.restore();
     /* destello blanco que tapa el cambio de pantalla */
-    const fa=t<650?0:t<800?Math.min(1,(t-650)/110):Math.max(0,1-(t-800)/290);
+    const fa=t<TC?0:t<TCB?Math.min(1,(t-TC)/110):Math.max(0,1-(t-TCB)/290);
     if(fa>0){g.globalAlpha=fa*.92;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.globalAlpha=1}
-    if(t>=800&&!done){done=true;menu.style.animation='';menu.style.transform='';cb()}
-    if(t>=1100){c.style.display='none';trBusy=false;return}
+    if(BR&&t>TC+80){const k=ease((t-TC-80)/380),fo=t>TEND-300?Math.max(0,(TEND-t)/300):1,sz=Math.min(60,W/10.8);
+      g.save();g.globalAlpha=fo*Math.min(1,k*2);g.translate(W/2,H*.44);g.scale(2.2-1.2*k,2.2-1.2*k);g.textAlign='center';g.textBaseline='middle';g.font='900 '+sz+'px '+NF;
+      g.shadowColor='#ff9100';g.shadowBlur=26;g.lineWidth=sz*.07;g.strokeStyle='#fff';g.lineJoin='round';g.strokeText('BATTLE ROYALE',0,0);
+      const tg=g.createLinearGradient(0,-sz/2,0,sz/2);tg.addColorStop(0,'#fff3a0');tg.addColorStop(.5,'#ffb300');tg.addColorStop(1,'#ff3d00');g.shadowBlur=0;g.fillStyle=tg;g.fillText('BATTLE ROYALE',0,0);
+      g.font='800 '+Math.round(sz*.45)+'px '+NF;g.fillStyle='#fff';g.shadowColor='#ff9100';g.shadowBlur=12;try{g.letterSpacing='3px'}catch(e){}
+      g.fillText('🏆 '+Math.min(100,Math.round(100*ease((t-TC-80)/500)))+' '+tr('JUGADORES'),0,sz*1.05);try{g.letterSpacing='0px'}catch(e){}g.restore()}
+    if(t>=TCB&&!done){done=true;menu.style.animation='';menu.style.transform='';cb()}
+    if(t>=TEND){c.style.display='none';trBusy=false;return}
     requestAnimationFrame(f);
   }
   requestAnimationFrame(f);
@@ -5081,6 +5207,46 @@ function runTr(kind,bx,by,cb){
     runTr(a[1],r.left+r.width/2,r.top+r.height/2,()=>{const ev=new MouseEvent('click',{bubbles:true,cancelable:true});ev.__tr=1;b.dispatchEvent(ev)});
   },true);
 });
+})();
+</script>
+<script>
+/* ===== Avisos locales (solo en la app Android; sin servidor) ===== */
+(function(){
+  const LN=()=>{try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications||null}catch(e){return null}};
+  const en=()=>cfg.lang==='en';
+  async function perm(ask){const p=LN();if(!p)return false;try{let s=await p.checkPermissions();if(s.display!=='granted'&&ask)s=await p.requestPermissions();return s.display==='granted'}catch(e){return false}}
+  async function cancelAll(){const p=LN();if(!p)return;try{await p.cancel({notifications:[{id:101},{id:102}]})}catch(e){}}
+  function quiet(d){const h=d.getHours();if(h>=9&&h<23)return d;const x=new Date(d);if(h>=23)x.setDate(x.getDate()+1);x.setHours(9,0,0,0);return x}
+  async function schedule(){
+    const p=LN();if(!p||cfg.notif===false)return;
+    if(!(await perm(false)))return;
+    await cancelAll();
+    const list=[],now=new Date(),days=LS.get('tb_days',{last:'',n:0});
+    const n=(days.last===dayKey(0)||days.last===dayKey(1))?(days.n||0):0;
+    if(n>=1){
+      let at=new Date(now.getFullYear(),now.getMonth(),now.getDate(),20,0,0);
+      if(days.last===dayKey(0)||at<=now)at=new Date(at.getTime()+86400000);
+      list.push({id:101,title:'NitroTap',body:en()?'🔥 Don\'t lose your '+n+'-day streak! Play a match today.':'🔥 ¡No pierdas tu racha de '+n+(n>1?' días':' día')+'! Juega una partida hoy.',schedule:{at,allowWhileIdle:true}});
+    }
+    try{enTick();if(!enPrem()&&enS.n<EN_MAX){
+      const at=quiet(new Date(Date.now()+(EN_MAX-enS.n-1)*EN_MS+Math.max(0,enLeft())));
+      list.push({id:102,title:'NitroTap',body:en()?'⚡ You have all your lives! Come back and play.':'⚡ ¡Tienes todas las vidas! Vuelve a jugar.',schedule:{at,allowWhileIdle:true}});
+    }}catch(e){}
+    if(list.length)try{await p.schedule({notifications:list})}catch(e){}
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)schedule();else cancelAll()});
+  function addToggle(){
+    if(!LN()||document.getElementById('setNotif'))return;
+    const v=document.getElementById('setVib');if(!v||!v.parentNode)return;
+    const lb=document.createElement('label');lb.style.cssText=v.parentNode.style.cssText||'display:flex;align-items:center;gap:10px';
+    lb.className=v.parentNode.className;
+    lb.innerHTML='<input type="checkbox" id="setNotif" style="width:20px;height:20px"> 🔔 Avisos (racha y vidas)';
+    v.parentNode.insertAdjacentElement('afterend',lb);
+    const c=document.getElementById('setNotif');c.checked=cfg.notif!==false;
+    c.onchange=async()=>{cfg.notif=c.checked;saveAll();if(c.checked)await perm(true);else cancelAll()};
+  }
+  setTimeout(addToggle,1500);setTimeout(addToggle,4000);
+  setTimeout(async()=>{try{if(LN()&&(stats.gp||0)>=2&&!LS.get('tb_notifAsk',false)){LS.set('tb_notifAsk',true);if(cfg.notif!==false)await perm(true)}}catch(e){}},6000);
 })();
 </script>
 </body>
