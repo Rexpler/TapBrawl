@@ -1,5 +1,7 @@
 name: 2 - Crear app Android (APK de prueba + AAB para Play)
 on: workflow_dispatch
+permissions:
+  contents: write
 env:
   APP_ID: com.rexpler.nitrotap    # ¡PERMANENTE una vez subida a Play!
   APP_NAME: NitroTap             # nombre que se ve bajo el icono
@@ -134,6 +136,13 @@ jobs:
           else
             echo "No hay keystore.enc: se salta el AAB (solo APK de prueba)."
           fi
+      - name: Publicar APK (descarga directa, sin zip)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build_app/android/app/build/outputs/apk/debug/app-debug.apk NitroTap.apk
+          ls -l NitroTap.apk
+          gh release create "apk-${{ github.run_number }}" NitroTap.apk --title "NitroTap APK ${{ github.run_number }}" --notes "APK de prueba (sin zip)."
       - uses: actions/upload-artifact@v4
         with:
           name: nitrotap-android
