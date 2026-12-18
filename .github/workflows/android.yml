@@ -37,7 +37,7 @@ jobs:
           import re,os
           b='build_app/android/app/'
           m=open(b+'src/main/AndroidManifest.xml').read()
-          perms=['INTERNET','ACCESS_NETWORK_STATE','MODIFY_AUDIO_SETTINGS']
+          perms=['INTERNET','ACCESS_NETWORK_STATE','MODIFY_AUDIO_SETTINGS','VIBRATE']
           for p in perms:
               t='<uses-permission android:name="android.permission.%s" />'%p
               if t not in m: m=m.replace('</manifest>','    '+t+'\n</manifest>')
