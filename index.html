@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta name="copyright" content="© 2026 Rexpler Studios. Todos los derechos reservados.">
+<meta name="copyright" content="© 2026 RexPler Studios. Todos los derechos reservados.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>NitroTap</title>
@@ -791,7 +791,7 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
     <div id="invMsg" class="muted" style="min-height:16px;font-size:12px"></div>
   </div>
   <button class="big gold" id="setAdm" style="display:none">🛠 Administración</button>
-  <p class="muted noAdm" style="text-align:center;font-size:11px;margin:10px 0 2px;line-height:1.4">© 2026 Rexpler Studios. Todos los derechos reservados.<br>NitroTap · Prohibida su copia o reutilización sin permiso.</p>
+  <p class="muted noAdm" style="text-align:center;font-size:11px;margin:10px 0 2px;line-height:1.4">© 2026 RexPler Studios. Todos los derechos reservados.<br>NitroTap · Prohibida su copia o reutilización sin permiso.</p>
   <button class="big ghost" id="setBack">← Volver</button>
 </div>
 
@@ -1885,6 +1885,7 @@ async function fbStart(){
     });
     fbDB.ref('.info/connected').on('value',s=>{
       if(s.val()){
+        if(sesKicked)return;
         pr.onDisconnect().remove().then(()=>fbPublish());
         presOk=true;presMsg='';renderFriends();probeAll();
         if(!partyRestored){partyRestored=true;setTimeout(()=>partyRestore(0),800)}
@@ -1903,7 +1904,32 @@ function curAct(){
   if(searching||bn)return 'search';return 'menu';
 }
 function hasMailNow(){try{const u=firebase.auth().currentUser;return !!(u&&!u.isAnonymous&&u.email&&!u.email.endsWith(KID_DOM))}catch(e){return false}}
-function statsPub(){return JSON.stringify(Object.assign({},stats||{},{act:curAct(),hm:hasMailNow()?1:0}))}
+const SID=Math.random().toString(36).slice(2,10);let sesKicked=false,sesRef=null;
+function statsPub(){return JSON.stringify(Object.assign({},stats||{},{act:curAct(),hm:hasMailNow()?1:0,sid:SID}))}
+/* una sola sesión por cuenta: el dispositivo que entra después se queda la cuenta y el anterior se bloquea */
+function sesWatch(){
+  if(sesRef||!fbDB||!fbMe)return;
+  sesRef=fbDB.ref('presence/'+fbMe+'/s');
+  sesRef.on('value',sn=>{
+    if(sesKicked)return;const v=sn.val();if(typeof v!=='string')return;
+    let o;try{o=JSON.parse(v)}catch(e){return}
+    if(o&&o.sid&&o.sid!==SID)sesKick();
+  });
+}
+function sesKick(){
+  if(sesKicked)return;sesKicked=true;
+  try{sesRef&&sesRef.off()}catch(e){}
+  try{fbDB.ref('presence/'+fbMe).onDisconnect().cancel()}catch(e){}   // que al cerrarse este dispositivo no borre la presencia del nuevo
+  try{fbDB.ref('inbox/'+fbMe).off()}catch(e){}
+  try{if(window.cleanupPeer)cleanupPeer()}catch(e){}
+  try{if(typeof rndStop==='function')rndStop(true)}catch(e){}
+  const en=cfg&&cfg.lang==='en';
+  const d=document.createElement('div');d.id='sesKick';
+  d.style.cssText='position:fixed;inset:0;z-index:99999;background:#050814;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font-family:system-ui,sans-serif';
+  d.innerHTML='<div style="font-size:46px">🔒</div><div style="font-size:20px;font-weight:800;max-width:300px">'+(en?'Your account was opened on another device':'Tu cuenta se ha abierto en otro dispositivo')+'</div><div style="font-size:14px;color:#9ab;max-width:300px;line-height:1.4">'+(en?'An account can only be used on one device at a time.':'Una cuenta solo se puede usar en un dispositivo a la vez.')+'</div><button id="sesBtn" style="padding:14px 26px;border-radius:14px;border:0;font-size:16px;font-weight:800;background:#2f8bff;color:#fff">'+(en?'Play here':'Jugar aquí')+'</button>';
+  document.body.appendChild(d);
+  document.getElementById('sesBtn').onclick=()=>location.reload();
+}
 let _lastAct='';setInterval(()=>{const a=curAct();if(a!==_lastAct){_lastAct=a;try{fbPublish()}catch(e){}}},3000);
 /* ---- INVITADOS ---- */
 function invSend(){if(fbMode!=='fb'||!profile||!profile.invBy||profile.invSent)return;profile.invSent=1;LS.set('tb_profile',profile);fbDrop(profile.invBy,{t:'ivt',from:myName})}
@@ -1937,8 +1963,8 @@ el('invCopy').onclick=function(){const en=cfg&&cfg.lang==='en';const t=en?('Play
 el('invSave').onclick=function(){const v=(el('invIn').value||'').trim(),M=el('invMsg');if(!validName(v)||slug(v)===slug(profile.name)){M.textContent=(cfg&&cfg.lang==='en')?'That username is not valid.':'Ese usuario no es válido.';return}profile.invBy=v;LS.set('tb_profile',profile);invSend();M.textContent=(cfg&&cfg.lang==='en')?'✅ Saved.':'✅ Guardado.';invRender()};
 function fbPublish(){
   try{invSend()}catch(e){}
-  if(fbMode!=='fb'||!fbDB||!profile)return;
-  try{fbDB.ref('presence/'+fbMe).set({n:myName,s:statsPub(),fl:JSON.stringify(friends||[]),t:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}catch(e){}
+  if(fbMode!=='fb'||!fbDB||!profile||sesKicked)return;
+  try{fbDB.ref('presence/'+fbMe).set({n:myName,s:statsPub(),fl:JSON.stringify(friends||[]),t:firebase.database.ServerValue.TIMESTAMP}).then(()=>sesWatch()).catch(()=>{})}catch(e){}
 }
 function fbPush(to,c,o){
   try{fbDB.ref('inbox/'+to).push({f:fbMe,fn:myName,c,d:JSON.stringify(o),ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}catch(e){}
@@ -2609,6 +2635,7 @@ function onData(m){
     if(connected)return;
     if(t2&&t2.vsReal&&party&&slug(cleanName(m.n)||'')===slug(party.mate||'')){try{conn&&conn.close()}catch(e){}return}   // no jugar contra tu propio compañero
     if(isBlocked(cleanName(m.n))){try{conn&&conn.close()}catch(e){}return}   // jugador bloqueado
+    if(myName&&slug(cleanName(m.n)||'')===slug(myName)){try{conn&&conn.close()}catch(e){}return}   // nunca jugar contra tu propia cuenta
     connected=true;searching=false;oppGone=false;
     clearTimeout(qTimer);clearTimeout(qScanT);clearTimeout(qOutT);clearInterval(qTick);
     if(usedQueue){try{peer.disconnect()}catch(e){}}      // libera la sala SOLO cuando ya estamos conectados
@@ -4351,7 +4378,7 @@ const EN_DICT={"🔑 Ya tengo una cuenta":"🔑 I already have an account","Corr
 "🔧 Diagnóstico de conexión":"🔧 Connection diagnostics","✉️ Soporte por correo (baneos y cambios de cuenta, correo, país o contraseña)":"✉️ Support (questions, bugs, accounts)","📋 Copiar correo":"📋 Copy email","🔁 Cambiar motor de red":"🔁 Switch network engine","Nombre ofensivo":"Offensive name","Trampas o hacks":"Cheating or hacks","Insultos o acoso":"Insults or harassment","Otro motivo":"Other reason",
 "Usuario a reportar":"User to report","Qué pasó (opcional)":"What happened (optional)","Escribe el usuario que quieres reportar.":"Type the user you want to report.",
 "✅ Reporte guardado. Se enviará al equipo de moderación cuando el servidor esté activo.":"✅ Report saved. It will be sent to the moderation team when the server is live.",
-"⚙️ Ajustes":"⚙️ Settings","© 2026 Rexpler Studios. Todos los derechos reservados.":"© 2026 Rexpler Studios. All rights reserved.","NitroTap · Prohibida su copia o reutilización sin permiso.":"NitroTap · Copying or reuse without permission is prohibited.","🎵 Música":"🎵 Music","Volumen música":"Music volume","🔊 Efectos":"🔊 Effects","📳 Vibración":"📳 Vibration","👁 Modo daltónico (bombas con marca extra)":"👁 Colorblind mode (extra mark on bombs)","🌐 Idioma":"🌐 Language","Español":"Spanish","Música activada":"Music on",
+"⚙️ Ajustes":"⚙️ Settings","© 2026 RexPler Studios. Todos los derechos reservados.":"© 2026 RexPler Studios. All rights reserved.","NitroTap · Prohibida su copia o reutilización sin permiso.":"NitroTap · Copying or reuse without permission is prohibited.","🎵 Música":"🎵 Music","Volumen música":"Music volume","🔊 Efectos":"🔊 Effects","📳 Vibración":"📳 Vibration","👁 Modo daltónico (bombas con marca extra)":"👁 Colorblind mode (extra mark on bombs)","🌐 Idioma":"🌐 Language","Español":"Spanish","Música activada":"Music on",
 "🎵 Música activada":"🎵 Music on","Dificultad:":"Difficulty:","Ritmo:":"Pace:","Normal":"Normal","Difícil":"Hard","Pesadilla":"Nightmare","Rápido para probar":"Fast to test",
 "Normal (30 s, luego cada 5 s; con 30 vivos, cada 10 s)":"Normal (30 s, then every 5 s; with 30 alive, every 10 s)","La velocidad sube solo con cada semáforo.":"Speed only rises with each traffic light.",
 "100 jugadores · el último en pie":"100 players · last one standing","Battle Royale":"Battle Royale",
