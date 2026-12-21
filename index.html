@@ -107,7 +107,6 @@ if(!window.MONEY){try{const _st=document.createElement('style');_st.textContent=
   .stRow{padding:5px 0;border-bottom:1px solid #2a2a3a}
   #annBar{position:fixed;left:10px;right:10px;top:max(62px,calc(env(safe-area-inset-top,0px) + 54px));z-index:60;display:none;gap:8px;align-items:center;flex-wrap:wrap;padding:11px 12px;border-radius:14px;background:linear-gradient(135deg,#1a2a6c,#b21f1f);border:1px solid #ffd54a;box-shadow:0 6px 24px #000a;color:#fff;font-size:14px;font-weight:700}
   #annBar .annT{flex:1 1 100%;word-break:break-word;padding-right:26px}
-  #annBar .annL{display:inline-block;padding:8px 14px;border-radius:999px;background:#fff;color:#111;text-decoration:none;font-weight:800;font-size:13px}
   #annBar .annX{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:14px;padding:0}
   #maintBox,#dmBox{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;background:#05060dee;color:#fff;font-size:17px}
   #maintBox b,#dmBox b{font-size:26px}
@@ -124,9 +123,6 @@ if(!window.MONEY){try{const _st=document.createElement('style');_st.textContent=
   @keyframes nfxI{from{opacity:.82}to{opacity:1}}
   @keyframes nfxR{to{background-position:200% 0}}
   body.lite .nfx{animation:none!important}
-  .socRow{display:flex;gap:16px;justify-content:center;align-items:center;margin:12px 0 4px}
-  .soc{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#10163a;border:1px solid #2f8bff66;box-shadow:0 0 14px #2f8bff44;text-decoration:none}
-  .soc:active{transform:scale(.94)}
   #admTabs{display:flex;gap:6px;flex-wrap:wrap}
   #admTabs button{flex:1 1 30%;padding:10px 4px;font-size:13px;border-radius:12px;border:1px solid #333;background:#15151f;color:#aaa}
   #admTabs button.on{background:#8fc3ff;color:#ffffff;border-color:#8fc3ff;font-weight:700}
@@ -466,10 +462,6 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
       <button class="card c3" id="mSolo"><b>🎯 SOLITARIO</b><small>1 vs 1 · Supervivencia</small></button>
       <button class="card c1" id="mTeam" style="background:linear-gradient(135deg,#e91e63,#ff6d00);box-shadow:0 0 26px #ff4d6d66"><b>👥 2 VS 2</b><small>En pareja · contra bots o personas</small></button>
       <button class="card c2" id="mBR"><b>🏆 BATTLE ROYALE</b><small>100 jugadores · tú solo o en dúos</small></button>
-      <div class="socRow" id="socRow">
-        <a class="soc" id="socTk" href="https://www.tiktok.com/@rexlylive" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="#fff" d="M16.5 3c.3 2.2 1.7 3.8 4 4v3.2c-1.5 0-2.9-.5-4-1.3v6.3c0 3.2-2.5 5.8-5.7 5.8S5.2 18.4 5.2 15.2s2.5-5.8 5.700-5.800c.3 0 .6 0 .9.1v3.300c-.3-.1-.6-.2-.9-.2-1.400 0-2.500 1.100-2.500 2.600s1.100 2.600 2.500 2.600 2.600-1.100 2.600-2.600V3h3.500z"/></svg></a>
-        <a class="soc" id="socDc" href="#" target="_blank" rel="noopener" aria-label="Discord" style="display:none"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M5 6.500C7 5 9 4.500 9.500 4.500l.5 1c.7-.1 1.300-.2 2-.2s1.300.1 2 .2l.5-1c.5 0 2.500.5 4.500 2 1.800 3 2.700 6.200 2.500 10-1.400 1-3 1.700-4.600 2l-1-1.600c.4-.1.8-.3 1.100-.5l-.3-.2c-2.200 1-4.600 1-6.800 0l-.3.2c.3.2.7.4 1.100.5l-1 1.600c-1.600-.3-3.200-1-4.600-2C2.300 12.700 3.200 9.500 5 6.500z"/><circle cx="9.200" cy="12.300" r="1.600" fill="#10163a"/><circle cx="14.800" cy="12.300" r="1.600" fill="#10163a"/></svg></a>
-      </div>
     </section>
 
 
@@ -558,7 +550,9 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
   }
   var ph=1,tm=[],done=false,gate=false,EN=cfg.lang==='en';
   function at(f,ms){tm.push(setTimeout(f,ms))}
-  function close(){if(done)return;done=true;humOff();sp.classList.add('out');setTimeout(function(){try{sp.remove()}catch(e){}},700)}
+  function close(){if(done)return;done=true;humOff();
+    try{var bl=document.createElement('div');bl.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:9995;background:transparent;touch-action:none';['pointerdown','pointerup','click','touchstart','touchend','mousedown','mouseup'].forEach(function(e){bl.addEventListener(e,function(ev){ev.preventDefault();ev.stopPropagation()},true)});document.body.appendChild(bl);setTimeout(function(){try{bl.remove()}catch(x){}},1100)}catch(e){}
+    sp.classList.add('out');setTimeout(function(){try{sp.remove()}catch(e){}},700)}
   function ready(){ph=3;TP.style.animation='spF .5s ease-out forwards,spP 1.4s ease-in-out .6s infinite'}
   function start2(){
     if(ph!==1)return;ph=2;R.classList.add('off');
@@ -710,6 +704,7 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
 <!-- REGISTRO -->
 <div class="sheet" id="reg" style="z-index:20">
   <div class="logo">NitroTap</div>
+  <div style="display:flex;gap:8px;width:300px;max-width:90vw"><button class="sm" id="regLangEs" style="flex:1;margin:0;padding:10px 6px">🇪🇸 Español</button><button class="sm" id="regLangEn" style="flex:1;margin:0;padding:10px 6px">🇺🇸 English</button></div>
   <h1 style="font-size:22px">Crea tu usuario</h1>
   <input id="regName" maxlength="14" placeholder="Nombre de usuario" autocomplete="off">
   <select id="regAge"><option value="">¿Cuántos años tienes?</option><option value="k">Menos de 14 años</option><option value="a">14 años o más</option></select>
@@ -828,10 +823,9 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
     <div class="admPane" id="admP_m" style="display:none">
       <div class="admCard">
         <label>📢 Anuncio para todos los jugadores</label>
-        <textarea id="admAnTxt" maxlength="200" rows="3" placeholder="Ej: ¡Sorteo en mi TikTok! Entra ya."></textarea>
+        <textarea id="admAnTxt" maxlength="200" rows="3" placeholder="Ej: ¡Nuevo evento este fin de semana!"></textarea>
         <label>⏱ Duración</label>
         <select id="admAnDur"><option value="1">1 hora</option><option value="6">6 horas</option><option value="24" selected>24 horas</option><option value="72">3 días</option><option value="0">Hasta que lo quite</option></select>
-        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="admAnTk" checked style="width:auto"> Botón «Ir al TikTok»</label>
         <button class="big gold" id="admAnGo">📢 PUBLICAR</button>
         <button class="big ghost" id="admAnDel">🧹 QUITAR ANUNCIO</button>
       </div>
@@ -1169,7 +1163,7 @@ function rollMonth(){                         // reseteo mensual: el día 1 se a
   const k=monthKey();
   if(stats.m.k!==k){if(stats.m.k)stats.hist.push(stats.m);stats.hist=stats.hist.slice(-6);stats.m=newMonth(k);saveAll()}
 }
-function saveAll(){LS.set('tb_friends',friends);LS.set('tb_pending',pending);LS.set('tb_reqs',reqs);LS.set('tb_fst',fst);LS.set('tb_stats',stats);LS.set('tb_cfg',cfg)}
+function saveAll(){LS.set('tb_friends',friends);LS.set('tb_pending',pending);LS.set('tb_reqs',reqs);LS.set('tb_fst',fst);LS.set('tb_stats',stats);LS.set('tb_cfg',cfg);try{lbSched()}catch(e){}}
 
 // ---------- COMÚN ----------
 let mode='menu',now=0,myName='',texts=[],ripples=[],nid=1,RSV=90,lastFrame=0;
@@ -1451,7 +1445,7 @@ el('enBack').onclick=backMenu;
     const t=el('admAnTxt').value.trim().slice(0,200),M=el('admAnMsg');
     if(!t)return M.textContent='❌ Escribe el anuncio.';if(!fbOK())return M.textContent='Sin conexión con Firebase.';
     const h=+el('admAnDur').value;
-    try{await fbDB.ref('ann').set({id:sN(),txt:t,tk:el('admAnTk').checked?1:0,until:h?sN()+h*3600e3:0});admLog('anuncio','',t.slice(0,80));M.textContent='✅ Anuncio publicado. Lo verán los jugadores conectados en unos segundos.'}catch(e){M.textContent=failTxt(e)}
+    try{await fbDB.ref('ann').set({id:sN(),txt:t,until:h?sN()+h*3600e3:0});admLog('anuncio','',t.slice(0,80));M.textContent='✅ Anuncio publicado. Lo verán los jugadores conectados en unos segundos.'}catch(e){M.textContent=failTxt(e)}
   };
   el('admAnDel').onclick=async()=>{const M=el('admAnMsg');if(!fbOK())return M.textContent='Sin conexión con Firebase.';try{await fbDB.ref('ann').remove();admLog('quitar anuncio','','');M.textContent='✅ Anuncio quitado.'}catch(e){M.textContent=failTxt(e)}};
   /* --- estadísticas --- */
@@ -1461,7 +1455,7 @@ el('enBack').onclick=backMenu;
     if(!fbOK()){O.textContent='Sin conexión con Firebase.';return}
     O.textContent='Cargando…';const day=el('admStDay').value||dayKey();let h='';
     try{const pr=await fbDB.ref('presence').once('value');_onl=[];pr.forEach(c=>{_onl.push(c.key)});
-      h+='<div class="admCard"><b>👥 Conectados ahora: '+_onl.length+'</b><br><small>'+esc(_onl.slice(0,80).join(', '))+(_onl.length>80?' …':'')+'</small></div>'}
+      h+='<div class="admCard"><b>👥 Conectados ahora: '+_onl.length+'</b><br><small>'+_onl.slice(0,80).map(n=>'<a href="#" data-pj="'+esc(n)+'" style="color:#7fb8ff;margin-right:8px">'+esc(n)+'</a>').join('')+(_onl.length>80?' …':'')+'</small><br><small style="opacity:.6">Toca un nombre para ver su ficha.</small></div>'}
     catch(e){h+='<div class="admCard">👥 No se pudo leer la presencia ('+esc((e&&e.code)||'error')+')</div>'}
     try{const gs=await fbDB.ref('games/'+day).once('value');const arr=[];gs.forEach(c=>{arr.push(c.val()||{})});arr.sort((a,b)=>(a.t||0)-(b.t||0));
       const by={};arr.forEach(x=>{by[x.m]=(by[x.m]||0)+1});
@@ -1469,6 +1463,7 @@ el('enBack').onclick=backMenu;
       h+=arr.slice(-100).reverse().map(x=>'<div class="stRow">🕒 '+(x.t?new Date(x.t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):'?')+' · <b>'+esc(x.m||'')+'</b> · '+esc((x.p||[]).join(' vs '))+' · 🏆 '+esc(x.w||'—')+'</div>').join('');
     }catch(e){h+='<div class="admCard">🎮 No se pudieron leer las partidas ('+esc((e&&e.code)||'error')+'). Falta la regla «games».</div>'}
     O.innerHTML=h;
+    O.querySelectorAll('[data-pj]').forEach(a=>a.onclick=ev=>{ev.preventDefault();el('admJUser').value=a.getAttribute('data-pj');document.querySelector('#admTabs button[data-t="j"]').click();el('admJGo').click()});
   }
   el('admStGo').onclick=loadStats;el('admStDay').onchange=loadStats;
   el('admStRaf').onclick=async()=>{
@@ -2472,8 +2467,22 @@ const RK_T=[['Bronce','🥉','#cd7f32'],['Plata','🥈','#cfd8dc'],['Oro','🥇'
 const RK_TOP=RK_T.length*3;                        // índice de «Gran Campeón»
 function rkName(d){d=Math.max(0,d|0);if(d>=RK_TOP)return {n:'Gran Campeón',e:'👑',c:'#ff1744'};const t=RK_T[Math.floor(d/3)];return {n:t[0]+' '+(3-d%3),e:t[1],c:t[2]}}
 function rkGet(cat){stats.rk=stats.rk||{};return stats.rk[cat]=stats.rk[cat]||{d:0,p:0,s:0}}
+/* Gran Campeón: 10 victorias seguidas de «escalón» (si pierdes, bajas uno) desbloquean las COPAS: empiezas con 100, +20 por victoria, −20 por derrota */
+function rkTopStep(r,res,info){
+  info.top=true;
+  if(r.u){const o=r.t||0;r.t=Math.max(0,o+(res==='w'?20*evX():-20));info.pts=true;info.gain=r.t-o}
+  else if(res==='w'){r.w=Math.min(10,(r.w||0)+1);if(r.w>=10){r.u=1;r.t=100;info.unlock=true;info.pts=true;info.gain=0}}
+  else if(res==='l'){r.w=Math.max(0,(r.w||0)-1)}
+  info.w=r.w|0;info.t=r.t|0;
+}
 function rkApplyPlace(cat,place){
-  const r=rkGet(cat),o={d:r.d,p:r.p,s:r.s},info={od:o.d,op:o.p,res:'n',gain:0,fire:false,place:place,tier:false};
+  const r=rkGet(cat),o={d:r.d,p:r.p,s:r.s},info={od:o.d,op:o.p,res:'n',gain:0,fire:false,place:place,tier:false,cat:cat};
+  if(r.d>=RK_TOP){
+    const res=place<=10?'w':place>40?'l':'n';
+    if(res!=='n'){r.s=res==='w'?r.s+1:0;rkTopStep(r,res,info)}
+    info.res=res;info.nd=r.d;info.np=r.p;info.streak=r.s;info.up=false;info.down=false;info.top=true;info.w=r.w|0;info.t=r.t|0;
+    saveAll();try{renderTop()}catch(e){}return info;
+  }
   if(place===1){r.d=Math.min(RK_TOP,r.d+3);info.tier=true;info.res='w';r.s++}
   else{
     r.s=0;
@@ -2486,7 +2495,12 @@ function rkApplyPlace(cat,place){
   saveAll();try{renderTop()}catch(e){}return info;
 }
 function rkApply(cat,res){
-  const r=rkGet(cat),o={d:r.d,p:r.p,s:r.s},info={od:o.d,op:o.p,res:res,gain:0,fire:false};
+  const r=rkGet(cat),o={d:r.d,p:r.p,s:r.s},info={od:o.d,op:o.p,res:res,gain:0,fire:false,cat:cat};
+  if(r.d>=RK_TOP&&(res==='w'||res==='l')){
+    r.s=res==='w'?r.s+1:0;rkTopStep(r,res,info);
+    info.fire=res==='w'&&r.s>=3;info.nd=r.d;info.np=r.p;info.streak=r.s;info.up=false;info.down=false;
+    saveAll();try{renderTop()}catch(e){}return info;
+  }
   if(res==='w'){
     r.s++;info.fire=r.s>=3;info.gain=(info.fire?2:1)*evX();r.p+=info.gain;
     while(r.p>=5&&r.d<RK_TOP){r.p-=5;r.d++}
@@ -2500,6 +2514,12 @@ function rkApply(cat,res){
 }
 function rkBox(d,p,info){
   const n=rkName(d);let pips='';
+  if(d>=RK_TOP&&info&&info.cat){
+    const r=rkGet(info.cat);let body;
+    if(r.u)body='<div class="pp" style="font-size:22px;font-weight:900;color:'+n.c+';text-shadow:0 0 10px '+n.c+'">🏆 '+(r.t|0)+'</div>';
+    else{let q='';for(let i=0;i<10;i++){q+='<i style="width:14px" class="'+(i<(r.w|0)?(info.res==='w'&&i===(r.w|0)-1?'on new':'on'):(info.res==='l'&&i===(r.w|0)?'gone':''))+'"></i>'}body='<div class="pp" style="gap:4px">'+q+'</div>'}
+    return '<div class="rkB'+(info.fire?' fire':'')+'" style="--c:'+n.c+'"><div class="nm" style="color:'+n.c+'">'+n.e+' '+n.n+'</div>'+body;
+  }
   for(let i=0;i<5;i++){
     let c='';if(i<p)c='on';
     if(info&&!info.down&&!info.up&&info.gain>0&&i>=info.op&&i<p)c='on new';
@@ -2512,6 +2532,16 @@ function rkBox(d,p,info){
 function rkShow(info){
   const b=el('endRk');if(!b)return;
   if(!info){b.innerHTML='';return}
+  if(info.top){
+    let ch;
+    if(info.unlock)ch='🏆 ¡COPAS DESBLOQUEADAS! Empiezas con 100';
+    else if(info.pts)ch=(info.gain>=0?'+':'−')+Math.abs(info.gain)+' 🏆 · Total: '+info.t+' copas';
+    else if(info.res==='w')ch='✅ Victoria · '+info.w+'/10 para desbloquear las copas';
+    else if(info.res==='l')ch='❌ Derrota · bajas un escalón: '+info.w+'/10';
+    else ch='Sin cambios';
+    if(info.fire)ch='🔥 ¡EN LLAMAS! racha de '+info.streak+' · '+ch;
+    b.innerHTML=rkBox(info.nd,info.np,info)+'<div class="ch">'+ch+'</div></div>';return;
+  }
   let ch=info.place?('Puesto #'+info.place+' · '+(info.tier?'¡TOP 1! Subes un rango entero':(info.gain>0?'+'+info.gain+' palito'+(info.gain>1?'s':''):(info.gain<0?'−1 palito':'Sin cambios')))):info.res==='n'?'Sin cambios':info.res==='w'?('+'+info.gain+' palito'+(info.gain>1?'s':'')):'−1 palito';
   if(info.up&&!info.place)ch='⬆️ ¡SUBES DE DIVISIÓN! '+ch;
   else if(info.up)ch='⬆️ '+ch;
@@ -2528,7 +2558,7 @@ let rkInfoNow=null;
 function rankLine(cat){
   if(!profile)return '';
   const rows=rkRows(cat,'m'),pos=rows.findIndex(r=>r.me)+1;
-  return 'Puesto #'+pos+' de '+rows.length+(friends.length?' entre tus amigos':' (añade amigos para comparar)')+' este mes · el puesto mundial llegará con el servidor';
+  return 'Puesto #'+pos+' de '+rows.length+(friends.length?' entre tus amigos':' (añade amigos para comparar)')+' este mes';
 }
 function chips(id,items,cur,fn){
   const box=el(id);box.innerHTML='';
@@ -2564,19 +2594,65 @@ el('rkCountrySave').onclick=()=>{
   profile.country=v;LS.set('tb_profile',profile);renderCountryBox();renderRank();
 };
 function countryName(c){const f=COUNTRIES.find(x=>x[0]===c);return f?f[1]:''}
+
+/* ---- progreso en la nube + ranking por país y mundial ---- */
+var lbReady=false,lbT=0,lbLast='';
+const LB={recs:null,key:'',busy:false,err:'',t:0};
+function actOf(x){try{if(!x)return 0;let a=(x.gp|0)+(x.duelW|0)+(x.duelL|0)+(x.t2W|0)+(x.t2L|0)+(x.brW|0)+(x.brL|0)+(x.brWins|0)+(x.solo|0)+(x.casW|0)+(x.casL|0);const rk0=x.rk||{};Object.keys(rk0).forEach(k=>{const r=rk0[k]||{};a+=(r.d|0)*10+(r.p|0)+(r.w|0)+((r.t|0)/20|0)});return a}catch(e){return 0}}
+function lbJson(){try{let j=JSON.stringify(stats,(k,v)=>k==='hist'?undefined:v);return j.length>7000?'':j}catch(e){return ''}}
+function lbPush(){
+  if(!lbReady||!(fbMode==='fb'&&fbDB&&fbMe&&profile))return;
+  const j=lbJson();if(!j||j===lbLast)return;lbLast=j;
+  try{fbDB.ref('lb/'+fbMe).set({n:profile.name,c:profile.country||'',u:firebase.database.ServerValue.TIMESTAMP,a:actOf(stats),s:j}).catch(()=>{})}catch(e){}
+}
+function lbSched(){clearTimeout(lbT);lbT=setTimeout(lbPush,2500)}
+var lbSyncT=setInterval(async()=>{
+  if(!(fbMode==='fb'&&fbDB&&fbMe&&profile))return;clearInterval(lbSyncT);
+  try{
+    const v=(await fbDB.ref('lb/'+fbMe).once('value')).val();
+    if(v&&v.s){let c=null;try{c=JSON.parse(v.s)}catch(e){}
+      if(c&&actOf(c)>actOf(stats)){c.hist=stats.hist||c.hist||[];stats=Object.assign({solo:0,brWins:0,brBest:0,duelW:0,duelL:0},c);LS.set('tb_stats',stats);try{renderAll()}catch(e){}try{renderTop()}catch(e){}toast('☁️ Progreso recuperado de tu cuenta',3200)}}
+  }catch(e){}
+  lbReady=true;lbLast='';lbPush();
+},2000);
+function lbLoad(){
+  const k=rk.scope+'|'+(profile.country||'');
+  if(LB.busy||(LB.key===k&&Date.now()-LB.t<45000))return;
+  LB.busy=true;LB.key=k;LB.err='';
+  const ref=rk.scope==='pais'?fbDB.ref('lb').orderByChild('c').equalTo(profile.country||'?').limitToFirst(150):fbDB.ref('lb').orderByChild('u').limitToLast(150);
+  ref.once('value').then(sn=>{const a=[];sn.forEach(c=>{const v=c.val();if(v&&v.s){try{a.push({n:v.n||c.key,s:JSON.parse(v.s)})}catch(e){}}});LB.recs=a;LB.t=Date.now();LB.busy=false;renderRank()}).catch(e=>{LB.err=(e&&e.code)||'error';LB.recs=null;LB.t=Date.now();LB.busy=false;renderRank()});
+}
 function renderRank(){
   if(!profile)return;
   rollMonth();
   chips('rkCat',[['solo','🎯 Solitario'],['br','🏆 Batt. Royale (ranked)'],['duel','⚔️ 1 vs 1 (ranked)']],rk.cat,v=>{rk.cat=v});
   chips('rkPer',[['m','📅 Este mes'],['all','♾️ Siempre']],rk.per,v=>{rk.per=v});
   chips('rkScope',[['amigos','👥 Amigos'],['pais','🏳️ Mi país'],['mundo','🌍 Mundial']],rk.scope,v=>{rk.scope=v});
-  const locked=rk.scope!=='amigos',rows=rkRows(rk.cat,rk.per);
-  el('rkList').style.display=locked?'none':'table';
-  el('rkLock').style.display=locked?'block':'none';
-  if(locked){
+  const locked=false,rows0=rkRows(rk.cat,rk.per);let rows=rows0;
+  el('rkList').style.display='table';el('rkLock').style.display='none';
+  if(rk.scope!=='amigos'){
+    const L=el('rkLock'),pn=countryName(profile.country);
+    const key=rk.scope+'|'+(profile.country||'');
+    if(rk.scope==='pais'&&!profile.country){el('rkList').style.display='none';L.style.display='block';L.textContent='Elige tu país abajo para ver el ranking de tu país.'}
+    else if(!(fbMode==='fb'&&fbDB)){el('rkList').style.display='none';L.style.display='block';L.textContent='Necesitas conexión con el servidor para ver este ranking.'}
+    else{
+      lbLoad();
+      if(LB.key===key&&LB.err){el('rkList').style.display='none';L.style.display='block';L.textContent='No se pudo cargar el ranking ('+LB.err+'). Inténtalo más tarde.'}
+      else if(LB.key!==key||!LB.recs){el('rkList').style.display='none';L.style.display='block';L.textContent='⏳ Cargando ranking…'}
+      else{
+        const me=slug(profile.name);
+        rows=LB.recs.filter(r=>slug(r.n)!==me).map(r=>({n:r.n,st:statOf(r.s,rk.cat,rk.per)}));
+        rows.push({n:profile.name,me:true,st:statOf(stats,rk.cat,rk.per)});
+        rows=rows.filter(r=>r.st.v>0||r.me).sort((a,b)=>b.st.v-a.st.v||(a.me?-1:(b.me?1:0))).slice(0,50);
+        L.style.display='block';L.textContent=(rk.scope==='pais'?'🏳️ Ranking de '+(pn||'tu país'):'🌍 Ranking mundial')+' · top '+rows.length+' (jugadores activos)';
+      }
+    }
+  }
+  if(false){
     const pn=countryName(profile.country);
     el('rkLock').innerHTML='🔒 El ranking '+(rk.scope==='pais'?('de '+(pn||'tu país')):'mundial')+' necesita el servidor propio y se activará más adelante. Tu país '+(pn?('('+esc(pn)+') ya queda guardado'):'(elígelo abajo) quedará guardado')+' para ese día. Mientras tanto compite con tus amigos.';
-  }else{
+  }
+  if(el('rkList').style.display!=='none'){
     el('rkList').innerHTML='<tr><th>#</th><th>Jugador</th><th class="n">'+(rk.cat==='solo'?'Récord':(rk.cat==='br'?'Victorias':'Resultado'))+'</th></tr>'+rows.map((r,i)=>'<tr class="'+(r.me?'me':'')+'"><td>'+(i+1)+'</td><td>'+esc(r.n)+'</td><td class="n">'+r.st.t+'</td></tr>').join('');
   }
   const mm=stats.m;
@@ -4752,7 +4828,8 @@ Object.assign(EN_DICT,{
 "Tu rango":"Your rank","Toca para jugar":"Tap to play","Rango general":"Overall rank","Tu racha":"Your streak"
 });
 Object.assign(EN_DICT,{"⚔️ 1v1 contra mi compañero":"⚔️ 1v1 against my teammate","🎨 Nombre":"🎨 Name","🔎 Jugador":"🔎 Player"});
-Object.assign(EN_DICT,{"🎵 Ir al TikTok":"🎵 Go to TikTok","🔧 Mantenimiento":"🔧 Maintenance","Vuelve en un rato":"Come back in a bit","⚡ ¡PUNTOS DE RANGO DOBLES!":"⚡ DOUBLE RANK POINTS!","📩 Mensaje de un administrador":"📩 Message from an admin","Estamos actualizando NitroTap.":"We are updating NitroTap.","❓ Ayuda":"❓ Help"});
+Object.assign(EN_DICT,{"🔧 Mantenimiento":"🔧 Maintenance","Vuelve en un rato":"Come back in a bit","⚡ ¡PUNTOS DE RANGO DOBLES!":"⚡ DOUBLE RANK POINTS!","📩 Mensaje de un administrador":"📩 Message from an admin","Estamos actualizando NitroTap.":"We are updating NitroTap.","❓ Ayuda":"❓ Help"});
+Object.assign(EN_DICT,{"🇪🇸 Español":"🇪🇸 Español","🇺🇸 English":"🇺🇸 English","🇬🇧 English":"🇬🇧 English"});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
 const _trc={};let _trn=0;
 function tr(s){
@@ -4803,9 +4880,9 @@ function tr(s){
 })();
 
 (function(){
-  function mark(){el('langEs').style.outline=cfg.lang==='en'?'none':'2px solid #2f8bff';el('langEn').style.outline=cfg.lang==='en'?'2px solid #2f8bff':'none'}
+  function mark(){const en=cfg.lang==='en';['langEs','regLangEs'].forEach(i=>{el(i).style.outline=en?'none':'2px solid #2f8bff'});['langEn','regLangEn'].forEach(i=>{el(i).style.outline=en?'2px solid #2f8bff':'none'})}
   function set(l){cfg.lang=l;saveAll();applyLang();mark();try{renderAll()}catch(e){}}
-  el('langEs').onclick=()=>set('es');el('langEn').onclick=()=>set('en');mark();
+  el('langEs').onclick=el('regLangEs').onclick=()=>set('es');el('langEn').onclick=el('regLangEn').onclick=()=>set('en');mark();
 })();
 el('hBack').onclick=backMenu;
 el('hTuto').onclick=openTuto;
@@ -5087,8 +5164,6 @@ function rndAgain(){party.rm=false;party.rmO=false;party.done=false;if(party.the
 el('tmRnd').onclick=()=>{if(needNet())return;tRk=false;RND.online=false;rndSearch()};
 renderSocial();
 
-const SOC_DISCORD='';   /* enlace de invitación de Discord (vacío = botón oculto) */
-try{if(SOC_DISCORD){const d=document.getElementById('socDc');d.href=SOC_DISCORD;d.style.display='flex'}}catch(e){}
 const BDG={};   /* insignias puestas por el admin: usuario(minúsculas) → emoji */
 const NFX={};   /* efectos de nombre puestos por el admin: usuario(minúsculas) → fire|ice|navy|gold|green|pink|purple|rainbow|c:#rrggbb */
 /* ---- nombres de admin: arcoíris + efecto "hacker" (DOM y canvas) ---- */
@@ -5228,7 +5303,7 @@ function isMuted(){return MUTE_UNTIL>sNow()}
 (function(){
   let ANN=null,MNT=null;
   const mk=(t,id,h)=>{const d=document.createElement(t);d.id=id;d.innerHTML=h;document.body.appendChild(d);return d};
-  const bar=mk('div','annBar','<div class="annT"></div><a class="annL" target="_blank" rel="noopener" href="https://www.tiktok.com/@rexlylive">🎵 Ir al TikTok</a><button class="annX" aria-label="Cerrar">✕</button>');
+  const bar=mk('div','annBar','<div class="annT"></div><button class="annX" aria-label="Cerrar">✕</button>');
   const mnt=mk('div','maintBox','<b>🔧 Mantenimiento</b><div id="maintTx"></div><div style="font-size:13px;opacity:.7">Vuelve en un rato</div>');
   const dm=mk('div','dmBox','<b id="dmFrom">📩 Mensaje de un administrador</b><div id="dmTx"></div><button class="big" id="dmOk" style="max-width:260px">OK</button>');
   const chip=mk('div','evtChip','⚡ ¡PUNTOS DE RANGO DOBLES!');
@@ -5241,7 +5316,7 @@ function isMuted(){return MUTE_UNTIL>sNow()}
       mnt.style.display=mOn?'flex':'none';if(mOn)el('maintTx').textContent=(MNT.msg||'Estamos actualizando NitroTap.').slice(0,120);
       const act=ANN&&ANN.txt&&(!ANN.until||ANN.until>sNow())&&L('tb_annx')!==String(ANN.id);
       let inMenu=false;try{inMenu=curAct()==='menu'&&el('pgPlay').offsetParent!==null&&![...document.querySelectorAll('.sheet')].some(x=>x.style.display==='flex'||getComputedStyle(x).display==='flex')}catch(e){}
-      if(act&&inMenu&&!mOn){bar.style.display='flex';bar.querySelector('.annT').textContent=String(ANN.txt).slice(0,200);bar.querySelector('.annL').style.display=ANN.tk?'':'none'}else bar.style.display='none';
+      if(act&&inMenu&&!mOn){bar.style.display='flex';bar.querySelector('.annT').textContent=String(ANN.txt).slice(0,200)}else bar.style.display='none';
       chip.style.display=(evX()===2&&inMenu&&!mOn)?'block':'none';
     }catch(e){}
   }
@@ -5415,8 +5490,8 @@ function rkHubRender(){
   const L=[['duel','⚔️ 1 vs 1','s1Ranked'],['t2','🤝 2 vs 2','tmT2RK'],['br','🏆 Battle Royale','brOnR'],['brd','👥 BR dúos','tmDuoHK']];
   el('rkHub').innerHTML=L.map(([k,t,btn],i)=>{
     const r=rkGet(k),n=rkName(r.d),top=r.d>=RK_TOP,nx=top?null:rkName(r.d+1);
-    const pips=[0,1,2,3,4].map(j=>'<i class="'+(j<r.p||(top&&r.p>0)?'on':'')+'"></i>').join('');
-    const left=top?'¡Has llegado a lo más alto!':'Siguiente: '+nx.n+' · faltan '+(5-r.p)+(5-r.p===1?' victoria':' victorias');
+    const pips=top?(r.u?'<span style="font-weight:900;font-size:15px">🏆 '+(r.t|0)+'</span>':[0,1,2,3,4,5,6,7,8,9].map(j=>'<i style="width:9px" class="'+(j<(r.w|0)?'on':'')+'"></i>').join('')):[0,1,2,3,4].map(j=>'<i class="'+(j<r.p?'on':'')+'"></i>').join('');
+    const left=top?(r.u?'🏆 '+(r.t|0)+' copas · victoria +20 · derrota −20':'Gran Campeón · '+(r.w|0)+'/10 victorias para desbloquear las copas'):'Siguiente: '+nx.n+' · faltan '+(5-r.p)+(5-r.p===1?' victoria':' victorias');
     return '<div class="rkH'+(i===0?' main':'')+'" style="--c:'+n.c+'"><img alt="" src="'+rkImg(r.d)+'"><div class="mid"><div class="t">'+t+(r.s>=3?' · 🔥 racha '+r.s:'')+'</div><div class="n">'+n.n+'</div><div class="pp">'+pips+'</div><div class="nx">'+left+'</div></div><button data-b="'+btn+'">JUGAR ▶</button></div>';
   }).join('');
 }
@@ -5573,7 +5648,7 @@ function mcUpdate(){
     try{
       const cat=MC[id][0],r=rkGet(cat),n=rkName(r.d),top=r.d>=RK_TOP;let pips='';
       for(let i=0;i<5;i++)pips+='<i'+(top||i<r.p?' class="on"':'')+'></i>';
-      const html='<img alt="" src="'+rkImg(r.d)+'"><div style="color:'+n.c+'"><div class="mcN" style="color:#fff">'+esc(profile.name)+'</div><div class="mcR">'+n.n+' · '+MC[id][1]+'</div><div class="mcP">'+pips+'</div></div>';
+      const html='<img alt="" src="'+rkImg(r.d)+'"><div style="color:'+n.c+'"><div class="mcN" style="color:#fff">'+esc(profile.name)+'</div><div class="mcR">'+n.n+(top&&r.u?' · 🏆 '+(r.t|0):'')+' · '+MC[id][1]+'</div><div class="mcP">'+pips+'</div></div>';
       if(c.__h!==html){c.__h=html;c.innerHTML=html}
     }catch(e){}
   });
