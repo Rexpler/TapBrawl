@@ -108,8 +108,9 @@ if(!window.MONEY){try{const _st=document.createElement('style');_st.textContent=
   #annBar{position:fixed;left:10px;right:10px;top:max(62px,calc(env(safe-area-inset-top,0px) + 54px));z-index:60;display:none;gap:8px;align-items:center;flex-wrap:wrap;padding:11px 12px;border-radius:14px;background:linear-gradient(135deg,#1a2a6c,#b21f1f);border:1px solid #ffd54a;box-shadow:0 6px 24px #000a;color:#fff;font-size:14px;font-weight:700}
   #annBar .annT{flex:1 1 100%;word-break:break-word;padding-right:26px}
   #annBar .annX{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:14px;padding:0}
-  #maintBox,#dmBox{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;background:#05060dee;color:#fff;font-size:17px}
-  #maintBox b,#dmBox b{font-size:26px}
+  #maintBox,#dmBox,#updBox{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;background:#05060dee;color:#fff;font-size:17px}
+  #maintBox b,#dmBox b,#updBox b{font-size:26px}
+  .hotRep{display:inline-block;background:#c62828;color:#fff;border-radius:8px;padding:1px 7px;font-size:12px;font-weight:800;margin-left:6px}
   #evtChip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;display:none;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#ffd54a,#ff8a00);color:#1a1100;font-weight:900;font-size:12px;white-space:nowrap;box-shadow:0 0 16px #ffb300aa}
   .nfx-fire{color:#ff9a2e;text-shadow:0 0 5px #ff5a00,0 -2px 12px #ff3d00;animation:nfxF 1s ease-in-out infinite alternate}
   .nfx-ice{color:#bff3ff;text-shadow:0 0 6px #7fe3ff,0 0 14px #3cc8ff;animation:nfxI 2.2s ease-in-out infinite alternate}
@@ -773,6 +774,11 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
         <label>⭐ Premium</label>
         <div class="admRow"><button class="big gold" id="admPrem">DAR</button><button class="big ghost" id="admNoPrem">QUITAR</button></div>
       </div>
+      <div class="admCard">
+        <label>🚫 Baneados y silenciados</label>
+        <button class="big ghost" id="admBlGo">📋 VER LISTA</button>
+        <div id="admBlOut" style="font-size:13px;line-height:1.5;word-break:break-word"></div>
+      </div>
       <p id="admMsg"></p>
       <p class="admNote">🛡 Los administradores no se pueden banear. El jugador tiene que existir (haber abierto el juego). Los cambios se aplican aunque no esté conectado.</p>
     </div>
@@ -849,6 +855,19 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
         <label>⚡ Evento de puntos de rango dobles</label>
         <select id="admEvDur"><option value="2">2 horas</option><option value="6">6 horas</option><option value="24">24 horas</option><option value="48">48 horas</option></select>
         <div class="admRow"><button class="big gold" id="admEvOn">⚡ ACTIVAR</button><button class="big ghost" id="admEvOff">QUITAR</button></div>
+      </div>
+      <div class="admCard">
+        <label>⬆️ Forzar actualización <small>(solo se aplica a quien ya tenga la V146 o posterior)</small></label>
+        <div id="admBuild" style="font-size:13px"></div>
+        <div class="admRow"><input id="admMinW" type="number" min="0" placeholder="Web / iPhone" style="flex:1"><input id="admMinA" type="number" min="0" placeholder="App Android" style="flex:1"></div>
+        <div class="admRow"><button class="big gold" id="admMinOn">⬆️ EXIGIR</button><button class="big ghost" id="admMinOff">QUITAR</button></div>
+        <small style="opacity:.7">Pon el número de versión (ej. 146). Quien tenga una menor verá «Actualiza» y no podrá jugar. Para Android, espera a que Google publique la nueva versión antes de exigirla. Tú nunca te bloqueas.</small>
+      </div>
+      <div class="admCard">
+        <label>🏁 Temporada</label>
+        <div id="admSeaInfo" style="font-size:14px"></div>
+        <button class="big" id="admSeaGo" style="background:#6a1b9a">🏁 CERRAR TEMPORADA</button>
+        <small style="opacity:.7">Guarda el top 10, da 🏆 a esos 10 (si no tienen ya insignia) y empieza la siguiente. Nadie pierde su división ni sus estadísticas: solo las copas por encima de 100 bajan a 100.</small>
       </div>
       <p id="admSrvMsg"></p><div id="admSrvSt" style="font-size:14px;line-height:1.6"></div>
     </div>
@@ -1148,7 +1167,7 @@ const LS={
 };
 let profile=LS.get('tb_profile',null);
 let friends=LS.get('tb_friends',[]),pending=LS.get('tb_pending',[]),reqs=LS.get('tb_reqs',[]),fst=LS.get('tb_fst',{});
-let stats=LS.get('tb_stats',{solo:0,brWins:0,brBest:0,duelW:0,duelL:0});
+let stats=LS.get('tb_stats',null)||LS.get('tb_stats_bak',null)||{solo:0,brWins:0,brBest:0,duelW:0,duelL:0};   /* si el principal falla, se usa la copia */
 try{if(stats.rk&&!stats.rkV){Object.keys(stats.rk).forEach(k=>{if(stats.rk[k]&&stats.rk[k].d>=18)stats.rk[k].d=21});stats.rkV=2;LS.set('tb_stats',stats)}}catch(e){}   /* con Élite, «Gran Campeón» pasó de 18 a 21 */
 let cfg=LS.get('tb_cfg',{circ:'rex',bg:'black',thm:2});
 if(!cfg.thm||cfg.thm<2){cfg.circ='rex';cfg.thm=2;try{LS.set('tb_cfg',cfg)}catch(e){}}
@@ -1163,7 +1182,7 @@ function rollMonth(){                         // reseteo mensual: el día 1 se a
   const k=monthKey();
   if(stats.m.k!==k){if(stats.m.k)stats.hist.push(stats.m);stats.hist=stats.hist.slice(-6);stats.m=newMonth(k);saveAll()}
 }
-function saveAll(){LS.set('tb_friends',friends);LS.set('tb_pending',pending);LS.set('tb_reqs',reqs);LS.set('tb_fst',fst);LS.set('tb_stats',stats);LS.set('tb_cfg',cfg);try{lbSched()}catch(e){}}
+function saveAll(){LS.set('tb_friends',friends);LS.set('tb_pending',pending);LS.set('tb_reqs',reqs);LS.set('tb_fst',fst);LS.set('tb_stats',stats);try{LS.set('tb_stats_bak',stats)}catch(e){}LS.set('tb_cfg',cfg);try{lbSched()}catch(e){}}
 
 // ---------- COMÚN ----------
 let mode='menu',now=0,myName='',texts=[],ripples=[],nid=1,RSV=90,lastFrame=0;
@@ -1383,7 +1402,7 @@ el('enBack').onclick=backMenu;
     O.textContent='Buscando…';
     try{
       const k=slug(u);
-      const [pr,fl,nm]=await Promise.all([fbDB.ref('presence/'+k).once('value'),fbDB.ref('flags/'+k).once('value').catch(()=>null),fbDB.ref('names/'+k).once('value')]);
+      const [pr,fl,nm,sn]=await Promise.all([fbDB.ref('presence/'+k).once('value'),fbDB.ref('flags/'+k).once('value').catch(()=>null),fbDB.ref('names/'+k).once('value'),fbDB.ref('seen/'+k).once('value').catch(()=>null)]);
       if(!pr.exists()&&!nm.exists()){
         let sug=[];try{const q=await fbDB.ref('names').orderByKey().startAt(k).endAt(k+'\uf8ff').limitToFirst(8).once('value');q.forEach(c=>{sug.push(c.key)})}catch(e){}
         O.innerHTML='🔎 No existe «'+esc(u)+'».'+(sug.length?'<br>¿Será alguno de estos? '+sug.map(n=>'<a href="#" data-sg="'+esc(n)+'" style="color:#7fb8ff;margin-right:8px">'+esc(n)+'</a>').join(''):'');
@@ -1396,6 +1415,9 @@ el('enBack').onclick=backMenu;
         const keys=Object.keys(s).filter(x=>['sid','hm','act'].indexOf(x)<0&&(typeof s[x]==='number'||typeof s[x]==='string')).slice(0,14);
         if(keys.length)h+='<br><small>'+keys.map(x=>esc(x)+': '+esc(String(s[x]))).join(' · ')+'</small>';
       }else h+='<br>⚫ Desconectado';
+      {const sv=sn&&sn.val();
+       if(sv&&sv.t)h+='<br>🕒 Última conexión: <b>'+new Date(sv.t).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})+'</b> ('+agoTxt(sv.t)+')'+(sv.c?' · 🌍 '+esc(sv.c):'')+(sv.v?' · v'+esc(sv.v):'')+(sv.f?'<br>📅 Primera vez: '+new Date(sv.f).toLocaleDateString('es-ES'):'');
+       else h+='<br>🕒 Última conexión: <small>sin dato todavía (se guarda desde la V146, cuando vuelva a entrar)</small>'}
       const f=fl&&fl.val();
       if(f){
         h+='<br>'+(f.ban===true&&(!f.until||f.until>Date.now())?'🚫 Baneado'+(f.until?' hasta '+new Date(f.until).toLocaleString('es-ES'):' (permanente)')+(f.why?' · '+esc(f.why):''):'✅ Sin baneo')+(f.prem?' · ⭐ Premium':'');
@@ -1408,6 +1430,7 @@ el('enBack').onclick=backMenu;
       try{el('admJNote').value=(await fbDB.ref('notes/'+k).once('value')).val()||''}catch(e){}
     }catch(e){O.textContent='❌ No se pudo consultar ('+((e&&e.code)||'error')+').'}
   };
+  function agoTxt(t){const m=Math.max(0,Math.round((sN()-t)/60000));return m<2?'ahora mismo':m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' días'}
   /* --- utilidades de operaciones --- */
   function dayKey(d){try{return (d||new Date()).toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'})}catch(e){return new Date().toISOString().slice(0,10)}}
   window.dayKey=dayKey;
@@ -1462,6 +1485,17 @@ el('enBack').onclick=backMenu;
       h+='<div class="admCard"><b>🎮 Partidas del '+esc(day)+': '+arr.length+'</b><br><small>'+(Object.keys(by).map(k=>esc(k)+': '+by[k]).join(' · ')||'ninguna todavía')+'</small></div>';
       h+=arr.slice(-100).reverse().map(x=>'<div class="stRow">🕒 '+(x.t?new Date(x.t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):'?')+' · <b>'+esc(x.m||'')+'</b> · '+esc((x.p||[]).join(' vs '))+' · 🏆 '+esc(x.w||'—')+'</div>').join('');
     }catch(e){h+='<div class="admCard">🎮 No se pudieron leer las partidas ('+esc((e&&e.code)||'error')+'). Falta la regla «games».</div>'}
+    try{const since=sN()-7*86400e3;const sn=await fbDB.ref('seen').orderByChild('t').startAt(since).once('value');const a=[];sn.forEach(c=>{const v=c.val()||{};a.push({k:c.key,n:v.n||c.key,t:+v.t||0,f:+v.f||0,c:v.c||'?'})});a.sort((x,y)=>y.t-x.t);
+      const dk=t=>dayKey(new Date(t));const today=day;
+      const act=a.filter(x=>dk(x.t)===today),nw=a.filter(x=>x.f&&dk(x.f)===today),ret=act.filter(x=>!x.f||dk(x.f)<today);
+      const byD={};a.forEach(x=>{if(x.f){const d=dk(x.f);byD[d]=(byD[d]||0)+1}});
+      const byC={};a.forEach(x=>{byC[x.c]=(byC[x.c]||0)+1});
+      h+='<div class="admCard"><b>📈 Jugadores (según última conexión)</b><br>Vistos el '+esc(today)+': <b>'+act.length+'</b> · 🆕 nuevos: <b>'+nw.length+'</b> · 🔁 que vuelven: <b>'+ret.length+'</b><br>Activos en los últimos 7 días: <b>'+a.length+'</b>'
+       +'<br><small>🆕 Nuevos por día: '+(Object.keys(byD).sort().reverse().map(d=>esc(d.slice(5))+': '+byD[d]).join(' · ')||'—')+'</small>'
+       +'<br><small>🌍 Países (7 días): '+(Object.keys(byC).sort((x,y)=>byC[y]-byC[x]).map(c=>esc(c)+' '+byC[c]).join(' · ')||'—')+'</small>'
+       +'<br><small style="opacity:.6">Solo cuenta a quien ha entrado desde la V146.</small></div>';
+      h+='<div class="admCard"><b>🕒 Últimas conexiones</b>'+a.slice(0,40).map(x=>'<div class="stRow"><a href="#" data-pj="'+esc(x.k)+'" style="color:#7fb8ff"><b>'+esc(x.n)+'</b></a> · '+new Date(x.t).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+agoTxt(x.t)+' · '+esc(x.c)+'</div>').join('')+(a.length?'':'<br><small>Nadie todavía.</small>')+'</div>'}
+    catch(e){h+='<div class="admCard">📈 No se pudo leer «seen» ('+esc((e&&e.code)||'error')+'). Falta la regla nueva en Firebase.</div>'}
     O.innerHTML=h;
     O.querySelectorAll('[data-pj]').forEach(a=>a.onclick=ev=>{ev.preventDefault();el('admJUser').value=a.getAttribute('data-pj');document.querySelector('#admTabs button[data-t="j"]').click();el('admJGo').click()});
   }
@@ -1471,16 +1505,52 @@ el('enBack').onclick=backMenu;
     const c=_onl.filter(n=>!isAdm(n));const O=el('admStRafOut');
     O.textContent=c.length?'🎁 Ganador: '+c[Math.floor(Math.random()*c.length)]+'  (de '+c.length+' conectados)':'No hay jugadores conectados.';
   };
+  /* --- lista de baneados y silenciados --- */
+  async function loadBans(){
+    const O=el('admBlOut');if(!fbOK()){O.textContent='Sin conexión con Firebase.';return}
+    O.textContent='Cargando…';
+    try{const sn=await fbDB.ref('flags').once('value');const a=[];const now=Date.now();
+      sn.forEach(c=>{const f=c.val()||{};const ban=f.ban===true&&(!f.until||f.until>now),mu=f.mute&&f.mute>now;if(ban||mu)a.push({k:c.key,f,ban,mu})});
+      a.sort((x,y)=>(y.f.bts||0)-(x.f.bts||0));
+      O.innerHTML=a.length?a.map(x=>'<div class="stRow"><a href="#" data-pj="'+esc(x.k)+'" style="color:#7fb8ff"><b>'+esc(x.k)+'</b></a> '+(x.ban?'🚫 '+(x.f.until?'hasta '+new Date(x.f.until).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'permanente'):'')+(x.mu?' 🔇 hasta '+new Date(x.f.mute).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'')+(x.f.why?'<br><small>'+esc(x.f.why)+'</small>':'')+(x.f.by?' <small style="opacity:.6">· por '+esc(x.f.by)+'</small>':'')+'<br>'+(x.ban?'<button class="sm" data-ub="'+esc(x.k)+'">✅ Quitar baneo</button>':'')+(x.mu?' <button class="sm" data-um="'+esc(x.k)+'">🔊 Quitar silencio</button>':'')+'</div>').join(''):'No hay nadie baneado ni silenciado ahora mismo.';
+      O.querySelectorAll('[data-pj]').forEach(a=>a.onclick=ev=>{ev.preventDefault();el('admJUser').value=a.getAttribute('data-pj');document.querySelector('#admTabs button[data-t="j"]').click();el('admJGo').click()});
+      O.querySelectorAll('[data-ub]').forEach(b=>b.onclick=async()=>{const k=b.getAttribute('data-ub');try{await fbDB.ref('flags/'+k).update({ban:false,why:'',until:0});admLog('quitar baneo',k,'desde la lista');toast('✅ Baneo quitado a '+k,2500);loadBans()}catch(e){toast(failTxt(e),3000)}});
+      O.querySelectorAll('[data-um]').forEach(b=>b.onclick=async()=>{const k=b.getAttribute('data-um');try{await fbDB.ref('flags/'+k).update({mute:0});admLog('quitar silencio',k,'desde la lista');toast('🔊 Silencio quitado a '+k,2500);loadBans()}catch(e){toast(failTxt(e),3000)}})}
+    catch(e){O.textContent='No se pudo leer ('+((e&&e.code)||'error')+'). Falta la regla de lectura de «flags» para admin.'}
+  }
+  el('admBlGo').onclick=loadBans;
   /* --- servidor: mantenimiento y evento --- */
   async function loadSrv(){
     const O=el('admSrvSt');if(!fbOK()){O.textContent='Sin conexión con Firebase.';return}
     try{const [m,e]=await Promise.all([fbDB.ref('maint').once('value'),fbDB.ref('evt').once('value')]);const mv=m.val(),ev=e.val();
-      O.innerHTML='🔧 Mantenimiento: <b>'+(mv&&mv.on?'ACTIVO':'apagado')+'</b><br>⚡ Puntos dobles: <b>'+(ev&&ev.x2&&(!ev.until||ev.until>sN())?'ACTIVO hasta '+(ev.until?new Date(ev.until).toLocaleString('es-ES'):'que lo quites'):'apagado')+'</b>'}
+      O.innerHTML='🔧 Mantenimiento: <b>'+(mv&&mv.on?'ACTIVO':'apagado')+'</b><br>⚡ Puntos dobles: <b>'+(ev&&ev.x2&&(!ev.until||ev.until>sN())?'ACTIVO hasta '+(ev.until?new Date(ev.until).toLocaleString('es-ES'):'que lo quites'):'apagado')+'</b>';
+      try{const [mn,se]=await Promise.all([fbDB.ref('minv').once('value'),fbDB.ref('season').once('value')]);const m=mn.val()||{},sv=se.val()||{};
+        el('admBuild').innerHTML='Esta versión: <b>'+window.APP_BUILD+'</b> · Exigida ahora → Web/iPhone: <b>'+(+m.w||'ninguna')+'</b> · Android: <b>'+(+m.a||'ninguna')+'</b>';
+        el('admSeaInfo').innerHTML='Temporada actual: <b>'+(+sv.n||1)+'</b>'+(sv.t?' · empezó '+new Date(sv.t).toLocaleDateString('es-ES'):'')}catch(x){}}
     catch(x){O.textContent='No se pudo leer el estado ('+esc((x&&x.code)||'error')+').'}
   }
   async function srvSet(path,val,okTxt,log){const M=el('admSrvMsg');if(!fbOK())return M.textContent='Sin conexión con Firebase.';try{if(val===null)await fbDB.ref(path).remove();else await fbDB.ref(path).set(val);admLog(log,'','');M.textContent='✅ '+okTxt;loadSrv()}catch(e){M.textContent=failTxt(e)}}
   el('admMtOn').onclick=()=>srvSet('maint',{on:true,msg:el('admMtMsg').value.trim().slice(0,120),t:sN()},'Mantenimiento ACTIVADO. Los jugadores ven un aviso y no pueden jugar.','mantenimiento ON');
   el('admMtOff').onclick=()=>srvSet('maint',{on:false,msg:'',t:sN()},'Mantenimiento desactivado.','mantenimiento OFF');
+  el('admMinOn').onclick=()=>{const w=Math.max(0,Math.floor(+el('admMinW').value||0)),a=Math.max(0,Math.floor(+el('admMinA').value||0));
+    if(w>window.APP_BUILD+20||a>window.APP_BUILD+20)return el('admSrvMsg').textContent='❌ Número demasiado alto. Esta versión es la '+window.APP_BUILD+'.';
+    srvSet('minv',{w:w,a:a},'Versión exigida: Web/iPhone '+(w||'ninguna')+' · Android '+(a||'ninguna')+'.','versión mínima '+w+'/'+a)};
+  el('admMinOff').onclick=()=>srvSet('minv',{w:0,a:0},'Ya no se exige ninguna versión.','versión mínima OFF');
+  let _seaArm=0;
+  el('admSeaGo').onclick=async()=>{
+    const b=el('admSeaGo');
+    if(!_seaArm){_seaArm=1;b.textContent='⚠️ ¿SEGURO? Toca otra vez para cerrar';setTimeout(()=>{_seaArm=0;b.textContent='🏁 CERRAR TEMPORADA'},6000);return}
+    _seaArm=0;b.textContent='🏁 CERRAR TEMPORADA';const M=el('admSrvMsg');if(!fbOK())return M.textContent='Sin conexión con Firebase.';
+    try{
+      const cur=(await fbDB.ref('season').once('value')).val()||{};const n=+cur.n||1;
+      const sn=await fbDB.ref('lb').orderByChild('u').limitToLast(10).once('value');const top=[];sn.forEach(c=>{const v=c.val()||{};top.push({k:c.key,n:String(v.n||c.key).slice(0,14),u:+v.u||0})});top.reverse();
+      await fbDB.ref('seasons/'+n).set({t:sN(),top:top.map(x=>({n:x.n,u:x.u}))});
+      let ex={};try{ex=(await fbDB.ref('bdg').once('value')).val()||{}}catch(e){}
+      for(const x of top){if(isAdm(x.n)||ex[x.k])continue;try{await fbDB.ref('bdg/'+x.k).set('🏆')}catch(e){}}
+      await fbDB.ref('season').set({n:n+1,t:sN()});
+      admLog('temporada cerrada','','T'+n+' · top: '+top.map(x=>x.n).join(', '));
+      M.textContent='✅ Temporada '+n+' cerrada. Empieza la '+(n+1)+'. Top: '+(top.map(x=>x.n).join(', ')||'—');loadSrv()}
+    catch(e){M.textContent=failTxt(e)}};
   el('admEvOn').onclick=()=>srvSet('evt',{x2:true,until:sN()+(+el('admEvDur').value)*3600e3},'Evento de puntos dobles activado.','evento x2 ON');
   el('admEvOff').onclick=()=>srvSet('evt',null,'Evento quitado.','evento x2 OFF');
   /* --- historial --- */
@@ -1493,12 +1563,12 @@ el('enBack').onclick=backMenu;
   }
   el('admHiGo').onclick=loadHist;
   /* --- burbuja roja de reportes --- */
-  {let repN=0;const bub=()=>{const b=el('admBub');b.textContent=repN>99?'99+':repN;b.style.display=repN>0?'block':'none';try{document.querySelector('#admTabs button[data-t="r"]').textContent='📋 Reportes'+(repN?' ('+repN+')':'')}catch(e){}};
-   const rt=setInterval(()=>{if(!isAdmin()||!fbOK()||!fbMe)return;clearInterval(rt);try{fbDB.ref('reports').limitToLast(60).on('value',sn=>{repN=sn.numChildren();bub()},()=>{})}catch(e){}},2000)}
+  {let repN=0;const bub=()=>{const b=el('admBub');b.textContent=repN>99?'99+':repN;b.style.display=repN>0?'block':'none';try{document.querySelector('#admTabs button[data-t="r"]').textContent=(window._repHot?'🚨 ':'📋 ')+'Reportes'+(repN?' ('+repN+')':'')}catch(e){}};
+   const rt=setInterval(()=>{if(!isAdmin()||!fbOK()||!fbMe)return;clearInterval(rt);try{fbDB.ref('reports').limitToLast(60).on('value',sn=>{repN=sn.numChildren();const c={};let hot=0;sn.forEach(x=>{const v=x.val()||{};if(v.k!=='fb'&&v.u){const k=slug(v.u);c[k]=(c[k]||0)+1;if(c[k]===3)hot++}});window._repHot=hot;bub()},()=>{})}catch(e){}},2000)}
   let repArr=[];
   function repOpen(id){
     const r=repArr.find(x=>x.id===id);if(!r)return;
-    el('admRep').innerHTML='<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="font-size:15px;line-height:1.5"><b>'+(r.k==='fb'?'💬 Mensaje de un jugador':'📋 Reporte')+'</b><br>👤 <b>'+(r.k==='fb'?'De:':'Quién reporta:')+'</b> '+esc(r.by||'?')+'<br>'+(r.k==='fb'?'':'🎯 <b>Reportado:</b> '+esc(r.u||'?')+'<br>')+'⚠️ <b>'+(r.k==='fb'?'Tipo:':'Motivo:')+'</b> '+esc(r.why||'')+'<br>🕒 '+(r.ts?new Date(r.ts).toLocaleString():'')+'<br><br><b>💬 Mensaje completo:</b><div style="background:#0b0b12;border-radius:8px;padding:8px;margin:4px 0 8px">'+esc(r.txt||'(sin texto)')+'</div>'+chatHtml(r)+'<b>Castigo:</b><input id="rpWhy" maxlength="100" value="'+esc(r.why||'')+'" placeholder="Motivo del baneo" style="width:100%;margin:4px 0"><select id="rpDur" style="width:100%;font-size:16px;padding:8px;margin-bottom:8px;background:#15151f;color:#fff;border:1px solid #333;border-radius:8px"><option value="3600000">1 hora</option><option value="86400000">1 día</option><option value="259200000">3 días</option><option value="604800000">7 días</option><option value="2592000000">30 días</option><option value="0" selected>Permanente</option></select><br><button class="sm" data-a="ban" style="background:#c62828;color:#fff">🚫 Banear a '+esc(r.u||'')+'</button><button class="sm" data-a="del">🗑 Borrar</button><button class="sm" data-a="back">← Lista</button></div>';
+    el('admRep').innerHTML='<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="font-size:15px;line-height:1.5"><b>'+(r.k==='fb'?'💬 Mensaje de un jugador':'📋 Reporte')+'</b><br>👤 <b>'+(r.k==='fb'?'De:':'Quién reporta:')+'</b> '+esc(r.by||'?')+'<br>'+(r.k==='fb'?'':'🎯 <b>Reportado:</b> '+esc(r.u||'?')+'<br>')+'⚠️ <b>'+(r.k==='fb'?'Tipo:':'Motivo:')+'</b> '+esc(r.why||'')+'<br>🕒 '+(r.ts?new Date(r.ts).toLocaleString():'')+'<br><br><b>💬 Mensaje completo:</b><div style="background:#0b0b12;border-radius:8px;padding:8px;margin:4px 0 8px">'+esc(r.txt||'(sin texto)')+'</div>'+(r.k==='fb'?'':chatHtml(r)+'<b>Castigo:</b><input id="rpWhy" maxlength="100" value="'+esc(r.why||'')+'" placeholder="Motivo del baneo" style="width:100%;margin:4px 0"><select id="rpDur" style="width:100%;font-size:16px;padding:8px;margin-bottom:8px;background:#15151f;color:#fff;border:1px solid #333;border-radius:8px"><option value="3600000">1 hora</option><option value="86400000">1 día</option><option value="259200000">3 días</option><option value="604800000">7 días</option><option value="2592000000">30 días</option><option value="0" selected>Permanente</option></select><br><button class="sm" data-a="ban" style="background:#c62828;color:#fff">🚫 Banear a '+esc(r.u||'')+'</button>')+'<button class="sm" data-a="del">🗑 Borrar</button><button class="sm" data-a="back">← Lista</button></div>';
   }
   async function loadReps(){
     const box=el('admRep');
@@ -1510,7 +1580,11 @@ el('enBack').onclick=backMenu;
       arr.reverse();
       if(!arr.length){box.textContent='No hay reportes.';return}
       repArr=arr;
-      box.innerHTML=arr.map(r=>'<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="cursor:pointer"><b>'+(r.k==='fb'?'💬 Mensaje de ':'👤 ')+esc(r.by||'?')+'</b>'+(r.k==='fb'?'':' reportó a <b>'+esc(r.u||'?')+'</b>')+'<br><span style="color:#8fc3ff">'+esc(r.why||'')+'</span><br><span style="color:#aaa">'+esc((r.txt||'(sin texto)').slice(0,60))+((r.txt||'').length>60?'…':'')+'</span><br><small style="color:#888">'+(r.ts?new Date(r.ts).toLocaleString():'')+' · toca para ver completo</small></div>').join('');
+      const cnt={};arr.forEach(r=>{if(r.k!=='fb'&&r.u){const k=slug(r.u);cnt[k]=(cnt[k]||0)+1}});
+      const hot=Object.keys(cnt).filter(k=>cnt[k]>=3).sort((a,b)=>cnt[b]-cnt[a]);
+      window._hotRep=cnt;
+      box.innerHTML=(hot.length?'<div class="admCard" style="border-color:#c62828">🚨 <b>Con 3 o más reportes:</b> '+hot.map(k=>'<a href="#" data-pj="'+esc(k)+'" style="color:#ff8a80;margin-right:8px">'+esc(k)+' ('+cnt[k]+')</a>').join('')+'</div>':'')+arr.map(r=>'<div class="rp" data-id="'+esc(r.id)+'" data-u="'+esc(r.u||'')+'" style="cursor:pointer"><b>'+(r.k==='fb'?'💬 Mensaje de ':'👤 ')+esc(r.by||'?')+'</b>'+(r.k==='fb'?'':' reportó a <b>'+esc(r.u||'?')+'</b>'+(cnt[slug(r.u||'')]>=3?'<span class="hotRep">🚨 '+cnt[slug(r.u||'')]+'</span>':''))+'<br><span style="color:#8fc3ff">'+esc(r.why||'')+'</span><br><span style="color:#aaa">'+esc((r.txt||'(sin texto)').slice(0,60))+((r.txt||'').length>60?'…':'')+'</span><br><small style="color:#888">'+(r.ts?new Date(r.ts).toLocaleString():'')+' · toca para ver completo</small></div>').join('');
+      box.querySelectorAll('[data-pj]').forEach(a=>a.onclick=ev=>{ev.preventDefault();ev.stopPropagation();el('admJUser').value=a.getAttribute('data-pj');document.querySelector('#admTabs button[data-t="j"]').click();el('admJGo').click()});
     }catch(e){box.textContent='No se pudieron leer los reportes ('+((e&&e.code)||'error')+'). Falta tu permiso de admin: añade tu UID en Firebase (admins) y recarga.'}
   }
   try{new MutationObserver(()=>{const t=el('admMsg').textContent;if(t&&el('admP_s').style.display==='none')toast(t,3500)}).observe(el('admMsg'),{childList:true,characterData:true,subtree:true})}catch(e){}
@@ -2706,6 +2780,9 @@ function runDiag(){
   const iWs=L.length;L.push('Servidor de emparejamiento: probando…');
   const iU=L.length;L.push('unpkg.com: probando…');
   const iJ=L.length;L.push('cdn.jsdelivr.net: probando…');
+  const iM=L.length;L.push('Relevo Metered (TURN): probando…');
+  const iO=L.length;L.push('Otros relevos (TURN): probando…');
+  const iS=L.length;L.push('Conexión directa (STUN): probando…');
   L.push('Navegador: '+String(nav.userAgent||'?').slice(0,90));
   upd();
   let done=false,ws;
@@ -2721,6 +2798,22 @@ function runDiag(){
   };
   probe(iU,'unpkg.com','https://unpkg.com/peerjs@1.5.3/dist/peerjs.min.js');
   probe(iJ,'cdn.jsdelivr.net','https://cdn.jsdelivr.net/npm/peerjs@1.5.3/dist/peerjs.min.js');
+  /* prueba de ICE: ¿se consiguen candidatos "relay" (TURN) y "srflx" (STUN)? Si no hay relay, dos redes distintas no pueden conectarse entre sí */
+  diagIce([ICE_LIB[0],ICE_LIB[1]],r=>{L[iM]='Relevo Metered (TURN): '+(r.relay?'funciona ✅ ('+r.relay+' rutas)':'NO RESPONDE ❌'+(r.err.length?' · error '+r.err.join(','):''));L[iS]='Conexión directa (STUN): '+(r.srflx?'ok ✅':(r.host?'sin IP pública ⚠️':'sin candidatos ❌'));upd()});
+  diagIce([ICE_LIB[3],ICE_LIB[4],ICE_LIB[5]],r=>{L[iO]='Otros relevos (TURN): '+(r.relay?'funcionan ✅ ('+r.relay+')':'ninguno responde ❌');upd()});
+}
+function diagIce(servers,cb){
+  const r={host:0,srflx:0,relay:0,err:[]};let fin=false;
+  const end=()=>{if(fin)return;fin=true;try{pc.close()}catch(e){}cb(r)};
+  let pc;
+  try{
+    pc=new RTCPeerConnection({iceServers:servers});
+    pc.createDataChannel('d');
+    pc.onicecandidate=e=>{if(!e.candidate){end();return}const t=(/ typ (\w+)/.exec(e.candidate.candidate)||[])[1];if(t&&r[t]!==undefined)r[t]++};
+    pc.onicecandidateerror=e=>{if(e&&e.errorCode&&r.err.indexOf(e.errorCode)<0)r.err.push(e.errorCode)};
+    pc.createOffer().then(o=>pc.setLocalDescription(o)).catch(()=>end());
+    setTimeout(end,8000);
+  }catch(e){end()}
 }
 function cleanupPeer(){
   try{if(conn)conn.close()}catch(e){}
@@ -4470,7 +4563,7 @@ function musStep(ac,out,t,idx,mode,lvl,sp){
 const Mus={ac:null,out:null,mode:'off',lvl:0,idx:0,nextT:0,tm:0};
 function musBpm(){return Mus.mode==='menu'?96:(Mus.mode==='tense'?110:Math.min(158,126+Mus.lvl*2.7))}
 function musInit(){
-  if(Mus.ac){if(Mus.ac.state==='suspended'){try{Mus.ac.resume()}catch(e){}}return}
+  if(Mus.ac){if(Mus.ac.state!=='running'){try{Mus.ac.resume()}catch(e){}}return}
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return;
   try{
@@ -4522,7 +4615,7 @@ function musFrame(){
 }
 function unlockAudio(){
   musInit();const ac=Mus.ac;if(!ac)return;
-  try{if(ac.state==='suspended')ac.resume();if(!Mus.unl){const b=ac.createBuffer(1,1,22050),sr=ac.createBufferSource();sr.buffer=b;sr.connect(ac.destination);sr.start(0);Mus.unl=1}}catch(e){}
+  try{if(ac.state!=='running')ac.resume();if(!Mus.unl){const b=ac.createBuffer(1,1,22050),sr=ac.createBufferSource();sr.buffer=b;sr.connect(ac.destination);sr.start(0);Mus.unl=1}}catch(e){}
 }
 ['touchend','pointerdown','click'].forEach(ev=>addEventListener(ev,unlockAudio,{passive:true}));
 function placeMute(inGame){
@@ -4539,7 +4632,7 @@ el('mute').onclick=()=>{
 let _frz=false;
 function audioFreeze(on){
   if(on===_frz)return;_frz=on;
-  try{const a=Mus.ac;if(a){if(on){if(a.state==='running')a.suspend()}else if(a.state==='suspended')a.resume()}}catch(e){}
+  try{const a=Mus.ac;if(a){if(on){if(a.state==='running')a.suspend()}else if(a.state!=='running')a.resume()}}catch(e){}
   try{if(typeof hbAC!=='undefined'&&hbAC){if(on){if(hbAC.state==='running')hbAC.suspend()}else if(hbAC.state==='suspended')hbAC.resume()}}catch(e){}
 }
 document.addEventListener('visibilitychange',()=>audioFreeze(document.hidden));
@@ -4547,6 +4640,21 @@ addEventListener('pagehide',()=>audioFreeze(true));
 addEventListener('pageshow',()=>audioFreeze(document.hidden));
 document.addEventListener('pause',()=>audioFreeze(true));
 document.addEventListener('resume',()=>audioFreeze(false));
+/* vigilante del audio: iPhone/Android a veces dejan el audio «interrumpido» (llamada, cambio de app, bloqueo) y la música no vuelve */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}   // iPhone: que suene aunque el interruptor de silencio esté puesto
+function audioEnsure(){
+  try{
+    if(_frz||document.hidden)return;
+    let ac=Mus.ac;
+    if(!ac){if(!cfg.mute)musInit();return}
+    if(ac.state==='closed'){try{clearInterval(Mus.tm)}catch(e){}Mus.ac=null;Mus.unl=0;musInit();ac=Mus.ac;if(!ac)return}
+    if(ac.state!=='running'){try{const pr=ac.resume();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+    applyVol();
+  }catch(e){}
+}
+['touchstart','touchend','pointerdown','click','keydown'].forEach(ev=>addEventListener(ev,audioEnsure,{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(audioEnsure,60)});
+setInterval(audioEnsure,2000);
 
 // =====================================================================
 //         SONIDOS · VIBRACIÓN · TUTORIAL · AYUDA · REPORTES
@@ -4558,7 +4666,7 @@ function volSfx(){return cfg.mute?0:(cfg.vs===undefined?1:cfg.vs)}
 function applyVol(){if(Mus.out)Mus.out.gain.value=volMus();if(Mus.sfx)Mus.sfx.gain.value=volSfx()}
 function sfx(k){
   const ac=Mus.ac;if(!ac||!Mus.sfx||cfg.mute)return;
-  if(ac.state==='suspended'){try{ac.resume()}catch(e){}}
+  if(ac.state!=='running'){try{ac.resume()}catch(e){}}
   const t=ac.currentTime+0.005,o=Mus.sfx;
   if(k==='hit'){
     const n2=performance.now();hitN=(n2-lastHitT<700)?Math.min(hitN+1,9):0;lastHitT=n2;
@@ -4829,6 +4937,7 @@ Object.assign(EN_DICT,{
 });
 Object.assign(EN_DICT,{"⚔️ 1v1 contra mi compañero":"⚔️ 1v1 against my teammate","🎨 Nombre":"🎨 Name","🔎 Jugador":"🔎 Player"});
 Object.assign(EN_DICT,{"🔧 Mantenimiento":"🔧 Maintenance","Vuelve en un rato":"Come back in a bit","⚡ ¡PUNTOS DE RANGO DOBLES!":"⚡ DOUBLE RANK POINTS!","📩 Mensaje de un administrador":"📩 Message from an admin","Estamos actualizando NitroTap.":"We are updating NitroTap.","❓ Ayuda":"❓ Help"});
+Object.assign(EN_DICT,{"⬆️ Hay una versión nueva":"⬆️ A new version is available","Actualiza NitroTap para seguir jugando.":"Update NitroTap to keep playing.","ACTUALIZAR":"UPDATE"});
 Object.assign(EN_DICT,{"🇪🇸 Español":"🇪🇸 Español","🇺🇸 English":"🇺🇸 English","🇬🇧 English":"🇬🇧 English"});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
 const _trc={};let _trn=0;
@@ -5300,6 +5409,7 @@ const EVT={x2:false,until:0};let MUTE_UNTIL=0;
 function sNow(){return Date.now()+(typeof fbOff==='number'?fbOff:0)}
 function evX(){return(EVT.x2&&(!EVT.until||EVT.until>sNow()))?2:1}
 function isMuted(){return MUTE_UNTIL>sNow()}
+window.APP_BUILD=146;
 (function(){
   let ANN=null,MNT=null;
   const mk=(t,id,h)=>{const d=document.createElement(t);d.id=id;d.innerHTML=h;document.body.appendChild(d);return d};
@@ -5307,12 +5417,24 @@ function isMuted(){return MUTE_UNTIL>sNow()}
   const mnt=mk('div','maintBox','<b>🔧 Mantenimiento</b><div id="maintTx"></div><div style="font-size:13px;opacity:.7">Vuelve en un rato</div>');
   const dm=mk('div','dmBox','<b id="dmFrom">📩 Mensaje de un administrador</b><div id="dmTx"></div><button class="big" id="dmOk" style="max-width:260px">OK</button>');
   const chip=mk('div','evtChip','⚡ ¡PUNTOS DE RANGO DOBLES!');
+  const upd=mk('div','updBox','<b>⬆️ Hay una versión nueva</b><div>Actualiza NitroTap para seguir jugando.</div><button class="big gold" id="updGo" style="max-width:260px">ACTUALIZAR</button>');
+  let MINV={w:0,a:0},SEA=null,_seenF=0;
+  const isApp=()=>!!(window.Capacitor&&(window.Capacitor.isNativePlatform?window.Capacitor.isNativePlatform():true));
+  el('updGo').onclick=()=>{try{if(isApp())location.href='https://play.google.com/store/apps/details?id=com.rexpler.nitrotap';else location.href=location.pathname+'?v='+Date.now()}catch(e){location.reload()}};
+  function seaApply(){try{
+    if(!SEA||!stats)return;const n=+SEA.n||1;
+    if(stats.sn===undefined){stats.sn=n;saveAll();return}
+    if(stats.sn>=n)return;const was=stats.sn;stats.sn=n;let cut=0;
+    Object.keys(stats.rk||{}).forEach(k=>{const r=stats.rk[k];if(r&&r.u&&(r.t|0)>100){cut+=r.t-100;r.t=100}});
+    stats.ss=(stats.ss||[]).concat([{n:was,t:sNow()}]).slice(-20);saveAll();try{renderAll()}catch(e){}
+    toast(cfg.lang==='en'?('🏁 Season '+n+' begins!'+(cut?' Your trophies drop to 100.':' Your progress stays the same.')):('🏁 ¡Empieza la temporada '+n+'!'+(cut?' Tus copas bajan a 100.':' Tu progreso sigue igual.')),5500)}catch(e){}}
   const L=k=>{try{return localStorage.getItem(k)}catch(e){return null}},S=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   bar.querySelector('.annX').onclick=()=>{if(ANN)S('tb_annx',String(ANN.id));sync()};
   el('dmOk').onclick=()=>{dm.style.display='none'};
   function sync(){
     try{
       const adm=isAdmin(),mOn=!!(MNT&&MNT.on)&&!adm;
+      const need=isApp()?(+MINV.a||0):(+MINV.w||0);const uOn=need>(window.APP_BUILD||0)&&!adm&&!mOn;if(uOn&&!upd._t){upd._t=1;upd.querySelector('b').textContent=tr('⬆️ Hay una versión nueva');upd.querySelector('div').textContent=tr('Actualiza NitroTap para seguir jugando.');el('updGo').textContent=tr('ACTUALIZAR')}upd.style.display=uOn?'flex':'none';
       mnt.style.display=mOn?'flex':'none';if(mOn)el('maintTx').textContent=(MNT.msg||'Estamos actualizando NitroTap.').slice(0,120);
       const act=ANN&&ANN.txt&&(!ANN.until||ANN.until>sNow())&&L('tb_annx')!==String(ANN.id);
       let inMenu=false;try{inMenu=curAct()==='menu'&&el('pgPlay').offsetParent!==null&&![...document.querySelectorAll('.sheet')].some(x=>x.style.display==='flex'||getComputedStyle(x).display==='flex')}catch(e){}
@@ -5329,6 +5451,12 @@ function isMuted(){return MUTE_UNTIL>sNow()}
     const sub=(p,cb)=>{try{fbDB.ref(p).on('value',cb,()=>{})}catch(e){}};
     sub('ann',s=>{ANN=s.val();sync()});
     sub('maint',s=>{MNT=s.val();sync()});
+    sub('minv',s=>{const v=s.val()||{};MINV={w:+v.w||0,a:+v.a||0};sync()});
+    sub('season',s=>{SEA=s.val();seaApply()});
+    {const ping=async()=>{try{const r=fbDB.ref('seen/'+fbMe);const o={n:(profile&&profile.name)||fbMe,t:firebase.database.ServerValue.TIMESTAMP,c:(profile&&profile.country)||'',v:window.APP_BUILD};
+       if(!_seenF){_seenF=1;const f=await r.child('f').once('value');if(!f.exists())o.f=(profile&&profile.created)||Date.now()}
+       await r.update(o)}catch(e){}};
+     ping();setInterval(()=>{if(!document.hidden)ping()},300000);document.addEventListener('visibilitychange',()=>{if(document.hidden)ping()})}
     sub('evt',s=>{const v=s.val()||{};EVT.x2=!!v.x2;EVT.until=+v.until||0;sync()});
     sub('flags/'+fbMe+'/mute',s=>{MUTE_UNTIL=+s.val()||0});
     sub('dm/'+fbMe,s=>{const v=s.val();if(!v||!v.id||L('tb_dmseen')===String(v.id))return;S('tb_dmseen',String(v.id));
