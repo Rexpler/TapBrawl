@@ -110,6 +110,17 @@ if(!window.MONEY){try{const _st=document.createElement('style');_st.textContent=
   #annBar .annX{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:14px;padding:0}
   #maintBox,#dmBox,#updBox{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;background:#05060dee;color:#fff;font-size:17px}
   #maintBox b,#dmBox b,#updBox b{font-size:26px}
+  #grpPnl{width:100%;max-width:420px;align-self:center;box-sizing:border-box;padding:7px 10px;border-radius:14px;background:#0f1d33cc;border:1px solid #2b4a7a;font-size:13px;line-height:1.35;text-align:center;color:#dbe9ff}
+  #grpPnl b{color:#ffd54a}
+  .grpChip{display:inline-block;margin:2px 3px;padding:2px 9px;border-radius:999px;background:#18304f;border:1px solid #2f5a94;font-weight:700}
+  .rmRow{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid #2f4a6f;background:#13203a;color:#fff;font-size:16px;font-weight:700}
+  .rmRow small{font-weight:600;opacity:.8}
+  .rmRow[disabled]{opacity:.45}
+  .rmBig{text-align:center;font-size:26px;font-weight:900;margin:4px 0}
+  .rmSub{text-align:center;font-size:15px;font-weight:700;opacity:.9;margin-bottom:3px}
+  .rmP{display:flex;justify-content:space-between;padding:7px 12px;border-radius:10px;background:#101a2e;margin-bottom:5px;font-weight:700}
+  .rmP.me{border:1px solid #ffd54a66}
+  #rmPl{max-height:34vh;overflow:auto}
   .hotRep{display:inline-block;background:#c62828;color:#fff;border-radius:8px;padding:1px 7px;font-size:12px;font-weight:800;margin-left:6px}
   #evtChip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;display:none;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#ffd54a,#ff8a00);color:#1a1100;font-weight:900;font-size:12px;white-space:nowrap;box-shadow:0 0 16px #ffb300aa}
   .nfx-fire{color:#ff9a2e;text-shadow:0 0 5px #ff5a00,0 -2px 12px #ff3d00;animation:nfxF 1s ease-in-out infinite alternate}
@@ -460,6 +471,7 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
       <div class="logo">NitroTap</div>
       <div class="tag">Toca rápido · evita las bombas</div>
       <div id="dayStr" class="dayS"></div>
+      <div id="grpPnl" style="display:none"></div>
       <button class="card c3" id="mSolo"><b>🎯 SOLITARIO</b><small>1 vs 1 · Supervivencia</small></button>
       <button class="card c1" id="mTeam" style="background:linear-gradient(135deg,#e91e63,#ff6d00);box-shadow:0 0 26px #ff4d6d66"><b>👥 2 VS 2</b><small>En pareja · contra bots o personas</small></button>
       <button class="card c2" id="mBR"><b>🏆 BATTLE ROYALE</b><small>100 jugadores · tú solo o en dúos</small></button>
@@ -693,6 +705,21 @@ body.ui2 #sheetSet input[type=range]::-moz-range-thumb{width:22px;height:22px;bo
 </div>
 
 <!-- ESPERA / BÚSQUEDA -->
+<div class="sheet" id="sheetRooms" style="z-index:15">
+  <h1 id="rmTitle">🏆 BATTLE ROYALE</h1>
+  <div id="rmListBox" style="width:100%;display:flex;flex-direction:column;gap:8px">
+    <p class="muted" id="rmHint" style="text-align:center;margin:0">Elige una sala. Si hay poca gente, entrad todos en la Sala 1.</p>
+    <button class="big gold" id="rmBest">⚡ ENTRAR EN LA MEJOR SALA</button>
+    <div id="rmList" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+  <div id="rmLobbyBox" style="display:none;width:100%;flex-direction:column;gap:8px">
+    <h3 class="hh" id="rmRoomT" style="text-align:center"></h3>
+    <div id="rmPl"></div>
+    <div id="rmSt" style="text-align:center;font-weight:700;line-height:1.4"></div>
+    <button class="big green" id="rmReady">✅ LISTO</button>
+  </div>
+  <button class="big ghost" id="rmBack">← Volver</button>
+</div>
 <div class="sheet" id="wait" style="z-index:15">
   <div class="spin" id="waitSpin"></div>
   <h1 id="waitTitle">Buscando rival…</h1>
@@ -1226,7 +1253,7 @@ function slug(n){return String(n).toLowerCase()}
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function lifeFor(lvl){return Math.max(LIFE_MIN,LIFE_START-Math.min(lvl,LVL_CAP)*LIFE_STEP)}
 function pal(){return PALS[cfg.circ]||PALS.rex}
-function hideMenus(){try{modeRestore()}catch(e){}['menu','sheetMode','sheet1v1','sheetArcade','sheetTeam','sheetRank','sheetRk','sheetSolo','sheetBR','sheetHelp','sheetSet','sheetEn','sheetAdm','wait','reg','end'].forEach(i=>el(i).style.display='none');el('repOpp').style.display='none'}
+function hideMenus(){try{modeRestore()}catch(e){}['menu','sheetMode','sheet1v1','sheetArcade','sheetTeam','sheetRank','sheetRk','sheetSolo','sheetBR','sheetHelp','sheetSet','sheetEn','sheetAdm','sheetRooms','wait','reg','end'].forEach(i=>el(i).style.display='none');el('repOpp').style.display='none'}
 function showSheet(id){hideMenus();el(id).style.display='flex'}
 function toast(html,ms){
   const t=el('toast');t.innerHTML=html;t.style.display='block';
@@ -2449,7 +2476,8 @@ async function probeAll(){
   const names=[...new Set([...friends,...pending])];
   for(const n of names){
     const r=await probe(n);
-    fi[n]={on:!!r,a:r&&r.s&&r.s.act||''};
+    fi[n]={on:!!r,a:r&&r.s&&r.s.act||'',ls:(fi[n]&&fi[n].ls)||0};
+    if(!r&&fbMode==='fb'&&fbDB){try{const v=(await fbDB.ref('ls/'+slug(n)).once('value')).val();if(+v>0){fi[n].ls=+v;try{const c=JSON.parse(localStorage.getItem('tb_fls')||'{}');c[slug(n)]=+v;localStorage.setItem('tb_fls',JSON.stringify(c))}catch(e){}}}catch(e){}}
     if(r){
       if(r.s&&typeof r.s.solo==='number')fst[n]=r.s;
       if(pending.includes(n)&&Array.isArray(r.fl)&&r.fl.some(x=>slug(x)===slug(myName))){
@@ -2504,6 +2532,18 @@ function friendRankHtml(x){
   const r=rkName(b.d);
   return '<img alt="" src="'+rkImg(b.d)+'" style="height:20px;width:20px;vertical-align:-5px;margin-right:4px"><span style="color:'+r.c+';font-weight:700">'+r.n+'</span> <span style="color:#889">· '+(RK_CAT_TXT[b.k]||b.k)+'</span>';
 }
+function agoFr(ts){
+  const m=Math.max(0,Math.round((sNow()-ts)/60000)),en=cfg.lang==='en';
+  if(m<2)return en?'online a moment ago':'en línea hace un momento';
+  if(m<60)return en?'online '+m+' min ago':'en línea hace '+m+' min';
+  if(m<1440){const h=Math.round(m/60);return en?'online '+h+(h===1?' hour':' hours')+' ago':'en línea hace '+h+(h===1?' hora':' horas')}
+  const d=Math.round(m/1440);return en?'online '+d+(d===1?' day':' days')+' ago':'en línea hace '+d+(d===1?' día':' días');
+}
+function lastSeenTxt(n){
+  let ts=(fi[n]&&fi[n].ls)||0;
+  if(!ts){try{ts=+(JSON.parse(localStorage.getItem('tb_fls')||'{}')[slug(n)])||0}catch(e){}}
+  return ts?agoFr(ts):(cfg.lang==='en'?'Offline':'Desconectado');
+}
 function renderFriends(){
   if(!profile)return;
   el('frMe').textContent='Tu usuario: '+profile.name;
@@ -2514,7 +2554,7 @@ function renderFriends(){
   friends.forEach(n=>{
     const on=fi[n]&&fi[n].on,s=fst[n];
     const at=on?(ACT_TXT[fi[n].a]||ACT_TXT.menu):null;
-    h+='<div class="fr"><span>'+(on?'🟢':'⚫')+' '+esc(n)+'<small>'+(on?'<span style="color:'+at[1]+'">'+at[0]+'</span>':'Desconectado')+(s?' · Récord '+s.solo:'')+'</small><small>'+friendRankHtml(s)+'</small></span><span>'+
+    h+='<div class="fr"><span>'+(on?'🟢':'⚫')+' '+esc(n)+'<small>'+(on?'<span style="color:'+at[1]+'">'+at[0]+'</span>':lastSeenTxt(n))+(s?' · Récord '+s.solo:'')+'</small><small>'+friendRankHtml(s)+'</small></span><span>'+
        (on?'<button class="sm go" data-a="inv" data-n="'+esc(n)+'">Invitar</button><button class="sm" data-a="grp" data-n="'+esc(n)+'">👥 Grupo</button>':'')+'<button class="sm" data-a="rm" data-n="'+esc(n)+'">✕</button></span></div>';
   });
   pending.forEach(n=>{h+='<div class="fr"><span>⏳ '+esc(n)+'<small>Solicitud pendiente</small></span><button class="sm" data-a="rm" data-n="'+esc(n)+'">✕</button></div>'});
@@ -3218,7 +3258,16 @@ function botStep(t){
 let t2=null,tt=null,party=null;
 /* ---------- GRUPO DE 2 (amigos reales, por el canal de presencia) ---------- */
 function psend(o){try{if(party&&party.cn&&party.cn.open)party.cn.send(o)}catch(e){}}
+function grpRender(){
+  const g=el('grpPnl');if(!g)return;
+  if(party&&(party.ready||party.pend)){
+    const names=[myName].concat(party.ready&&party.mate?[party.mate]:[]);
+    g.style.display='block';
+    g.innerHTML='👥 <b>'+T2('Tu grupo','Your group')+'</b> ('+names.length+'): '+names.map(n=>'<span class="grpChip">'+esc(n)+'</span>').join('')+(party.pend&&!party.ready?'<span class="grpChip">⏳ '+esc(party.pend)+'</span>':'')+'<br><small>'+T2('Para jugar más personas, entrad todos en la misma sala de Battle Royale.','To play with more people, all join the same Battle Royale room.')+'</small>';
+  }else{g.style.display='none';g.innerHTML=''}
+}
 function partyUp(){
+  try{grpRender()}catch(e){}
   const p=el('tmParty'),l=el('tmLeave');if(!p)return;
   try{el('tm1v1').style.display=(party&&party.ready)?'':'none'}catch(e){}
   if(party&&party.ready){p.textContent='👥 Grupo con '+party.mate+(party.role==='host'?' · eres el líder (tú inicias la partida)':' · espera a que el líder inicie');l.style.display=''}
@@ -4289,18 +4338,19 @@ function checkBrEnd(){
    los demás se conectan a él. Cada jugador manda sus puntos; el anfitrión decide eliminaciones y semáforos. */
 let bn=null;
 const BR_LOBBY_S=20,BR_MAXH=40;
-function brNetClose(){const b=bn;bn=null;if(b){clearInterval(b.tick);clearTimeout(b.tmo);try{b.peer&&b.peer.destroy()}catch(e){}}}
+function brNetClose(){const b=bn;bn=null;if(b){clearInterval(b.tick);clearTimeout(b.tmo);clearInterval(b.fbT);try{rmFbDel(b)}catch(e){}try{b.peer&&b.peer.destroy()}catch(e){}}}
 function brSend(m){if(!bn||bn.role!=='host')return;for(const h of bn.humans){try{if(h.conn&&h.conn.open)h.conn.send(m)}catch(e){}}}
 function startBROnline(kind,duo){
   if(needNet())return;
   brKind=kind==='ranked'?'ranked':'casual';
+  if(!duo){brNetClose();br=null;rmOpen(brKind);return}
   brNetClose();br=null;
   bn={duo:!!duo,kind:brKind,room:'tapbrawl-br-'+(duo?'d':'')+(brKind==='ranked'?'r':'c')+'-2',role:null,peer:null,humans:[],state:'lobby',t0:Date.now(),left:BR_LOBBY_S,tries:0,lastSnap:0};
   hideMenus();showWait((duo?'Battle Royale DÚOS ':'Battle Royale ')+(brKind==='ranked'?'RANKED':'CASUAL')+' online','Conectando con la sala…','',true);
   againAction=()=>{brNetClose();startBROnline(brKind,duo)};
   brClaim();
 }
-function brWaitMsg(m){if(el('wait').style.display==='flex')el('waitSub').textContent=m}
+function brWaitMsg(m){if(bn&&bn.rm){el('rmSt').textContent=m;return}if(el('wait').style.display==='flex')el('waitSub').textContent=m}
 function brClaim(){
   if(!bn||bn.state!=='lobby')return;
   const b=bn;try{b.peer&&b.peer.destroy()}catch(e){}
@@ -4327,20 +4377,23 @@ function brClaim(){
 }
 function brLobbyTick(){
   const b=bn;if(!b||b.role!=='host'||b.state!=='lobby')return;
+  if(b.rm){rmHostUpdate(b,true);return}
   b.left=Math.max(0,b.left-1);
   const n=1+b.humans.filter(h=>!h.pend).length;
   brSend({k:'lob',n,left:b.left});
   brWaitMsg('Jugadores reales en la sala: '+n+' · empieza en '+b.left+' s · el resto hasta 100 son bots');
-  if(b.left<=0)brHostStart();
+  if(b.left<=0){if(b.kind==='ranked'&&n<2){b.left=BR_LOBBY_S;brWaitMsg('🏅 Ranked: hace falta otra persona para jugar. Sigo esperando…');return}brHostStart()}
 }
 function brHostData(h,m){
   const b=bn;if(!b||!m)return;
   if(m.k==='hi'){
     if(b.state!=='lobby'){try{h.conn.send({k:'busy'})}catch(e){}return}
     h.name=String(m.n||'Jugador').slice(0,16);h.pend=false;
+    if(b.rm){h.ready=false;rmHostUpdate(b,false);return}
     if(b.humans.filter(x=>!x.pend).length>=1)b.left=Math.max(b.left,12);   // llega gente: se da un margen para que se junten más
     brLobbyTick();return;
   }
+  if(m.k==='rdy'&&b.rm&&b.state==='lobby'){h.ready=!!m.v;rmHostUpdate(b,false);return}
   const p=h.p;if(!p||!br)return;
   if(m.k==='sc'&&p.remote){
     const s=+m.s,t2=+m.t;
@@ -4351,7 +4404,7 @@ function brHostData(h,m){
 }
 function brHostDrop(h){
   const b=bn;if(!b)return;
-  const i=b.humans.indexOf(h);if(i>=0&&b.state==='lobby')b.humans.splice(i,1);
+  const i=b.humans.indexOf(h);if(i>=0&&b.state==='lobby'){b.humans.splice(i,1);if(b.rm)rmHostUpdate(b,false)}
   if(h.p&&h.p.remote){const p=h.p;p.remote=false;p.base=0.6+Math.random()*1.8;p.acc=0.7+Math.random()*0.28;p.rtm=300+Math.random()*80;p.nextAct=0;p.lt=0;h.conn=null}
 }
 function mkBot(i,n){return {id:i,gid:i,name:n,human:false,alive:true,score:0,tot:0,miss:0,base:0.6+Math.random()*1.8,acc:0.7+Math.random()*0.28,rtm:300+(Math.random()+Math.random()+Math.random()-1.5)*70,nextAct:0,lt:0}}
@@ -4366,6 +4419,7 @@ function brMake(players,tm,net,hostNet){
 function brHostStart(){
   const b=bn;if(!b||b.state!=='lobby')return;
   clearInterval(b.tick);b.state='play';
+  if(b.rm){const hn=b.humans.filter(h=>!h.pend);rmFbPut(b,1+hn.length,[slug(myName)].concat(hn.map(h=>slug(h.name))));clearInterval(b.fbT);b.fbT=setInterval(()=>rmFbPut(b,1+hn.length),10000)}
   const hs=b.humans.filter(h=>!h.pend&&h.conn&&h.conn.open).slice(0,b.duo?1:BR_MAXH);
   b.humans=hs;
   const players=[{id:0,gid:0,name:myName,human:true,alive:true,score:0,tot:0}];
@@ -4387,6 +4441,117 @@ function brBroadcast(t,force){
   br.evq=[];
   brSend(m);
 }
+/* ---- SALAS de Battle Royale: elegir sala, «Listo», cuenta atrás ---- */
+const BR_ROOMS=6,BR_CD=30,BR_CDALL=10;
+const RMV={kind:'casual',t:0,map:{}};
+function T2(es,en){return cfg.lang==='en'?en:es}
+function rmFbOK(){return fbMode==='fb'&&fbDB}
+function rmFbDel(b){if(b&&b.rm&&b.role==='host'&&rmFbOK())fbDB.ref('brr/'+b.kind+'/'+b.rm).remove().catch(()=>{})}
+function rmFbPut(b,n,names){
+  if(!b||!b.rm||b.role!=='host'||!rmFbOK())return;
+  if(names)b.fbNames=names;
+  try{const r=fbDB.ref('brr/'+b.kind+'/'+b.rm);if(!b.fbD){b.fbD=1;r.onDisconnect().remove()}
+    r.set({n:n,s:b.state==='play'?'play':'lobby',t:firebase.database.ServerValue.TIMESTAMP,p:(b.fbNames||[]).slice(0,40)}).catch(()=>{})}catch(e){}
+}
+function rmFriendCount(names){const fs=friends.map(f=>slug(f));let c=0;(names||[]).forEach(n=>{if(fs.indexOf(slug(n))>=0)c++});return c}
+function rmOpen(kind){
+  RMV.kind=kind;showSheet('sheetRooms');rmShowList();
+}
+function rmShowList(){
+  showSheet('sheetRooms');
+  el('rmTitle').textContent=(RMV.kind==='ranked'?'🏅 BATTLE ROYALE RANKED':'🌍 BATTLE ROYALE CASUAL');
+  el('rmListBox').style.display='flex';el('rmLobbyBox').style.display='none';
+  el('rmHint').textContent=T2('Elige una sala. Si hay poca gente, entrad todos en la Sala 1.','Pick a room. If few people are online, everyone should join Room 1.');
+  el('rmBest').textContent=T2('⚡ ENTRAR EN LA MEJOR SALA','⚡ JOIN THE BEST ROOM');
+  el('rmBack').textContent=T2('← Volver','← Back');
+  rmRefresh();clearInterval(RMV.t);RMV.t=setInterval(rmRefresh,3000);
+}
+async function rmRefresh(){
+  if(el('sheetRooms').style.display!=='flex'||el('rmListBox').style.display==='none'){clearInterval(RMV.t);return}
+  let v={};
+  if(rmFbOK()){try{v=(await fbDB.ref('brr/'+RMV.kind).once('value')).val()||{}}catch(e){}}
+  RMV.map=v;const now=sNow();const L=el('rmList');L.innerHTML='';
+  for(let n=1;n<=BR_ROOMS;n++){
+    const r=v[n],fresh=r&&r.t&&now-r.t<25000;
+    const b=document.createElement('button');b.className='rmRow';
+    let st,dis=false;
+    if(fresh&&r.s==='play'){const fc=rmFriendCount(r.p);st=T2('▶ En partida','▶ Playing')+(fc?' · ⭐ '+fc:'');dis=true}
+    else if(fresh){const fc=rmFriendCount(r.p);st='👥 '+(r.n|0)+' '+T2('en la sala','in the room')+(fc?' · ⭐ '+T2(fc>1?fc+' amigos':'1 amigo',fc>1?fc+' friends':'1 friend'):'')}
+    else st=T2('Libre','Empty');
+    b.innerHTML='<span>🚪 '+T2('Sala ','Room ')+n+'</span><small>'+st+'</small>';
+    if(dis)b.disabled=true;else b.onclick=()=>rmEnter(n);
+    L.appendChild(b);
+  }
+}
+function rmBestRoom(){
+  const now=sNow();let best=1,bn_=-1;
+  for(let n=1;n<=BR_ROOMS;n++){const r=RMV.map[n];if(r&&r.t&&now-r.t<25000&&r.s!=='play'&&(r.n|0)>bn_){bn_=r.n|0;best=n}}
+  return best;
+}
+function rmEnter(n){
+  clearInterval(RMV.t);brNetClose();
+  const kind=RMV.kind;
+  bn={duo:false,kind:kind,rm:n,room:'tapbrawl-br-'+(kind==='ranked'?'r':'c')+'-s'+n,role:null,peer:null,humans:[],state:'lobby',t0:Date.now(),left:BR_LOBBY_S,tries:0,lastSnap:0,myReady:false,cd:null};
+  brKind=kind;
+  el('rmListBox').style.display='none';el('rmLobbyBox').style.display='flex';
+  el('rmRoomT').textContent=T2('Sala ','Room ')+n+' · '+(kind==='ranked'?'RANKED':'CASUAL');
+  el('rmPl').innerHTML='';el('rmSt').textContent=T2('Conectando con la sala…','Connecting to the room…');
+  rmBtn();
+  againAction=()=>{brNetClose();startBROnline(brKind)};
+  brClaim();
+}
+function rmBtn(){
+  const b=bn;if(!b)return;const r=el('rmReady');
+  r.textContent=b.myReady?T2('↩ YA NO ESTOY LISTO','↩ NOT READY'):T2('✅ LISTO','✅ READY');
+  r.className='big '+(b.myReady?'ghost':'green');
+}
+function rmRender(list,cd,rk,kind){
+  const pl=el('rmPl');const T=list.length,R=list.filter(x=>x[1]).length;
+  const fc=rmFriendCount(list.map(x=>x[0]).filter(n=>n!==myName));
+  pl.innerHTML='<div class="rmBig">👥 '+T+' '+T2(T===1?'jugador':'jugadores',T===1?'player':'players')+'</div><div class="rmSub">✅ '+R+' '+T2(R===1?'listo':'listos','ready')+' · ⏳ '+(T-R)+' '+T2('esperando','waiting')+'</div>'+(fc?'<div class="rmSub" style="color:#ffd54a">⭐ '+T2(fc>1?'Hay '+fc+' amigos tuyos en la sala':'Hay un amigo tuyo en la sala',fc>1?fc+' of your friends are in the room':'A friend of yours is in the room')+'</div>':'');
+  let msg;
+  if(cd!=null&&cd!==undefined)msg=T2('⏱ Empieza en '+cd+' s · quien no esté listo saldrá de la sala','⏱ Starting in '+cd+' s · anyone not ready will leave the room');
+  else if(rk&&T<2)msg=T2('🏅 Ranked: hacen falta 2 personas o más. Esperando a más jugadores…','🏅 Ranked: 2 or more people needed. Waiting for more players…');
+  else msg=T2('Cuando la mayoría dé «Listo» empieza la cuenta atrás ('+R+'/'+T+' listos)','When most players press Ready the countdown starts ('+R+'/'+T+' ready)');
+  el('rmSt').textContent=msg;
+  const b=bn;if(b){const dis=!!rk&&T<2;el('rmReady').disabled=dis;el('rmReady').style.opacity=dis?'.45':''}
+}
+function rmHostUpdate(b,dec){
+  if(!b||b.role!=='host'||b.state!=='lobby'||bn!==b)return;
+  const hs=b.humans.filter(h=>!h.pend&&h.conn&&h.conn.open);
+  const list=[[myName,b.myReady?1:0]].concat(hs.map(h=>[h.name,h.ready?1:0]));
+  const T=list.length,R=list.filter(x=>x[1]).length,ranked=b.kind==='ranked';
+  if(hs.length>=BR_MAXH){brHostStart();return}   // sala llena: empieza ya
+  if(ranked&&T<2)b.cd=null;
+  else if(R*2>T){
+    if(b.cd==null)b.cd=BR_CD;else if(dec)b.cd--;
+    if(R===T&&b.cd>BR_CDALL)b.cd=BR_CDALL;
+  }else b.cd=null;
+  if(b.cd!=null&&b.cd<=0){
+    const keep=hs.filter(h=>h.ready);
+    if(ranked&&keep.length+(b.myReady?1:0)<2){b.cd=null}
+    else{
+      hs.filter(h=>!h.ready).forEach(h=>{try{h.conn.send({k:'kick'})}catch(e){}const c=h.conn;h.conn=null;setTimeout(()=>{try{c.close()}catch(e){}},400)});
+      b.humans=b.humans.filter(h=>h.ready&&h.conn);
+      if(!b.myReady){b.myReady=true}
+      brHostStart();return
+    }
+  }
+  rmRender(list,b.cd,ranked?1:0,b.kind);
+  brSend({k:'lob2',l:list,cd:b.cd,rk:ranked?1:0});
+  if(dec||!b.fbN){b.fbN=(b.fbN||0)+1;if(b.fbN%4===1)rmFbPut(b,T,list.map(x=>slug(x[0])))}
+}
+el('rmReady').onclick=()=>{
+  const b=bn;if(!b||!b.rm||b.state!=='lobby')return;
+  b.myReady=!b.myReady;rmBtn();
+  if(b.role==='host')rmHostUpdate(b,false);else{try{b.conn&&b.conn.send({k:'rdy',v:b.myReady?1:0})}catch(e){}}
+};
+el('rmBest').onclick=()=>rmEnter(rmBestRoom());
+el('rmBack').onclick=()=>{
+  clearInterval(RMV.t);
+  if(bn&&bn.rm&&el('rmLobbyBox').style.display!=='none'){brNetClose();rmShowList();return}
+  brNetClose();backMenu();
+};
 /* ---- invitado ---- */
 function brJoin(){
   const b=bn;if(!b)return;
@@ -4426,6 +4591,11 @@ function brHostLost(opened){
 }
 function brGuestData(m){
   const b=bn;if(!b||!m)return;
+  if(b.rm){
+    if(m.k==='busy'){toast(T2('⛔ Esa sala ya está en partida. Elige otra.','⛔ That room is already playing. Pick another.'),3500);brNetClose();rmShowList();return}
+    if(m.k==='kick'){toast(T2('🚪 Te han sacado de la sala por no dar «Listo» a tiempo.','🚪 You were removed from the room for not pressing Ready in time.'),4500);brNetClose();rmShowList();return}
+    if(m.k==='lob2'){rmRender(m.l||[],m.cd,m.rk,b.kind);return}
+  }
   if(m.k==='busy'){
     brWaitMsg('Hay una partida en curso en esa sala. Esperando a la siguiente…');
     clearTimeout(b.tmo);b.tmo=setTimeout(()=>{if(bn===b&&b.state==='lobby')brClaim()},4000+Math.random()*3000);return;
@@ -4953,6 +5123,7 @@ Object.assign(EN_DICT,{
 Object.assign(EN_DICT,{"⚔️ 1v1 contra mi compañero":"⚔️ 1v1 against my teammate","🎨 Nombre":"🎨 Name","🔎 Jugador":"🔎 Player"});
 Object.assign(EN_DICT,{"🔧 Mantenimiento":"🔧 Maintenance","Vuelve en un rato":"Come back in a bit","⚡ ¡PUNTOS DE RANGO DOBLES!":"⚡ DOUBLE RANK POINTS!","📩 Mensaje de un administrador":"📩 Message from an admin","Estamos actualizando NitroTap.":"We are updating NitroTap.","❓ Ayuda":"❓ Help"});
 Object.assign(EN_DICT,{"⬆️ Hay una versión nueva":"⬆️ A new version is available","Actualiza NitroTap para seguir jugando.":"Update NitroTap to keep playing.","ACTUALIZAR":"UPDATE"});
+Object.assign(EN_DICT,{"🚪 Sala":"🚪 Room","← Volver":"← Back","✅ LISTO":"✅ READY","🏆 BATTLE ROYALE":"🏆 BATTLE ROYALE"});
 Object.assign(EN_DICT,{"🇪🇸 Español":"🇪🇸 Español","🇺🇸 English":"🇺🇸 English","🇬🇧 English":"🇬🇧 English"});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
 const _trc={};let _trn=0;
@@ -5424,7 +5595,7 @@ const EVT={x2:false,until:0};let MUTE_UNTIL=0;
 function sNow(){return Date.now()+(typeof fbOff==='number'?fbOff:0)}
 function evX(){return(EVT.x2&&(!EVT.until||EVT.until>sNow()))?2:1}
 function isMuted(){return MUTE_UNTIL>sNow()}
-window.APP_BUILD=147;
+window.APP_BUILD=149;
 (function(){
   let ANN=null,MNT=null;
   const mk=(t,id,h)=>{const d=document.createElement(t);d.id=id;d.innerHTML=h;document.body.appendChild(d);return d};
@@ -5470,7 +5641,8 @@ window.APP_BUILD=147;
     sub('season',s=>{SEA=s.val();seaApply()});
     {const ping=async()=>{try{const r=fbDB.ref('seen/'+fbMe);const o={n:(profile&&profile.name)||fbMe,t:firebase.database.ServerValue.TIMESTAMP,c:(profile&&profile.country)||'',v:window.APP_BUILD};
        if(!_seenF){_seenF=1;const f=await r.child('f').once('value');if(!f.exists())o.f=(profile&&profile.created)||Date.now()}
-       await r.update(o)}catch(e){}};
+       await r.update(o);
+       const l=fbDB.ref('ls/'+fbMe);l.set(firebase.database.ServerValue.TIMESTAMP);l.onDisconnect().set(firebase.database.ServerValue.TIMESTAMP)}catch(e){}};
      ping();setInterval(()=>{if(!document.hidden)ping()},300000);document.addEventListener('visibilitychange',()=>{if(document.hidden)ping()})}
     sub('evt',s=>{const v=s.val()||{};EVT.x2=!!v.x2;EVT.until=+v.until||0;sync()});
     sub('flags/'+fbMe+'/mute',s=>{MUTE_UNTIL=+s.val()||0});
