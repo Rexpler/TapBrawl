@@ -1543,7 +1543,7 @@ el('enBack').onclick=backMenu;
     _seaArm=0;b.textContent='🏁 CERRAR TEMPORADA';const M=el('admSrvMsg');if(!fbOK())return M.textContent='Sin conexión con Firebase.';
     try{
       const cur=(await fbDB.ref('season').once('value')).val()||{};const n=+cur.n||1;
-      const sn=await fbDB.ref('lb').orderByChild('u').limitToLast(10).once('value');const top=[];sn.forEach(c=>{const v=c.val()||{};top.push({k:c.key,n:String(v.n||c.key).slice(0,14),u:+v.u||0})});top.reverse();
+      const sn=await fbDB.ref('lb').orderByChild('u').limitToLast(150).once('value');let top=[];sn.forEach(c=>{const v=c.val()||{};let sc=0;try{sc=statOf(JSON.parse(v.s||'{}'),'duel','all').v}catch(e){}top.push({k:c.key,n:String(v.n||c.key).slice(0,14),u:sc})});top.sort((a,b)=>b.u-a.u);top=top.slice(0,10);
       await fbDB.ref('seasons/'+n).set({t:sN(),top:top.map(x=>({n:x.n,u:x.u}))});
       let ex={};try{ex=(await fbDB.ref('bdg').once('value')).val()||{}}catch(e){}
       for(const x of top){if(isAdm(x.n)||ex[x.k])continue;try{await fbDB.ref('bdg/'+x.k).set('🏆')}catch(e){}}
@@ -2679,7 +2679,16 @@ function lbPush(){
   const j=lbJson();if(!j||j===lbLast)return;lbLast=j;
   try{fbDB.ref('lb/'+fbMe).set({n:profile.name,c:profile.country||'',u:firebase.database.ServerValue.TIMESTAMP,a:actOf(stats),s:j}).catch(()=>{})}catch(e){}
 }
-function lbSched(){clearTimeout(lbT);lbT=setTimeout(lbPush,2500)}
+function lbSched(){clearTimeout(lbT);lbT=setTimeout(lbPush,2500);try{frSched()}catch(e){}}
+/* amigos en la nube: fr/<usuario> = {f:amigos, p:pendientes, r:solicitudes} */
+let frReady=false,frLast='',frT=0;
+function frClean(a){return (Array.isArray(a)?a:[]).filter(x=>typeof x==='string'&&validName(x)).slice(0,100)}
+function frPush(){
+  if(!frReady||!(fbMode==='fb'&&fbDB&&fbMe&&profile))return;
+  const o={f:frClean(friends),p:frClean(pending),r:frClean(reqs)};const j=JSON.stringify(o);if(j===frLast)return;frLast=j;
+  try{o.t=firebase.database.ServerValue.TIMESTAMP;fbDB.ref('fr/'+fbMe).set(o).catch(()=>{})}catch(e){}
+}
+function frSched(){clearTimeout(frT);frT=setTimeout(frPush,3000)}
 var lbSyncT=setInterval(async()=>{
   if(!(fbMode==='fb'&&fbDB&&fbMe&&profile))return;clearInterval(lbSyncT);
   try{
@@ -2688,6 +2697,12 @@ var lbSyncT=setInterval(async()=>{
       if(c&&actOf(c)>actOf(stats)){c.hist=stats.hist||c.hist||[];stats=Object.assign({solo:0,brWins:0,brBest:0,duelW:0,duelL:0},c);LS.set('tb_stats',stats);try{renderAll()}catch(e){}try{renderTop()}catch(e){}toast('☁️ Progreso recuperado de tu cuenta',3200)}}
   }catch(e){}
   lbReady=true;lbLast='';lbPush();
+  try{
+    const f=(await fbDB.ref('fr/'+fbMe).once('value')).val();
+    const emp=!(friends.length||pending.length||reqs.length);
+    if(f&&emp&&(frClean(f.f).length||frClean(f.p).length||frClean(f.r).length)){friends=frClean(f.f);pending=frClean(f.p);reqs=frClean(f.r);saveAll();try{renderAll()}catch(e){}toast(cfg.lang==='en'?'☁️ Friends recovered from your account':'☁️ Amigos recuperados de tu cuenta',3200)}
+  }catch(e){}
+  frReady=true;frLast='';frPush();
 },2000);
 function lbLoad(){
   const k=rk.scope+'|'+(profile.country||'');
@@ -5409,7 +5424,7 @@ const EVT={x2:false,until:0};let MUTE_UNTIL=0;
 function sNow(){return Date.now()+(typeof fbOff==='number'?fbOff:0)}
 function evX(){return(EVT.x2&&(!EVT.until||EVT.until>sNow()))?2:1}
 function isMuted(){return MUTE_UNTIL>sNow()}
-window.APP_BUILD=146;
+window.APP_BUILD=147;
 (function(){
   let ANN=null,MNT=null;
   const mk=(t,id,h)=>{const d=document.createElement(t);d.id=id;d.innerHTML=h;document.body.appendChild(d);return d};
